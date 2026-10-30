@@ -144,12 +144,13 @@ function runInProgress() {
 
 function updateResumeButton() {
   const resumeBtn = el('resume-btn');
+  const label = el('resume-label');
   if (runInProgress() && !isComplete(state.tournament)) {
     const { round, totalRounds } = getProgress(state.tournament);
-    resumeBtn.textContent = `Resume — Round ${round} of ${totalRounds}`;
+    if (label) label.textContent = `Resume — Round ${round} of ${totalRounds}`;
     resumeBtn.classList.remove('hidden');
   } else {
-    resumeBtn.textContent = 'Resume';
+    if (label) label.textContent = 'Resume';
     resumeBtn.classList.add('hidden');
   }
 }
@@ -163,12 +164,48 @@ function setStartStatus(message, isError) {
 
 function updateSourceLabel() {
   const n = state.items.length;
-  const noun = n === 1 ? 'opening' : 'openings';
+  const name = activeList().name;
   setStartStatus(
-    state.activeListId === STARTER_ID
-      ? `${n} ${noun} ready.`
-      : `${n} ${noun} loaded from ${activeList().name}.`,
+    n === 0
+      ? 'No videos yet — load a CSV or add some in Lists.'
+      : `Ready — ${n} ${n === 1 ? 'video' : 'videos'} in ${name}.`,
   );
+  const badge = el('active-list-name');
+  if (badge) badge.textContent = name;
+  const entries = el('stat-entries');
+  if (entries) entries.textContent = String(n);
+  const rounds = el('stat-rounds');
+  if (rounds) rounds.textContent = n > 1 ? String(Math.ceil(Math.log2(n))) : '0';
+  renderRoster();
+}
+
+const ROSTER_LIMIT = 5;
+
+function renderRoster() {
+  const list = el('roster-list');
+  if (!list) return;
+  const n = state.items.length;
+  list.replaceChildren(
+    ...state.items.slice(0, ROSTER_LIMIT).map((item, index) => {
+      const row = document.createElement('li');
+      row.className = 'roster-row';
+      const rank = document.createElement('span');
+      rank.className = 'roster-rank';
+      rank.setAttribute('aria-hidden', 'true');
+      rank.textContent = String(index + 1);
+      const title = document.createElement('span');
+      title.className = 'roster-name';
+      title.textContent = item.title;
+      row.append(rank, title);
+      return row;
+    }),
+  );
+  list.classList.toggle('hidden', n === 0);
+  el('roster-empty').classList.toggle('hidden', n > 0);
+  const more = el('roster-more');
+  more.classList.toggle('hidden', n <= ROSTER_LIMIT);
+  more.textContent = n > ROSTER_LIMIT ? `+${n - ROSTER_LIMIT} more in Lists.` : '';
+  el('roster-meta').textContent = `${n} ${n === 1 ? 'entry' : 'entries'}`;
 }
 
 function resetTournament() {
@@ -660,11 +697,12 @@ async function init() {
     masterVolume = saved.volume;
   }
 
+  let starterError = null;
   try {
     state.starter = starterList(await loadItems());
   } catch (err) {
     state.starter = starterList([]);
-    setStartStatus(`Error: ${err.message}. Serve the site over HTTP.`, true);
+    starterError = err;
   }
 
   const record = normalizeRecord(saved);
@@ -697,6 +735,9 @@ async function init() {
 
   updateResumeButton();
   updateSourceLabel();
+  if (starterError) {
+    setStartStatus(`Error: ${starterError.message}. Serve the site over HTTP.`, true);
+  }
   renderLibrary();
 
   el('start-btn').addEventListener('click', () => {
@@ -1533,6 +1574,16 @@ document.addEventListener('keydown', (e) => {
     } else if (e.key === 'Tab') {
       trapFocus(openModal, e);
     }
+    return;
+  }
+  if (!el('start-screen').classList.contains('hidden')) {
+    if (e.key !== 'Enter' || e.repeat) return;
+    if (e.ctrlKey || e.altKey || e.metaKey || el('app').inert) return;
+    const active = document.activeElement;
+    if (active && active.closest('input, textarea, select, button, a, summary, [contenteditable="true"]')) {
+      return;
+    }
+    el('start-btn').click();
     return;
   }
   if (el('match-screen').classList.contains('hidden')) return;

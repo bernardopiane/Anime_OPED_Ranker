@@ -95,18 +95,21 @@ added later; it is not required.
   compact panel controls and the editor's row actions. Repetitive list actions and
   editor controls carry contextual `aria-label`s for screen readers.
 - Panels carry a **3px team-coloured top rail** and a soft team-tinted top wash. The
-  Start card is the one exception: accent rail, no wash — it is a control card, not a
-  contestant.
+  Start card is the one exception: a 3px gradient rail from `--color-accent` to
+  `--color-team-b`, no wash — it is a control card, not a contestant.
 
 ## Macrostructures
 
-- **Start — Fight Card:** a hero block (uppercase kicker over the wordmark, one line
-  of voice) above a single primary card, then the streamer tools, a statement footer.
-  The card carries the accent top rail, a **status pill** (dot + text: ready / error),
-  a ruled options row (shuffle + CSV picker), and one 48px **Start** / **Resume**
-  primary — **Reset** is de-emphasised and pushed to the end of that row. Twitch chat
-  and the playlist tool stack in an aux group beneath it, each with its own status
-  line; the Twitch card's is a pill, the playlist tool's is a quiet one-liner.
+- **Start — Fight Card:** a hero (uppercase kicker plus a live active-list badge over
+  the uppercase wordmark, one line of voice, and a client-side privacy card) above a
+  **7 / 5 bento grid**. The main column holds the setup card and the playlist tool;
+  the side column holds the Twitch card and a real **Current roster** preview. The
+  setup card carries the gradient rail, a **status pill** (dot + text: ready / error),
+  a config strip (shuffle + CSV picker), one 56px **Start** / **Resume** primary with
+  an `[Enter]` keycap, a secondary **Lists** / **Reset** row, and a 3-up metrics strip
+  (real entries, "Head-to-head", real rounds). A three-step **how it works** strip and
+  the statement footer close the screen. Nothing on the screen invents data: the
+  roster is the first five real items, and the counts come from the active list.
 - **Duel — Split Arena:** an `h1` **Duel** heading in the HUD, a round ladder, and a
   diptych of two duotone panels with `h2` contestant headings, a split-ring `VS`
   medallion, and a per-side **Pick** call to action. The arena rests on the clean
@@ -227,10 +230,10 @@ screen; no new colours, fonts, or motion are introduced.
 An optional audience layer that never changes the duel's hierarchy: the Pick button
 stays the loudest thing on screen.
 
-- **Start — aux stack:** a compact **Twitch chat voting** card in the `.start-aux`
-  group beneath the start card, on `--color-paper-2` with `--color-rule`,
-  `--radius-lg`, and the shared card shadow. The playlist tool follows it in the same
-  stack; both are streamer extras, so neither competes with the 48px Start primary.
+- **Start — side column:** a compact **Twitch chat voting** card in the right-hand
+  `.start-side` column, above the roster, on `--color-paper-2` with `--color-rule`,
+  `--radius-lg`, and the shared card shadow. The playlist tool sits in the main column;
+  both are streamer extras, so neither competes with the 56px Start primary.
   A pill input (`your_channel`) sits beside the **Connect** button, which
   becomes **Disconnect** while active. The status line is a polite live region with
   five states: **Not connected**, **Connecting…**, **Connected to #name**,
@@ -253,9 +256,9 @@ stays the loudest thing on screen.
 - **Advisory rule:** votes are colour and information only. Pick A / Pick B remain the
   sole winner control, so the team-filled Pick pill always outranks the meter. Meter
   and VS never use the champion gold.
-- **Copy:** a one-line hint — "Chat votes with `!1` for the left and `!2` for the
-  right. You always make the final pick." — in `--color-muted`, with `!1` / `!2` set
-  in mono on a `--color-paper-3` chip.
+- **Copy:** a two-line hint — "Chat votes with `!1` for the left and `!2` for the
+  right." and "The tally shows on the duel screen. You always make the final pick."
+  — in `--color-muted`, with `!1` / `!2` set in mono on a `--color-paper-3` chip.
 - **Tokens only:** `--team*` via the panel remap, `--color-rule`, `--color-muted`,
   `--color-ink-soft`, `--color-paper-2/3`, `--color-danger`, `--font-mono`,
   `--radius-sm/pill`, and the existing radii. No new colours or fonts.
@@ -265,6 +268,8 @@ stays the loudest thing on screen.
 ## Keyboard & assistive tech
 
 - `←` / `→` pick A / B; `U` toggles mute on side A; `Esc` closes the preview dialog.
+- `Enter` starts a fresh ranking from the Start screen when focus is not inside a
+  form field, link, summary, or button; the keycap on the primary advertises it.
 - Panels are `role="group"` with the entry title as their accessible name; the Pick
   button carries `aria-label="Pick {title}"`, so picking is reachable by Tab + Enter.
 - The preview is a `role="dialog"` `aria-modal` with a Tab focus trap and focus
@@ -280,21 +285,24 @@ stays the loudest thing on screen.
 
 ## CTA voice
 
-- **Primary** (Start / Resume): filled accent pill, `--color-accent-ink` text. On the
-  Results screen, **Play again** is the filled gold `--color-champion` primary.
+- **Primary** (Start / Resume): filled accent pill, `--color-accent-ink` text. The Start
+  primary is a full-width 56px control carrying a play tile and an `[Enter]` keycap; below
+  30rem both the tile and the keycap drop so the label keeps its full text. On the Results
+  screen, **Play again** is the filled gold `--color-champion` primary.
 - **Pick A / Pick B:** filled team pill, full width, at the panel foot.
 - **Secondary** (Copy, Download, Undo, Preview, Pause, Clear votes): outlined chip.
-- **De-emphasised** (Reset): `button.subtle` — muted text, `--color-rule` border,
-  pushed to the end of the Start row so it never reads as a peer of the primary.
+- **De-emphasised** (Reset): `button.subtle` — muted text, `--color-rule` border, the
+  quiet second chip in the Start secondary row after **Lists**.
 - **Library:** **Use** is the filled accent primary for an inactive list; **Edit**,
   **Share**, and **Duplicate** stay outlined, and **Delete** is outlined danger.
 
 ## Copy
 
-Honest, warm, dry-humoured. No invented metrics, no hype. Examples: "Rank every opening
-and ending, one duel at a time." · "Everything you ranked, best first." ·
-"Built for the eternal rewatch — rank the bangers, settle the debates." ·
-"Chat votes with `!1` for the left and `!2` for the right. You always make the final pick."
+Honest, warm, dry-humoured. No invented metrics, no hype. Examples: "Rank your favorite
+openings and endings, one duel at a time." · "Everything you ranked, best first." ·
+"Ready — 12 videos in Starter list." · "No videos yet — load a CSV or add some in
+Lists." · "Built for the eternal rewatch — rank the bangers, settle the debates." ·
+"Chat votes with `!1` for the left and `!2` for the right."
 
 ## Constraints carried forward
 

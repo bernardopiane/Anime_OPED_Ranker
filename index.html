@@ -46,79 +46,221 @@
 
       <section id="start-screen" class="screen">
         <header class="start-hero">
-          <p class="kicker">OP / ED Tournament</p>
-          <h1 class="wordmark">Anime OP/ED Ranker</h1>
-          <p class="lede">Rank every opening and ending, one duel at a time.</p>
+          <div class="start-hero-copy">
+            <div class="start-badges">
+              <p class="kicker">OP / ED Tournament</p>
+              <p id="active-list-badge" class="start-list-badge">
+                <span class="sr-only">Active list: </span><span id="active-list-name">Starter list</span>
+              </p>
+            </div>
+            <h1 class="wordmark">Anime OP/ED <span class="wordmark-accent">Ranker</span></h1>
+            <p class="lede">
+              Rank your favorite openings and endings, one duel at a time. Settle the debate with
+              head-to-head matchups — by personal taste or stream vote.
+            </p>
+          </div>
+          <aside class="privacy-card">
+            <span class="privacy-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+                <path d="M8 10.5v-3a4 4 0 0 1 8 0v3" />
+              </svg>
+            </span>
+            <span class="privacy-copy">
+              <strong>100% client-side ranking</strong>
+              <span>Your lists and picks never leave this browser.</span>
+            </span>
+          </aside>
         </header>
 
-        <div class="start-card">
-          <div class="start-card-head">
-            <p id="status">Loading…</p>
-          </div>
-          <div class="start-options">
-            <label class="shuffle-toggle">
-              <input id="shuffle" type="checkbox" />
-              <span>Shuffle starting order</span>
-            </label>
-            <label class="load-csv">
-              <span>Load your own CSV</span>
-              <input id="file-input" type="file" accept=".csv,text/csv" />
-            </label>
-          </div>
-          <div class="actions">
-            <button id="start-btn" class="primary start-main-btn">Start</button>
-            <button id="resume-btn" class="primary start-main-btn hidden">Resume</button>
-            <button id="lists-btn" type="button">Lists</button>
-            <button id="reset-btn" class="subtle">Reset</button>
-          </div>
-        </div>
+        <div class="start-grid">
+          <div class="start-main">
+            <div class="start-card">
+              <div class="start-card-head">
+                <p id="status" role="status" aria-live="polite">Loading…</p>
+              </div>
 
-        <div class="start-aux">
-          <section class="twitch-card" aria-labelledby="twitch-title">
-            <div class="twitch-card-head">
-              <p id="twitch-title" class="twitch-title">Twitch chat voting</p>
-              <p id="twitch-status" class="twitch-status" role="status" aria-live="polite">Not connected</p>
-            </div>
-            <div class="twitch-row">
-              <label class="twitch-field">
-                <span class="sr-only">Twitch channel</span>
-                <input id="twitch-channel" type="text" placeholder="your_channel" autocomplete="off" spellcheck="false" />
-              </label>
-              <button id="twitch-connect-btn" type="button">Connect</button>
-            </div>
-            <p class="twitch-help">
-              Chat votes with <code>!1</code> for the left and <code>!2</code> for the right. You always make the final pick.
-            </p>
-          </section>
+              <div class="start-options">
+                <label class="shuffle-toggle">
+                  <span class="shuffle-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 3h5v5" />
+                      <path d="M4 20 21 3" />
+                      <path d="M21 16v5h-5" />
+                      <path d="m15 15 6 6" />
+                      <path d="m4 4 5 5" />
+                    </svg>
+                  </span>
+                  <span class="shuffle-copy">
+                    <strong>Shuffle starting order</strong>
+                    <span>Randomize matchups on launch</span>
+                  </span>
+                  <input id="shuffle" type="checkbox" />
+                </label>
+                <label class="load-csv">
+                  <span>Load your own CSV</span>
+                  <input id="file-input" type="file" accept=".csv,text/csv" />
+                </label>
+              </div>
 
-          <details id="playlist-tool" class="playlist-tool">
-            <summary>Turn a YouTube playlist into a CSV</summary>
-            <div class="playlist-body">
-              <label class="playlist-field">
-                <span>Playlist link</span>
-                <input id="playlist-url" type="url" placeholder="https://www.youtube.com/playlist?list=…" />
-              </label>
-              <button id="playlist-open-btn" type="button">Open playlist</button>
-              <p class="playlist-help">
-                Drag this bookmarklet to your bookmarks bar once. Keep this app open, then click the bookmarklet on the YouTube playlist tab.
+              <div class="start-actions">
+                <button id="start-btn" class="primary start-main-btn" type="button">
+                  <span class="start-main-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+                  </span>
+                  <span class="start-main-label">Start tournament</span>
+                  <kbd class="keycap" aria-hidden="true">Enter</kbd>
+                </button>
+                <button id="resume-btn" class="primary start-main-btn hidden" type="button">
+                  <span class="start-main-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+                  </span>
+                  <span id="resume-label" class="start-main-label">Resume</span>
+                </button>
+                <div class="start-secondary">
+                  <button id="lists-btn" type="button">
+                    <span class="start-secondary-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <path d="M8 6h13M8 12h13M8 18h13" />
+                        <path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" />
+                      </svg>
+                    </span>
+                    <span>Lists</span>
+                  </button>
+                  <button id="reset-btn" class="subtle" type="button">
+                    <span class="start-secondary-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 3-6.7" />
+                        <path d="M3 4v5h5" />
+                      </svg>
+                    </span>
+                    <span>Reset</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="start-metrics">
+                <div class="start-stat">
+                  <span class="start-stat-label">Entries</span>
+                  <strong id="stat-entries" class="start-stat-value">0</strong>
+                </div>
+                <div class="start-stat">
+                  <span class="start-stat-label">Format</span>
+                  <strong class="start-stat-value start-stat-value--b">Head-to-head</strong>
+                </div>
+                <div class="start-stat">
+                  <span class="start-stat-label">Rounds</span>
+                  <strong id="stat-rounds" class="start-stat-value start-stat-value--alt">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <details id="playlist-tool" class="playlist-tool">
+              <summary>
+                <span class="playlist-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h11M4 12h11M4 18h7" />
+                    <path d="m16 15 5 3-5 3z" />
+                  </svg>
+                </span>
+                <span class="playlist-summary-copy">
+                  <span class="playlist-summary-title">Turn a YouTube playlist into a CSV</span>
+                  <span class="playlist-summary-sub">Open the playlist on YouTube, then run the bookmarklet.</span>
+                </span>
+              </summary>
+              <div class="playlist-body">
+                <label class="playlist-field">
+                  <span>Playlist link</span>
+                  <input id="playlist-url" type="url" placeholder="https://www.youtube.com/playlist?list=…" />
+                </label>
+                <button id="playlist-open-btn" type="button">Open playlist</button>
+                <p class="playlist-help">
+                  Drag this bookmarklet to your bookmarks bar once. Keep this app open, then click the bookmarklet on the YouTube playlist tab.
+                </p>
+                <div class="playlist-bookmarklet-actions">
+                  <a id="playlist-bookmarklet" href="#">Import playlist into Ranker</a>
+                  <button id="playlist-copy-bookmarklet" type="button">Copy bookmarklet</button>
+                </div>
+
+                <p id="playlist-status" class="playlist-status" role="status" aria-live="polite"></p>
+
+                <div class="actions">
+                  <button id="playlist-download-btn" type="button" disabled>Download CSV</button>
+                  <button id="playlist-use-btn" class="primary" type="button" disabled>Use this list</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <aside class="start-side">
+            <section class="twitch-card" aria-labelledby="twitch-title">
+              <div class="twitch-card-head">
+                <p id="twitch-title" class="twitch-title">Twitch chat voting</p>
+                <p id="twitch-status" class="twitch-status" role="status" aria-live="polite">Not connected</p>
+              </div>
+              <p class="twitch-lede">Let chat weigh in on the duel while you keep the final call.</p>
+              <div class="twitch-row">
+                <label class="twitch-field">
+                  <span class="sr-only">Twitch channel</span>
+                  <input id="twitch-channel" type="text" placeholder="your_channel" autocomplete="off" spellcheck="false" />
+                </label>
+                <button id="twitch-connect-btn" type="button">Connect</button>
+              </div>
+              <div class="twitch-help">
+                <p>Chat votes with <code>!1</code> for the left and <code>!2</code> for the right.</p>
+                <p>The tally shows on the duel screen. You always make the final pick.</p>
+              </div>
+            </section>
+
+            <section class="roster-card" aria-labelledby="roster-title">
+              <div class="roster-head">
+                <h2 id="roster-title" class="roster-title">Current roster</h2>
+                <span id="roster-meta" class="roster-meta">0 entries</span>
+              </div>
+              <ol id="roster-list" class="roster-list"></ol>
+              <p id="roster-empty" class="roster-empty">
+                No videos in this list yet. Load a CSV or add some in Lists.
               </p>
-              <div class="playlist-bookmarklet-actions">
-                <a id="playlist-bookmarklet" href="#">Import playlist into Ranker</a>
-                <button id="playlist-copy-bookmarklet" type="button">Copy bookmarklet</button>
-              </div>
-
-              <p id="playlist-status" class="playlist-status" role="status" aria-live="polite"></p>
-
-              <div class="actions">
-                <button id="playlist-download-btn" type="button" disabled>Download CSV</button>
-                <button id="playlist-use-btn" class="primary" type="button" disabled>Use this list</button>
-              </div>
-            </div>
-          </details>
+              <p id="roster-more" class="roster-more hidden"></p>
+            </section>
+          </aside>
         </div>
-        <p class="meta">Local only — your ranking never leaves this browser.</p>
+
+        <section class="start-steps" aria-labelledby="steps-title">
+          <h2 id="steps-title" class="sr-only">How it works</h2>
+          <ol class="start-steps-list">
+            <li class="start-step">
+              <p class="start-step-kicker">01 · Load a list</p>
+              <p class="start-step-body">
+                Use the starter list, load a CSV, or build and edit your own in Lists.
+              </p>
+            </li>
+            <li class="start-step">
+              <p class="start-step-kicker start-step-kicker--b">02 · Duel</p>
+              <p class="start-step-body">
+                Two videos side by side. Click a panel or press ← / →. Chat can vote along.
+              </p>
+            </li>
+            <li class="start-step">
+              <p class="start-step-kicker start-step-kicker--alt">03 · Keep the ranking</p>
+              <p class="start-step-body">
+                Copy it, download a CSV, or share the whole list as one code.
+              </p>
+            </li>
+          </ol>
+        </section>
+
         <footer class="site-footer">
-          <p>Built for the eternal rewatch — rank the bangers, settle the debates.</p>
+          <p>
+            <span class="site-footer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+                <rect x="3" y="14" width="4" height="6" rx="2" />
+                <rect x="17" y="14" width="4" height="6" rx="2" />
+              </svg>
+            </span>
+            Built for the eternal rewatch — rank the bangers, settle the debates.
+          </p>
         </footer>
       </section>
 

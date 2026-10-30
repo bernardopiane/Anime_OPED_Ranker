@@ -11,67 +11,136 @@ function rule(selector) {
   return css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
 }
 
-test('start screen groups hero, card, and streamer tools', () => {
+test('start screen groups hero, setup card, and streamer tools', () => {
   assert.match(html, /<header class="start-hero">/, 'the wordmark sits in its own hero block');
-  assert.match(html, /<div class="start-options">/, 'the run options share a ruled row');
-  assert.match(html, /<div class="start-aux">/, 'the streamer tools share a stack');
+  assert.match(html, /<div class="start-hero-copy">/);
+  assert.match(html, /<aside class="privacy-card">/, 'the privacy promise is a card');
+  assert.match(html, /<div class="start-grid">/, 'the setup grid owns the two columns');
+  assert.match(html, /<div class="start-options">/, 'the run options share a config strip');
 
-  const aux = html.slice(html.indexOf('class="start-aux"'), html.indexOf('class="meta"'));
-  assert.ok(aux.includes('twitch-card'), 'the Twitch card lives in the aux stack');
-  assert.ok(aux.includes('playlist-tool'), 'the playlist tool lives in the aux stack');
+  const grid = html.slice(html.indexOf('class="start-grid"'), html.indexOf('class="start-steps"'));
+  assert.ok(grid.includes('class="start-main"'));
+  assert.ok(grid.includes('class="start-side"'));
   assert.ok(
-    aux.indexOf('twitch-card') < aux.indexOf('playlist-tool'),
-    'the aux stack keeps the Twitch card first',
+    grid.indexOf('playlist-tool') < grid.indexOf('twitch-card'),
+    'the playlist tool follows the setup card in the main column',
   );
+  assert.ok(
+    grid.indexOf('twitch-card') < grid.indexOf('roster-card'),
+    'the Twitch card sits above the roster in the side column',
+  );
+  assert.match(html, /<section class="start-steps"/, 'the how-it-works strip follows the grid');
+  assert.ok(!html.includes('class="meta"'), 'the privacy card replaces the old meta line');
 });
 
 test('the start card is the primary surface', () => {
   const card = rule('.start-card');
-  assert.match(card, /border-block-start:\s*3px solid var\(--color-accent\)/, 'accent top rail');
   assert.match(card, /background:\s*var\(--color-paper-2\)/);
+  assert.match(card, /position:\s*relative/);
+
+  assert.match(
+    css,
+    /\.start-card::before\s*\{[^}]*linear-gradient\(90deg,\s*var\(--color-accent\),[^;]*var\(--color-team-b\)/,
+    'the rail runs accent to team B',
+  );
 
   const options = rule('.start-options');
-  assert.match(options, /border-block:\s*1px solid var\(--color-rule\)/, 'the options row is ruled');
-  assert.match(options, /flex-wrap:\s*wrap/, 'the options row wraps on narrow screens');
+  assert.match(options, /flex-wrap:\s*wrap/, 'the config strip wraps on narrow screens');
+  assert.match(options, /border:\s*1px solid var\(--color-rule\)/);
 });
 
-test('the primary call to action is a 48px hero button', () => {
+test('the primary call to action is a 56px hero button with a working Enter hint', () => {
   const block = rule('.start-main-btn');
-  assert.match(block, /min-height:\s*48px/);
+  assert.match(block, /min-height:\s*56px/);
+  assert.match(block, /width:\s*100%/);
   assert.match(block, /font-size:\s*var\(--text-md\)/);
+  assert.match(html, /<kbd class="keycap" aria-hidden="true">Enter<\/kbd>/);
+
+  assert.match(js, /start-screen'\)\.classList\.contains\('hidden'\)/, 'the shortcut is start-only');
+  assert.match(js, /e\.key !== 'Enter'/, 'only Enter triggers it');
+  assert.match(
+    js,
+    /closest\('input, textarea, select, button, a, summary, \[contenteditable="true"\]'\)/,
+    'typing and other controls are left alone',
+  );
+  assert.match(js, /el\('start-btn'\)\.click\(\)/, 'the shortcut runs the real Start action');
+});
+
+test('the resume primary keeps its shared chrome', () => {
+  assert.match(html, /<span id="resume-label" class="start-main-label">Resume<\/span>/);
+  assert.match(js, /if \(label\) label\.textContent = `Resume — Round \$\{round\} of \$\{totalRounds\}`/);
+  assert.ok(
+    !/resumeBtn\.textContent\s*=/.test(js),
+    'writing the resume text must not wipe the play tile',
+  );
+  assert.match(
+    css,
+    /@media \(max-width: 30rem\)[\s\S]*?\.start-main-icon,\s*\.keycap \{ display: none; \}/,
+    'the tile and keycap drop on very narrow screens',
+  );
 });
 
 test('reset is de-emphasised but stays reachable', () => {
   const block = rule('button.subtle');
   assert.match(block, /color:\s*var\(--color-muted\)/);
   assert.match(block, /border-color:\s*var\(--color-rule\)/);
-  assert.match(block, /margin-inline-start:\s*auto/, 'reset is pushed to the end of the row');
+
+  const secondary = html.slice(html.indexOf('class="start-secondary"'), html.indexOf('class="start-metrics"'));
+  assert.ok(secondary.includes('id="lists-btn"'), 'Lists is the first chip');
+  assert.ok(secondary.includes('id="reset-btn"'), 'Reset shares the row');
+  assert.ok(
+    secondary.indexOf('id="lists-btn"') < secondary.indexOf('id="reset-btn"'),
+    'Reset sits after Lists so it never reads as the primary',
+  );
 });
 
 test('the start status pill reflects its state', () => {
   const pill = rule('#status');
   assert.match(pill, /border-radius:\s*var\(--radius-pill\)/);
   assert.match(css, /#status\.is-error::before\s*\{[^}]*background:\s*var\(--color-danger\)/);
+  assert.match(html, /<p id="status" role="status" aria-live="polite">/);
 
   assert.match(js, /function setStartStatus\(/, 'one helper owns both text and state');
   assert.match(js, /classList\.toggle\('is-error',\s*Boolean\(isError\)\)/);
   assert.match(js, /setStartStatus\([^)]*true\)/, 'failures are marked as errors');
+  assert.match(js, /if \(starterError\) \{\s*setStartStatus\(/, 'a failed starter load survives init');
 
   const label = js.match(/function updateSourceLabel\(\)[\s\S]*?\n\}/)?.[0] ?? '';
   assert.match(label, /setStartStatus\(/, 'the ready state goes through the helper');
   assert.ok(!/el\('status'\)\.textContent/.test(label), 'the ready state clears the error class');
 });
 
+test('metrics and roster are driven by the active list', () => {
+  assert.match(html, /id="stat-entries"/);
+  assert.match(html, /id="stat-rounds"/);
+  assert.match(html, /id="active-list-name"/);
+  assert.match(html, /id="roster-list"/);
+  assert.match(html, /id="roster-empty"/);
+  assert.match(html, /id="roster-more"/);
+
+  const label = js.match(/function updateSourceLabel\(\)[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.match(label, /el\('active-list-name'\)/, 'the badge names the active list');
+  assert.match(label, /el\('stat-entries'\)/, 'entries come from the real items');
+  assert.match(label, /Math\.ceil\(Math\.log2\(n\)\)/, 'rounds use the tournament formula');
+  assert.match(label, /renderRoster\(\)/);
+
+  assert.match(js, /const ROSTER_LIMIT = 5/);
+  assert.match(js, /function renderRoster\(\)/);
+  assert.match(js, /title\.textContent = item\.title/, 'titles are inserted as text');
+  assert.match(js, /n > ROSTER_LIMIT \? `\+\$\{n - ROSTER_LIMIT\} more in Lists\.`/, 'the overflow is named');
+});
+
 test('the start card animation only staggers real children', () => {
   const delays = [...css.matchAll(/#start-screen \.start-card > \*:nth-child\((\d+)\)/g)].map((m) =>
     Number(m[1]),
   );
-  const cardChildren = (html.match(/class="start-card"[\s\S]*?<\/div>\s*\n\s*<div class="start-aux"/)?.[0] ?? '')
-    .split('\n')
-    .filter((line) => /^ {10}<(div|p|form|section|header|ul|ol)\b/.test(line)).length;
-  assert.ok(cardChildren >= 3, `expected at least 3 card children, found ${cardChildren}`);
+  const card = html.slice(html.indexOf('class="start-card"'), html.indexOf('<details id="playlist-tool"'));
+  const children = ['start-card-head', 'start-options', 'start-actions', 'start-metrics'];
+  for (const child of children) {
+    assert.ok(card.includes(`class="${child}"`), `the card has a ${child} block`);
+  }
   assert.ok(
-    Math.max(...delays) <= cardChildren,
-    `delays target children ${delays.join(', ')} but the card only has ${cardChildren}`,
+    Math.max(...delays) <= children.length,
+    `delays target children ${delays.join(', ')} but the card only has ${children.length}`,
   );
 });
