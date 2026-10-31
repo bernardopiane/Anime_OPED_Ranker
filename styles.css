@@ -155,7 +155,7 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
-  max-width: 76rem;
+  max-width: 88rem;
   margin-inline: auto;
   padding-block-start: clamp(4rem, 8vh, 5.5rem);
   padding-block-end: clamp(var(--space-2xl), 10vh, 5rem);
@@ -559,8 +559,8 @@ button.subtle {
 }
 .start-stat-value--b {
   color: var(--color-team-b);
-  font-size: var(--text-sm);
-  letter-spacing: 0.02em;
+  font-size: var(--text-md);
+  letter-spacing: 0.01em;
   line-height: 1.2;
 }
 .start-stat-value--alt { color: var(--color-ink); }
@@ -568,6 +568,7 @@ button.subtle {
 /* -------------------------------------------------------- Streamer tools ---- */
 
 .twitch-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -576,6 +577,15 @@ button.subtle {
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.twitch-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong), var(--color-team-b));
 }
 
 .twitch-card-head {
@@ -1816,18 +1826,34 @@ button.danger {
 
 @media (min-width: 48em) {
   .start-steps-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .start-main-btn { min-height: 64px; }
+  .start-secondary button { min-height: 56px; }
+  .start-stat { min-height: 5rem; }
 }
 
 @media (min-width: 64em) {
+  .start-main-btn { min-height: 72px; }
+  .start-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .privacy-card {
+    flex: 0 0 auto;
+    width: 24rem;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 75em) {
   .start-hero {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-xl);
   }
-  .start-hero-copy { max-width: 46rem; }
-  .privacy-card { flex: 0 0 auto; max-width: 21rem; }
-  .start-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .start-hero-copy {
+    flex: 1 1 auto;
+    max-width: none;
+    container-type: inline-size;
+  }
+  .wordmark { font-size: clamp(3rem, 8.6cqw, 5.25rem); }
 }
 
 @media (max-width: 45em) {

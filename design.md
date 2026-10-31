@@ -95,18 +95,22 @@ added later; it is not required.
   compact panel controls and the editor's row actions. Repetitive list actions and
   editor controls carry contextual `aria-label`s for screen readers.
 - Panels carry a **3px team-coloured top rail** and a soft team-tinted top wash. The
-  Start card is the one exception: a 3px gradient rail from `--color-accent` to
-  `--color-team-b`, no wash — it is a control card, not a contestant.
+  Start setup card and the Twitch card are the exceptions: a 3px gradient rail from
+  `--color-accent` through `--color-accent-strong` to `--color-team-b`, no wash — they
+  are control surfaces, not contestants.
 
 ## Macrostructures
 
 - **Start — Fight Card:** a hero (uppercase kicker plus a live active-list badge over
   the uppercase wordmark, one line of voice, and a client-side privacy card) above a
-  **7 / 5 bento grid**. The main column holds the setup card and the playlist tool;
+  **7 / 5 bento grid**. The wordmark sets on **one line** once the hero splits into a
+  row at 75em, scaling with its own column so it never wraps or crowds the privacy
+  card. The main column holds the setup card and the playlist tool;
   the side column holds the Twitch card and a real **Current roster** preview. The
   setup card carries the gradient rail, a **status pill** (dot + text: ready / error),
-  a config strip (shuffle + CSV picker), one 56px **Start** / **Resume** primary with
-  an `[Enter]` keycap, a secondary **Lists** / **Reset** row, and a 3-up metrics strip
+  a config strip (shuffle + CSV picker), one **Start** / **Resume** primary (56px on
+  phones, 64px from 48em, 72px from 64em) with an `[Enter]` keycap, a secondary
+  **Lists** / **Reset** row, and a 3-up metrics strip
   (real entries, "Head-to-head", real rounds). A three-step **how it works** strip and
   the statement footer close the screen. Nothing on the screen invents data: the
   roster is the first five real items, and the counts come from the active list.
@@ -232,8 +236,9 @@ stays the loudest thing on screen.
 
 - **Start — side column:** a compact **Twitch chat voting** card in the right-hand
   `.start-side` column, above the roster, on `--color-paper-2` with `--color-rule`,
-  `--radius-lg`, and the shared card shadow. The playlist tool sits in the main column;
-  both are streamer extras, so neither competes with the 56px Start primary.
+  `--radius-lg`, the shared gradient rail, and the shared card shadow. The playlist
+  tool sits in the main column; both are streamer extras, so neither competes with the
+  Start primary.
   A pill input (`your_channel`) sits beside the **Connect** button, which
   becomes **Disconnect** while active. The status line is a polite live region with
   five states: **Not connected**, **Connecting…**, **Connected to #name**,
@@ -286,9 +291,10 @@ stays the loudest thing on screen.
 ## CTA voice
 
 - **Primary** (Start / Resume): filled accent pill, `--color-accent-ink` text. The Start
-  primary is a full-width 56px control carrying a play tile and an `[Enter]` keycap; below
-  30rem both the tile and the keycap drop so the label keeps its full text. On the Results
-  screen, **Play again** is the filled gold `--color-champion` primary.
+  primary is a full-width control that grows from 56px on phones to 72px on desktop,
+  carrying a play tile and an `[Enter]` keycap; below 30rem both the tile and the keycap
+  drop so the label keeps its full text. On the Results screen, **Play again** is the
+  filled gold `--color-champion` primary.
 - **Pick A / Pick B:** filled team pill, full width, at the panel foot.
 - **Secondary** (Copy, Download, Undo, Preview, Pause, Clear votes): outlined chip.
 - **De-emphasised** (Reset): `button.subtle` — muted text, `--color-rule` border, the

@@ -43,17 +43,27 @@ test('the start card is the primary surface', () => {
     /\.start-card::before\s*\{[^}]*linear-gradient\(90deg,\s*var\(--color-accent\),[^;]*var\(--color-team-b\)/,
     'the rail runs accent to team B',
   );
+  assert.match(
+    css,
+    /\.twitch-card::before\s*\{[^}]*linear-gradient\(90deg,\s*var\(--color-accent\),[^;]*var\(--color-team-b\)/,
+    'the Twitch card shares the gradient rail',
+  );
 
   const options = rule('.start-options');
   assert.match(options, /flex-wrap:\s*wrap/, 'the config strip wraps on narrow screens');
   assert.match(options, /border:\s*1px solid var\(--color-rule\)/);
 });
 
-test('the primary call to action is a 56px hero button with a working Enter hint', () => {
+test('the primary call to action is a hero button with a working Enter hint', () => {
   const block = rule('.start-main-btn');
   assert.match(block, /min-height:\s*56px/);
   assert.match(block, /width:\s*100%/);
   assert.match(block, /font-size:\s*var\(--text-md\)/);
+  assert.match(
+    css,
+    /@media \(min-width: 64em\) \{[\s\S]*?\.start-main-btn \{ min-height: 72px; \}/,
+    'the primary grows into the mock’s hero scale on desktop',
+  );
   assert.match(html, /<kbd class="keycap" aria-hidden="true">Enter<\/kbd>/);
 
   assert.match(js, /start-screen'\)\.classList\.contains\('hidden'\)/, 'the shortcut is start-only');
@@ -77,6 +87,23 @@ test('the resume primary keeps its shared chrome', () => {
     css,
     /@media \(max-width: 30rem\)[\s\S]*?\.start-main-icon,\s*\.keycap \{ display: none; \}/,
     'the tile and keycap drop on very narrow screens',
+  );
+});
+
+test('the wordmark sets on one line once the hero splits', () => {
+  assert.match(
+    html,
+    /<h1 class="wordmark">Anime OP\/ED <span class="wordmark-accent">Ranker<\/span><\/h1>/,
+  );
+  assert.match(
+    css,
+    /@media \(min-width: 75em\)[\s\S]*?\.start-hero-copy \{[\s\S]*?container-type: inline-size/,
+    'the copy column measures itself',
+  );
+  assert.match(
+    css,
+    /@media \(min-width: 75em\)[\s\S]*?\.wordmark \{ font-size: clamp\(3rem, 8\.6cqw, 5\.25rem\); \}/,
+    'the wordmark scales with its column instead of wrapping',
   );
 });
 
