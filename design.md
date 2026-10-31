@@ -114,11 +114,21 @@ added later; it is not required.
   (real entries, "Head-to-head", real rounds). A three-step **how it works** strip and
   the statement footer close the screen. Nothing on the screen invents data: the
   roster is the first five real items, and the counts come from the active list.
-- **Duel — Split Arena:** an `h1` **Duel** heading in the HUD, a round ladder, and a
-  diptych of two duotone panels with `h2` contestant headings, a split-ring `VS`
-  medallion, and a per-side **Pick** call to action. The arena rests on the clean
-  neutral ground paper, elevating the panels as distinct cards with card shadows
-  instead of leaking blotchy ambient radial washes into the margins.
+- **Duel — Split Arena:** an **arena status bar** across the top, a diptych of two
+  lane cards, and a cockpit footer. The bar is a `--color-paper-2` surface with
+  `--color-rule`, `--radius-md`, and the card shadow: an accent **Duel** pill, the
+  real **Round N of M** in mono tabular figures, a round ladder, the chat chip with
+  its optional legend, and a split sentiment bar that only appears while chat is
+  active. Each lane card carries an `Entry A` / `Entry B` team chip, an optional
+  **Chat vote !1 / !2** hint, a large `h2` title, a media stage with a real playback
+  state badge, compact play / mute / restart controls, and a team-filled
+  **Vote entry A / B** button with its command and `←` / `→` hint. A split-ring
+  `VS` medallion separates the lanes — `V` in team A, `S` in team B. The footer is
+  the cockpit: **Undo pick `Z`**, **Clear votes** (chat only), **Preview ranking**,
+  **Pause & exit**, **Master volume**, and the interaction hint. The arena rests on
+  the clean neutral ground paper, elevating the lanes as distinct cards with card
+  shadows instead of leaking blotchy ambient radial washes into the margins. It
+  never invents a match count — only the round is known up front.
 - **Results — Awards Stage:** a heading over a spotlighted gold stage; the
   three-step podium stands on it (2nd left / 1st centre / 3rd right), then the
   index-first **Full ranking** board. This is the one screen that leaves the duel's
@@ -221,18 +231,21 @@ screen; no new colours, fonts, or motion are introduced.
 ## Microinteractions
 
 - Buttons dip 1px on `:active`; the primary CTA is a filled pill that deepens on hover.
-- The per-side **Pick** button is a full-width, team-filled action pinned to the
-  panel's foot — the explicit "this one" affordance.
-- Panels deepen their border and shadow on hover; both the panel and its Pick
+- The per-side **Vote entry** button is a full-width, team-filled action pinned to
+  the lane's foot — the explicit "this one" affordance, carrying the matching
+  `!1` / `!2` command and an `or press ← / →` hint.
+- Panels deepen their border and shadow on hover; both the panel and its vote
   button use the team colour.
+- The arena sentiment fill and the round ladder transition width / colour with
+  `--dur-short` / `--ease-out`; the stage badge re-dots on paused / loading.
 - Results rows tint on hover; the champion's figure, stand rail, rank chip, and row
   all carry the gold `--color-champion` treatment.
 - Theme chip swaps sun/moon icon per active theme.
 
 ## Twitch chat voting
 
-An optional audience layer that never changes the duel's hierarchy: the Pick button
-stays the loudest thing on screen.
+An optional audience layer that never changes the duel's hierarchy: the Vote entry
+button stays the loudest thing on screen.
 
 - **Start — side column:** a compact **Twitch chat voting** card in the right-hand
   `.start-side` column, above the roster, on `--color-paper-2` with `--color-rule`,
@@ -244,26 +257,36 @@ stays the loudest thing on screen.
   five states: **Not connected**, **Connecting…**, **Connected to #name**,
   **Reconnecting in Ns…** (with "still trying" after repeated failures), and a
   terminal error in `--color-danger`. While active the input is disabled.
-- **HUD chat chip:** a mono, pill-shaped `--color-paper-2` chip that reads **Chat
-  off** at rest, **#channel** with an `--color-accent` live dot when connected,
-  **Connecting… / Reconnecting…** in the muted tone otherwise, and **Chat error** in
-  `--color-danger`. Its dot is a pseudo-element, so the text is the only content.
-- **Vote meter:** inside each panel, under the head row and above the media. A
+- **HUD chat chip:** a mono, pill-shaped `--color-paper-3` chip inside the arena bar
+  that reads **Chat off** at rest, **#channel** with an `--color-accent` live dot
+  when connected, **Connecting… / Reconnecting…** in the muted tone otherwise, and
+  **Chat error** in `--color-danger`. Its dot is a pseudo-element, so the text is
+  the only content. Beside it, a **Chat voting `!1` for A / `!2` for B** legend
+  appears only while chat is active.
+- **Sentiment bar:** the arena bar's split meter carries the real tally while chat is
+  active — `!1` + team-A percentage on the left, the shared track in the middle, `!2`
+  + team-B percentage on the right, and the total ("N votes") in a mono chip at the
+  end. Each fill uses its team colour and its width animates with `--dur-short` /
+  `--ease-out`; the track is a `role="meter"` with an aria-label that restates both
+  percentages. The whole block is hidden while chat is off.
+- **Vote meter:** inside each lane, under the head row and above the media. A
   `--team-soft` surface with a `--team` border and `--radius-sm`, showing the count in
   mono `--team-strong` tabular figures, a small **votes** unit, the percentage in
-  `--color-ink-soft`, and a 4px pill fill bar in `--team` that animates width with
-  `--dur-short` / `--ease-out`. Meters are hidden when chat is off.
+  `--color-ink-soft`, and a 4px pill fill bar in `--team`. The lane also shows a small
+  **Chat vote `!1` / `!2`** hint beside its entry chip. Meters and hints are hidden
+  when chat is off.
 - **VS total:** the split-ring medallion stays decorative and `aria-hidden`; the total
-  ("N votes") sits beneath it as mono `--text-xs` in `--color-muted`, outside the
-  `aria-hidden` medallion so it is readable.
-- **Clear votes:** an outlined chip in the match actions, shown only while chat is
-  active, resetting the current poll without touching tournament progress.
-- **Advisory rule:** votes are colour and information only. Pick A / Pick B remain the
-  sole winner control, so the team-filled Pick pill always outranks the meter. Meter
-  and VS never use the champion gold.
+  ("N votes") lives in the arena sentiment block as mono `--text-xs` chips, never
+  inside the `aria-hidden` medallion.
+- **Clear votes:** an outlined cockpit chip in the match actions, shown only while chat
+  is active, resetting the current poll without touching tournament progress.
+- **Advisory rule:** votes are colour and information only. Vote entry A / Vote entry B
+  remain the sole winner control, so the team-filled vote pill always outranks the
+  meter. Meter and VS never use the champion gold.
 - **Copy:** a two-line hint — "Chat votes with `!1` for the left and `!2` for the
   right." and "The tally shows on the duel screen. You always make the final pick."
-  — in `--color-muted`, with `!1` / `!2` set in mono on a `--color-paper-3` chip.
+  — in `--color-muted`, with `!1` / `!2` set in mono on a `--color-paper-3` chip. The
+  arena and lane legends reuse the same commands.
 - **Tokens only:** `--team*` via the panel remap, `--color-rule`, `--color-muted`,
   `--color-ink-soft`, `--color-paper-2/3`, `--color-danger`, `--font-mono`,
   `--radius-sm/pill`, and the existing radii. No new colours or fonts.
@@ -272,11 +295,13 @@ stays the loudest thing on screen.
 
 ## Keyboard & assistive tech
 
-- `←` / `→` pick A / B; `U` toggles mute on side A; `Esc` closes the preview dialog.
+- `←` / `→` pick A / B; `Z` undoes the last pick; `U` toggles mute on side A;
+  `Esc` closes the preview dialog.
 - `Enter` starts a fresh ranking from the Start screen when focus is not inside a
   form field, link, summary, or button; the keycap on the primary advertises it.
-- Panels are `role="group"` with the entry title as their accessible name; the Pick
-  button carries `aria-label="Pick {title}"`, so picking is reachable by Tab + Enter.
+- Panels are `role="group"` with the entry title as their accessible name; the
+  **Vote entry** button carries `aria-label="Pick {title}"`, so picking is reachable
+  by Tab + Enter.
 - The preview is a `role="dialog"` `aria-modal` with a Tab focus trap and focus
   restored to the trigger on close.
 - The share modal follows the same dialog contract: Tab cycles its controls, Escape
@@ -295,8 +320,11 @@ stays the loudest thing on screen.
   carrying a play tile and an `[Enter]` keycap; below 30rem both the tile and the keycap
   drop so the label keeps its full text. On the Results screen, **Play again** is the
   filled gold `--color-champion` primary.
-- **Pick A / Pick B:** filled team pill, full width, at the panel foot.
-- **Secondary** (Copy, Download, Undo, Preview, Pause, Clear votes): outlined chip.
+- **Pick A / Pick B → Vote entry A / Vote entry B:** filled team pill, full width, at
+  the lane foot, with the matching `!1` / `!2` command and an `or press ← / →` hint.
+- **Secondary** (Copy, Download, Undo pick, Preview ranking, Pause & exit, Clear
+  votes, mute / restart): outlined chip. **Undo pick** carries a mono `Z` keycap in
+  the cockpit.
 - **De-emphasised** (Reset): `button.subtle` — muted text, `--color-rule` border, the
   quiet second chip in the Start secondary row after **Lists**.
 - **Library:** **Use** is the filled accent primary for an inactive list; **Edit**,
@@ -308,7 +336,8 @@ Honest, warm, dry-humoured. No invented metrics, no hype. Examples: "Rank your f
 openings and endings, one duel at a time." · "Everything you ranked, best first." ·
 "Ready — 12 videos in Starter list." · "No videos yet — load a CSV or add some in
 Lists." · "Built for the eternal rewatch — rank the bangers, settle the debates." ·
-"Chat votes with `!1` for the left and `!2` for the right."
+"Chat votes with `!1` for the left and `!2` for the right." · "Tap a lane or press
+← / → to pick. Z undoes." · "Master volume" (not "Volume").
 
 ## Constraints carried forward
 
@@ -317,4 +346,10 @@ Lists." · "Built for the eternal rewatch — rank the bangers, settle the debat
 - No inline colours/fonts in `styles.css` — tokens only.
 - Mobile-ready at 320 / 375 / 414 / 768.
 - The match screen shows only the **round** (known up front), never an estimated
-  percentage — the comparison count is choice-dependent.
+  percentage or a match count — the comparison count is choice-dependent. There is no
+  "Match 7 of 16", "DUEL 07", "ROUND OF 32", "BO1", "1080p 60FPS", "Sync A/B",
+  "Bracket View", or "Exit Tournament" chrome: every label on the screen maps to real
+  tournament state.
+- The duel's chrome is token-only — `--color-paper-2/3`, `--color-rule`,
+  `--color-muted`, `--color-ink`, `--team*`, `--color-accent`, `--color-danger`,
+  `--font-mono`, and the existing radii / shadows. No new colours or fonts.

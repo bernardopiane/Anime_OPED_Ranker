@@ -265,37 +265,80 @@
       </section>
 
       <section id="match-screen" class="screen hidden">
-        <header class="hud">
-          <div class="hud-main">
+        <header class="arena-bar">
+          <div class="arena-round">
             <h1 class="hud-kicker">Duel</h1>
             <p id="progress-label" class="hud-round"></p>
             <div id="round-ladder" class="ladder" aria-hidden="true"></div>
           </div>
+          <div class="arena-chat-block">
+            <p id="chat-status" class="chat-status" role="status" aria-live="polite">Chat off</p>
+            <p class="chat-legend hidden">
+              Chat voting
+              <span class="cmd cmd--a">!1</span> for A
+              <span class="chat-legend-sep" aria-hidden="true">/</span>
+              <span class="cmd cmd--b">!2</span> for B
+            </p>
+          </div>
+          <div class="arena-sentiment hidden">
+            <span class="sentiment-side sentiment-side--a">
+              <span class="cmd cmd--a">!1</span>
+              <span id="sentiment-percent-a" class="sentiment-percent">0%</span>
+            </span>
+            <span
+              class="sentiment-track"
+              role="meter"
+              aria-label="Chat sentiment: A 0%, B 0%"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span id="sentiment-fill-a" class="sentiment-fill sentiment-fill--a"></span>
+              <span id="sentiment-fill-b" class="sentiment-fill sentiment-fill--b"></span>
+            </span>
+            <span class="sentiment-side sentiment-side--b">
+              <span id="sentiment-percent-b" class="sentiment-percent">0%</span>
+              <span class="cmd cmd--b">!2</span>
+            </span>
+            <span id="vs-votes" class="vote-total hidden"></span>
+          </div>
           <span id="match-status" class="sr-only" role="status" aria-live="polite"></span>
-          <p id="chat-status" class="chat-status" role="status" aria-live="polite">Chat off</p>
         </header>
         <div id="panels">
           <div id="panel-a" class="panel panel--a" role="group"></div>
           <div class="vs-badge">
-            <span class="vs-medallion" aria-hidden="true">VS</span>
-            <span id="vs-votes" class="vs-votes hidden"></span>
+            <span class="vs-medallion" aria-hidden="true"><span class="vs-a">V</span><span class="vs-b">S</span></span>
           </div>
           <div id="panel-b" class="panel panel--b" role="group"></div>
         </div>
         <footer class="match-footer">
           <div class="match-actions">
-            <button id="undo-btn">Undo</button>
-            <button id="clear-votes-btn" class="hidden">Clear votes</button>
-            <button id="preview-btn">Preview ranking</button>
-            <button id="pause-btn">Pause &amp; exit</button>
+            <button id="undo-btn" type="button">
+              <span class="control-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 7 4 12l5 5v-3.5h5a4 4 0 0 1 0 8h-2v2h2a6 6 0 0 0 0-12H9V7Z"/></svg></span>
+              <span>Undo pick</span>
+              <kbd class="cockpit-key" aria-hidden="true">Z</kbd>
+            </button>
+            <button id="clear-votes-btn" class="hidden" type="button">
+              <span class="control-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 10.6 4.9-4.9 1.4 1.4-4.9 4.9 4.9 4.9-1.4 1.4-4.9-4.9-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9Z"/></svg></span>
+              <span>Clear votes</span>
+            </button>
+            <button id="preview-btn" type="button">
+              <span class="control-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h10v2H4v-2Z"/></svg></span>
+              <span>Preview ranking</span>
+            </button>
+            <button id="pause-btn" type="button">
+              <span class="control-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2.5 6h2v8h-2V8Zm5 0h2v8h-2V8Z"/></svg></span>
+              <span>Pause &amp; exit</span>
+            </button>
           </div>
           <label class="volume">
-            <span>Volume</span>
+            <span class="control-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4V9Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></span>
+            <span>Master volume</span>
             <input id="volume" type="range" min="0" max="1" step="0.01" value="1" />
           </label>
           <p class="hint">
-            <span class="hint-touch">Tap a panel or press ← / → to pick.</span>
-            <span class="hint-hover">Click a panel or press ← / → to pick · hover a side to hear it · U to mute.</span>
+            <span class="hint-touch">Tap a lane or press ← / → to pick. Z undoes.</span>
+            <span class="hint-hover">Click a lane or press ← / → to pick · hover a side to hear it · U to mute · Z to undo.</span>
           </p>
         </footer>
       </section>

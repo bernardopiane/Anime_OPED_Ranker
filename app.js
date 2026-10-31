@@ -910,6 +910,23 @@ function renderVotesNow() {
   const vs = el('vs-votes');
   if (vs) vs.textContent = counts.total === 1 ? '1 vote' : `${counts.total} votes`;
 
+  const percentA = el('sentiment-percent-a');
+  const percentB = el('sentiment-percent-b');
+  const fillA = el('sentiment-fill-a');
+  const fillB = el('sentiment-fill-b');
+  const track = document.querySelector('.sentiment-track');
+  if (percentA) percentA.textContent = `${counts.percentA}%`;
+  if (percentB) percentB.textContent = `${counts.percentB}%`;
+  if (fillA) fillA.style.width = `${counts.percentA}%`;
+  if (fillB) fillB.style.width = `${counts.percentB}%`;
+  if (track) {
+    track.setAttribute('aria-valuenow', String(counts.percentA));
+    track.setAttribute(
+      'aria-label',
+      `Chat sentiment: A ${counts.percentA}%, B ${counts.percentB}%`,
+    );
+  }
+
   for (const side of ['a', 'b']) {
     const panel = el(`panel-${side}`);
     const meter = panel?.querySelector('.vote-meter');
@@ -944,11 +961,19 @@ function updateVoteVisibility() {
   for (const side of ['a', 'b']) {
     const meter = el(`panel-${side}`)?.querySelector('.vote-meter');
     if (meter) meter.classList.toggle('hidden', !visible);
+    const hint = el(`panel-${side}`)?.querySelector('.panel-chat');
+    if (hint) hint.classList.toggle('hidden', !visible);
   }
   const vs = el('vs-votes');
   if (vs) vs.classList.toggle('hidden', !visible);
   const clear = el('clear-votes-btn');
   if (clear) clear.classList.toggle('hidden', !visible);
+  document.querySelectorAll('.chat-legend').forEach((node) => {
+    node.classList.toggle('hidden', !visible);
+  });
+  document.querySelectorAll('.arena-sentiment').forEach((node) => {
+    node.classList.toggle('hidden', !visible);
+  });
 }
 
 function handleChatMessage({ username, text }) {
@@ -1076,13 +1101,68 @@ function saveChatChannel(channel) {
   } catch {}
 }
 
+function panelPlayback(side) {
+  const entry = media[side];
+  const adapter = entry && entry.adapter;
+  if (!adapter) return { ready: false, paused: true, muted: true };
+  const ready = typeof adapter.isReady === 'function' ? adapter.isReady() : true;
+  const paused = typeof adapter.isPaused === 'function' ? adapter.isPaused() : true;
+  const muted = typeof adapter.isMuted === 'function' ? adapter.isMuted() : true;
+  return { ready, paused, muted };
+}
+
+function syncPanelState(side) {
+  const panel = el(`panel-${side}`);
+  if (!panel) return;
+  const state = panelPlayback(side);
+  const badge = panel.querySelector('.stage-state');
+  const badgeText = panel.querySelector('.stage-state-text');
+  const playBtn = panel.querySelector('.control-play');
+  const playText = playBtn?.querySelector('.control-text');
+  const muteBtn = panel.querySelector('.control-mute');
+  const muteText = muteBtn?.querySelector('.control-text');
+
+  const label = !state.ready
+    ? 'Loading'
+    : state.paused
+      ? 'Paused'
+      : state.muted
+        ? 'Muted'
+        : 'Playing';
+
+  if (badge && badgeText) {
+    badge.classList.toggle('hidden', !media[side]?.adapter);
+    badge.dataset.state = label.toLowerCase();
+    badgeText.textContent = `${label} [CH-${side.toUpperCase()}]`;
+  }
+  if (playBtn && playText) {
+    playBtn.disabled = !state.ready;
+    playText.textContent = state.paused ? 'Play' : 'Pause';
+    playBtn.setAttribute('aria-label', state.paused ? 'Play preview' : 'Pause preview');
+    setControlIcon(playBtn, state.paused ? 'play' : 'pause');
+  }
+  if (muteBtn && muteText) {
+    muteBtn.disabled = !state.ready;
+    const muted = side !== activeSide;
+    muteText.textContent = muted ? 'Unmute' : 'Mute';
+    muteBtn.setAttribute('aria-label', muted ? 'Unmute this side' : 'Mute this side');
+    setControlIcon(muteBtn, muted ? 'mute' : 'volume');
+  }
+}
+
 function applyAudio() {
   for (const side of ['a', 'b']) {
     const entry = media[side];
     const muted = side !== activeSide;
     if (entry && entry.adapter) entry.adapter.setAudio(muted, masterVolume);
-    if (entry && entry.button) entry.button.textContent = muted ? 'Unmute' : 'Mute';
+    if (entry && entry.button) {
+      const label = entry.button.querySelector('.control-text');
+      if (label) label.textContent = muted ? 'Unmute' : 'Mute';
+      setControlIcon(entry.button, muted ? 'mute' : 'volume');
+    }
   }
+  syncPanelState('a');
+  syncPanelState('b');
 }
 
 function cleanupMedia(side) {
@@ -1179,10 +1259,39 @@ function makeScrub() {
   return scrub;
 }
 
-function actionButton(label, onClick) {
+const CONTROL_ICONS = {
+  play: '<path d="M8 5v14l11-7z"/>',
+  pause: '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>',
+  volume: '<path d="M4 9h4l5-4v14l-5-4H4V9Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/>',
+  mute: '<path d="M4 9h4l5-4v14l-5-4H4V9Zm10.6-1.4 1.4-1.4 2.2 2.2 2.2-2.2 1.4 1.4L19.6 10l2.2 2.2-1.4 1.4-2.2-2.2-2.2 2.2-1.4-1.4 2.2-2.2-2.2-2.2Z"/>',
+  restart: '<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/>',
+  vote: '<path d="M9 2h6v3h3v17H6V5h3V2Zm0 2v1h6V4H9Zm-1 6h8v2H8v-2Zm0 4h8v2H8v-2Z"/>',
+};
+
+function controlIcon(name) {
+  const span = document.createElement('span');
+  span.className = 'control-icon';
+  span.setAttribute('aria-hidden', 'true');
+  span.innerHTML = `<svg viewBox="0 0 24 24" focusable="false">${CONTROL_ICONS[name] ?? ''}</svg>`;
+  return span;
+}
+
+function setControlIcon(button, name) {
+  if (!button || button.dataset.icon === name) return;
+  const current = button.querySelector('.control-icon');
+  if (!current) return;
+  current.innerHTML = `<svg viewBox="0 0 24 24" focusable="false">${CONTROL_ICONS[name] ?? ''}</svg>`;
+  button.dataset.icon = name;
+}
+
+function actionButton(label, onClick, iconName = null) {
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.textContent = label;
+  if (iconName) btn.appendChild(controlIcon(iconName));
+  const text = document.createElement('span');
+  text.className = 'control-text';
+  text.textContent = label;
+  btn.appendChild(text);
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     onClick();
@@ -1192,13 +1301,29 @@ function actionButton(label, onClick) {
 
 function nativeAdapter(video) {
   return {
+    ready: true,
     setAudio(muted, volume) {
       video.muted = muted;
       video.volume = volume;
     },
+    isReady() {
+      return true;
+    },
+    isPaused() {
+      return video.paused;
+    },
+    isMuted() {
+      return video.muted;
+    },
     togglePlay() {
       if (video.paused) video.play();
       else video.pause();
+    },
+    restart() {
+      try {
+        video.currentTime = 0;
+      } catch {}
+      video.play().catch(() => {});
     },
     destroy() {},
   };
@@ -1218,10 +1343,28 @@ function youtubeAdapter(scrub) {
         adapter.player.setVolume(Math.round(volume * 100));
       }
     },
+    isReady() {
+      return adapter.ready;
+    },
+    isPaused() {
+      return !adapter.ready || !adapter.player || adapter.player.getPlayerState() !== 1;
+    },
+    isMuted() {
+      try {
+        return !adapter.ready || !adapter.player ? true : adapter.player.isMuted();
+      } catch {
+        return true;
+      }
+    },
     togglePlay() {
       if (!adapter.ready || !adapter.player) return;
       if (adapter.player.getPlayerState() === 1) adapter.player.pauseVideo();
       else adapter.player.playVideo();
+    },
+    restart() {
+      if (!adapter.ready || !adapter.player) return;
+      adapter.player.seekTo(0, true);
+      adapter.player.playVideo();
     },
     startScrub() {
       adapter.timer = setInterval(() => {
@@ -1288,14 +1431,24 @@ function renderPanel(side, item, animate = false) {
 
   const head = document.createElement('div');
   head.className = 'panel-head';
+  const meta = document.createElement('div');
+  meta.className = 'panel-meta';
+  const entry = document.createElement('span');
+  entry.className = 'entry-chip';
+  entry.textContent = `Entry ${side.toUpperCase()}`;
+  const chatHint = document.createElement('span');
+  chatHint.className = 'panel-chat hidden';
+  const chatLabel = document.createElement('span');
+  chatLabel.textContent = 'Chat vote';
+  const chatCmd = document.createElement('span');
+  chatCmd.className = `cmd cmd--${side}`;
+  chatCmd.textContent = side === 'a' ? '!1' : '!2';
+  chatHint.append(chatLabel, chatCmd);
+  meta.append(entry, chatHint);
   const title = document.createElement('h2');
   title.className = 'title';
   title.textContent = item.title;
-  const cap = document.createElement('span');
-  cap.className = 'keycap';
-  cap.setAttribute('aria-hidden', 'true');
-  cap.textContent = side === 'a' ? '← A' : 'B →';
-  head.append(title, cap);
+  head.append(meta, title);
   panel.appendChild(head);
 
   const meter = document.createElement('div');
@@ -1323,14 +1476,36 @@ function renderPanel(side, item, animate = false) {
   meter.append(voteCount, voteUnit, votePercent, voteBar);
   panel.appendChild(meter);
 
+  const stage = document.createElement('div');
+  stage.className = 'panel-stage';
+
+  let scrubNode = null;
+
   const controls = document.createElement('div');
   controls.className = 'controls';
 
   const pickBtn = document.createElement('button');
   pickBtn.type = 'button';
   pickBtn.className = 'pick-btn';
-  pickBtn.textContent = side === 'a' ? 'Pick A' : 'Pick B';
   pickBtn.setAttribute('aria-label', `Pick ${item.title}`);
+  const pickMain = document.createElement('span');
+  pickMain.className = 'pick-btn-main';
+  const pickLabel = document.createElement('span');
+  pickLabel.className = 'pick-btn-label';
+  pickLabel.textContent = `Vote entry ${side.toUpperCase()}`;
+  const pickCmd = document.createElement('span');
+  pickCmd.className = 'pick-cmd';
+  pickCmd.textContent = side === 'a' ? '!1' : '!2';
+  pickMain.append(controlIcon('vote'), pickLabel, pickCmd);
+  const pickHint = document.createElement('span');
+  pickHint.className = 'pick-btn-hint';
+  const pressLabel = document.createElement('span');
+  pressLabel.className = 'pick-press';
+  pressLabel.textContent = 'or press';
+  const arrow = document.createElement('kbd');
+  arrow.textContent = side === 'a' ? '←' : '→';
+  pickHint.append(pressLabel, arrow);
+  pickBtn.append(pickMain, pickHint);
   pickBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     pick(side);
@@ -1344,7 +1519,7 @@ function renderPanel(side, item, animate = false) {
     video.autoplay = true;
     video.playsInline = true;
     video.preload = 'metadata';
-    panel.appendChild(video);
+    stage.appendChild(video);
 
     const scrub = makeScrub();
     const syncScrub = () => {
@@ -1361,33 +1536,54 @@ function renderPanel(side, item, animate = false) {
     });
     scrub.addEventListener('click', (e) => e.stopPropagation());
     scrub.addEventListener('pointerdown', (e) => e.stopPropagation());
-    panel.appendChild(scrub);
+    scrubNode = scrub;
 
     const adapter = nativeAdapter(video);
-    const playBtn = actionButton('Play/Pause', () => adapter.togglePlay());
-    const unmuteBtn = actionButton('Unmute', () => toggleUnmute(side));
-    unmuteBtn.classList.add('unmute');
-    controls.append(playBtn, unmuteBtn);
-    panel.appendChild(controls);
+    const playBtn = actionButton('Pause', () => adapter.togglePlay(), 'pause');
+    playBtn.classList.add('control-play');
+    const unmuteBtn = actionButton('Unmute', () => toggleUnmute(side), 'mute');
+    unmuteBtn.classList.add('unmute', 'control-mute');
+    const restartBtn = actionButton(
+      'Restart',
+      () => {
+        adapter.restart();
+        syncPanelState(side);
+      },
+      'restart',
+    );
+    restartBtn.classList.add('control-restart');
+    controls.append(playBtn, unmuteBtn, restartBtn);
     media[side] = { adapter, button: unmuteBtn };
 
+    for (const event of ['play', 'pause', 'volumechange', 'loadedmetadata']) {
+      video.addEventListener(event, () => syncPanelState(side));
+    }
     video.addEventListener('error', () => failToFallback(side, item, adapter));
   } else if (info && info.youtubeId) {
     const holder = document.createElement('div');
     holder.className = 'yt';
-    panel.appendChild(holder);
+    stage.appendChild(holder);
 
     const scrub = makeScrub();
     scrub.addEventListener('click', (e) => e.stopPropagation());
     scrub.addEventListener('pointerdown', (e) => e.stopPropagation());
-    panel.appendChild(scrub);
+    scrubNode = scrub;
 
     const adapter = youtubeAdapter(scrub);
-    const playBtn = actionButton('Play/Pause', () => adapter.togglePlay());
-    const unmuteBtn = actionButton('Unmute', () => toggleUnmute(side));
-    unmuteBtn.classList.add('unmute');
-    controls.append(playBtn, unmuteBtn);
-    panel.appendChild(controls);
+    const playBtn = actionButton('Pause', () => adapter.togglePlay(), 'pause');
+    playBtn.classList.add('control-play');
+    const unmuteBtn = actionButton('Unmute', () => toggleUnmute(side), 'mute');
+    unmuteBtn.classList.add('unmute', 'control-mute');
+    const restartBtn = actionButton(
+      'Restart',
+      () => {
+        adapter.restart();
+        syncPanelState(side);
+      },
+      'restart',
+    );
+    restartBtn.classList.add('control-restart');
+    controls.append(playBtn, unmuteBtn, restartBtn);
     media[side] = { adapter, button: unmuteBtn };
 
     const failed = () => failToFallback(side, item, adapter);
@@ -1415,20 +1611,35 @@ function renderPanel(side, item, animate = false) {
               adapter.ready = true;
               adapter.setAudio(side !== activeSide, masterVolume);
               adapter.startScrub();
+              syncPanelState(side);
             },
+            onStateChange: () => syncPanelState(side),
             onError: failed,
           },
         });
       })
       .catch(failed);
   } else if (info) {
-    panel.appendChild(fallback(item, side));
+    stage.appendChild(fallback(item, side));
     media[side] = { adapter: null, button: null };
   } else {
-    panel.appendChild(loadingBox());
+    stage.appendChild(loadingBox());
     media[side] = { adapter: null, button: null };
   }
 
+  const stateBadge = document.createElement('span');
+  stateBadge.className = 'stage-state hidden';
+  const stateDot = document.createElement('span');
+  stateDot.className = 'stage-dot';
+  stateDot.setAttribute('aria-hidden', 'true');
+  const stateText = document.createElement('span');
+  stateText.className = 'stage-state-text';
+  stateBadge.append(stateDot, stateText);
+  stage.appendChild(stateBadge);
+
+  panel.appendChild(stage);
+  if (scrubNode) panel.appendChild(scrubNode);
+  panel.appendChild(controls);
   panel.appendChild(pickBtn);
   applyAudio();
 
@@ -1594,6 +1805,8 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight' && !e.shiftKey) pick('b');
   else if (e.key.toLowerCase() === 'u') {
     el('panel-a').querySelector('.unmute')?.click();
+  } else if (e.key.toLowerCase() === 'z') {
+    el('undo-btn').click();
   }
 });
 
