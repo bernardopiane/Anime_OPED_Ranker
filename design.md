@@ -269,12 +269,9 @@ button stays the loudest thing on screen.
   end. Each fill uses its team colour and its width animates with `--dur-short` /
   `--ease-out`; the track is a `role="meter"` with an aria-label that restates both
   percentages. The whole block is hidden while chat is off.
-- **Vote meter:** inside each lane, under the head row and above the media. A
-  `--team-soft` surface with a `--team` border and `--radius-sm`, showing the count in
-  mono `--team-strong` tabular figures, a small **votes** unit, the percentage in
-  `--color-ink-soft`, and a 4px pill fill bar in `--team`. The lane also shows a small
-  **Chat vote `!1` / `!2`** hint beside its entry chip. Meters and hints are hidden
-  when chat is off.
+- **Lane chat hint:** each lane shows a small **Chat vote `!1` / `!2`** hint beside its
+  entry chip. The arena sentiment bar is the only tally; a lane never repeats a count or
+  a fill of its own, and the hint is hidden when chat is off.
 - **VS total:** the split-ring medallion stays decorative and `aria-hidden`; the total
   ("N votes") lives in the arena sentiment block as mono `--text-xs` chips, never
   inside the `aria-hidden` medallion.
@@ -282,7 +279,7 @@ button stays the loudest thing on screen.
   is active, resetting the current poll without touching tournament progress.
 - **Advisory rule:** votes are colour and information only. Vote entry A / Vote entry B
   remain the sole winner control, so the team-filled vote pill always outranks the
-  meter. Meter and VS never use the champion gold.
+  sentiment bar. The sentiment bar and VS never use the champion gold.
 - **Copy:** a two-line hint — "Chat votes with `!1` for the left and `!2` for the
   right." and "The tally shows on the duel screen. You always make the final pick."
   — in `--color-muted`, with `!1` / `!2` set in mono on a `--color-paper-3` chip. The
@@ -310,8 +307,8 @@ button stays the loudest thing on screen.
   and start-screen status are polite live regions, so saves and validation failures
   are announced without moving focus.
 - A `role="status"` `aria-live="polite"` region announces each new round and matchup.
-- Each vote meter carries an `aria-label` with its side, vote count, and percentage;
-  the chat status line and HUD chip are polite live regions.
+- The arena sentiment track carries an `aria-label` with both sides' percentages; the
+  chat status line and HUD chip are polite live regions.
 
 ## CTA voice
 

@@ -1430,57 +1430,6 @@ button.subtle {
 .vs-a { color: var(--color-team-a-strong); }
 .vs-b { color: var(--color-team-b-strong); }
 
-.vote-meter {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas:
-    "count unit percent"
-    "bar bar bar";
-  align-items: baseline;
-  gap: var(--space-3xs) var(--space-xs);
-  flex: 0 0 auto;
-  padding: var(--space-2xs) var(--space-sm);
-  background: var(--team-soft);
-  border: 1px solid var(--team);
-  border-radius: var(--radius-sm);
-}
-.vote-count {
-  grid-area: count;
-  color: var(--team-strong);
-  font-family: var(--font-mono);
-  font-size: var(--text-md);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-.vote-unit {
-  grid-area: unit;
-  color: var(--color-muted);
-  font-size: var(--text-xs);
-}
-.vote-percent {
-  grid-area: percent;
-  color: var(--color-ink-soft);
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-}
-.vote-bar {
-  display: block;
-  grid-area: bar;
-  height: 4px;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--team) 22%, transparent);
-  border-radius: var(--radius-pill);
-}
-.vote-fill {
-  display: block;
-  width: 0;
-  height: 100%;
-  background: var(--team);
-  border-radius: inherit;
-  transition: width var(--dur-short) var(--ease-out);
-}
-
 .match-footer {
   display: flex;
   align-items: center;
@@ -2229,7 +2178,6 @@ button.danger {
   .podium-slot,
   .panel,
   #results-list li,
-  .vote-fill,
   .sentiment-fill,
   .rung { transition: none; }
   .podium-slot:hover,

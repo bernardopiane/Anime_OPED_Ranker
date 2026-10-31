@@ -116,7 +116,8 @@ test('chat chrome stays hidden until the chat is active', () => {
   assert.match(js, /querySelectorAll\('\.chat-legend'\)/);
   assert.match(js, /querySelectorAll\('\.arena-sentiment'\)/);
   assert.match(js, /querySelector\('\.panel-chat'\)/);
-  assert.match(js, /querySelector\('\.vote-meter'\)/);
+  assert.doesNotMatch(js, /vote-meter/);
+  assert.doesNotMatch(css, /\.vote-meter/);
   assert.match(js, /el\('clear-votes-btn'\)[\s\S]{0,80}?classList\.toggle\('hidden', !visible\)/);
 });
 

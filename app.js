@@ -926,25 +926,6 @@ function renderVotesNow() {
       `Chat sentiment: A ${counts.percentA}%, B ${counts.percentB}%`,
     );
   }
-
-  for (const side of ['a', 'b']) {
-    const panel = el(`panel-${side}`);
-    const meter = panel?.querySelector('.vote-meter');
-    if (!meter) continue;
-    const sideCount = side === 'a' ? counts.a : counts.b;
-    const percent = side === 'a' ? counts.percentA : counts.percentB;
-    const countNode = meter.querySelector('.vote-count');
-    const unitNode = meter.querySelector('.vote-unit');
-    const percentNode = meter.querySelector('.vote-percent');
-    const fill = meter.querySelector('.vote-fill');
-    if (countNode) countNode.textContent = String(sideCount);
-    if (unitNode) unitNode.textContent = sideCount === 1 ? 'vote' : 'votes';
-    if (percentNode) percentNode.textContent = `${percent}%`;
-    if (fill) fill.style.width = `${percent}%`;
-    const unit = sideCount === 1 ? 'vote' : 'votes';
-    meter.setAttribute('aria-valuenow', String(percent));
-    meter.setAttribute('aria-label', `${side === 'a' ? 'A' : 'B'}: ${sideCount} ${unit}, ${percent}%`);
-  }
 }
 
 function scheduleVoteRender() {
@@ -959,8 +940,6 @@ function scheduleVoteRender() {
 function updateVoteVisibility() {
   const visible = chatActive();
   for (const side of ['a', 'b']) {
-    const meter = el(`panel-${side}`)?.querySelector('.vote-meter');
-    if (meter) meter.classList.toggle('hidden', !visible);
     const hint = el(`panel-${side}`)?.querySelector('.panel-chat');
     if (hint) hint.classList.toggle('hidden', !visible);
   }
@@ -1450,31 +1429,6 @@ function renderPanel(side, item, animate = false) {
   title.textContent = item.title;
   head.append(meta, title);
   panel.appendChild(head);
-
-  const meter = document.createElement('div');
-  meter.className = 'vote-meter hidden';
-  meter.setAttribute('role', 'meter');
-  meter.setAttribute('aria-valuemin', '0');
-  meter.setAttribute('aria-valuemax', '100');
-  meter.setAttribute('aria-valuenow', '0');
-  meter.setAttribute('aria-label', `${side === 'a' ? 'A' : 'B'}: 0 votes, 0%`);
-
-  const voteCount = document.createElement('span');
-  voteCount.className = 'vote-count';
-  voteCount.textContent = '0';
-  const voteUnit = document.createElement('span');
-  voteUnit.className = 'vote-unit';
-  voteUnit.textContent = 'votes';
-  const votePercent = document.createElement('span');
-  votePercent.className = 'vote-percent';
-  votePercent.textContent = '0%';
-  const voteBar = document.createElement('span');
-  voteBar.className = 'vote-bar';
-  const voteFill = document.createElement('span');
-  voteFill.className = 'vote-fill';
-  voteBar.appendChild(voteFill);
-  meter.append(voteCount, voteUnit, votePercent, voteBar);
-  panel.appendChild(meter);
 
   const stage = document.createElement('div');
   stage.className = 'panel-stage';

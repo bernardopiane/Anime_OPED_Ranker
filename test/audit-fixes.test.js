@@ -108,10 +108,11 @@ test('modals inert the page and focus their heading', () => {
   assert.match(html, /id="preview-title"[^>]*tabindex="-1"/);
 });
 
-test('vote meters expose their value to assistive tech', () => {
-  assert.match(js, /setAttribute\('role',\s*'meter'\)/);
-  assert.match(js, /aria-valuenow/);
-  assert.match(js, /aria-valuemax/);
+test('the sentiment meter exposes its value to assistive tech', () => {
+  assert.match(html, /role="meter"/);
+  assert.match(html, /aria-valuenow/);
+  assert.match(html, /aria-valuemax/);
+  assert.match(js, /track\.setAttribute\('aria-valuenow'/);
 });
 
 test('results header drops the decorative kicker', () => {
