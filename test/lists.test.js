@@ -22,6 +22,8 @@ import {
   sameStructure,
   normalizeRecord,
   isResumableRecord,
+  orderLibrary,
+  formatEditedAgo,
 } from '../src/lists.js';
 
 const items = [
@@ -266,4 +268,61 @@ test('isResumableRecord requires a complete, unique id set', () => {
   assert.equal(isResumableRecord(base, [0, 1, 1]), false);
   assert.equal(isResumableRecord(base, []), false);
   assert.equal(isResumableRecord(null, [0]), false);
+});
+
+test('createList keeps a valid updatedAt and drops junk', () => {
+  const good = createList({ id: 'u1', name: 'A', items: [], updatedAt: 1700000000000 });
+  assert.equal(good.updatedAt, 1700000000000);
+  const bare = createList({ id: 'u2', name: 'B', items: [] });
+  assert.ok(!('updatedAt' in bare));
+  for (const bad of [NaN, Infinity, -5, 0, '1700000000000', null, () => {}]) {
+    const made = createList({ id: 'uj', name: 'C', items: [], updatedAt: bad });
+    assert.ok(!('updatedAt' in made), String(bad));
+  }
+});
+
+test('normalizeRecord preserves updatedAt and drops junk stamps', () => {
+  const a = normalizeRecord({
+    version: 3,
+    activeListId: 'list-a',
+    lists: [{ id: 'list-a', name: 'A', items: [], updatedAt: 1700000000000 }],
+  });
+  assert.equal(a.lists[0].updatedAt, 1700000000000);
+  const b = normalizeRecord({
+    version: 3,
+    activeListId: 'list-a',
+    lists: [{ id: 'list-a', name: 'A', items: [], updatedAt: 'nope' }],
+  });
+  assert.ok(!('updatedAt' in b.lists[0]));
+});
+
+test('orderLibrary filters by name, case-insensitively and trimmed', () => {
+  const a = { id: '1', name: 'Noragami OPs', items: [], updatedAt: 5 };
+  const b = { id: '2', name: 'Home Video', items: [], updatedAt: 9 };
+  assert.deepEqual(orderLibrary([a, b], '  noragami ', 'recent').map((entry) => entry.id), ['1']);
+  assert.deepEqual(orderLibrary([a, b], '', 'recent').length, 2);
+  assert.deepEqual(orderLibrary([a, b], '(((', 'recent').length, 0);
+});
+
+test('orderLibrary sorts recent, name, and tracks deterministically', () => {
+  const a = { id: 'a', name: 'Zeta', items: [1], updatedAt: 1 };
+  const b = { id: 'b', name: 'alpha', items: [1, 2, 3], updatedAt: 9 };
+  const c = { id: 'c', name: 'Mika', items: [1, 2], updatedAt: undefined };
+  assert.deepEqual(orderLibrary([a, b, c], '', 'recent').map((entry) => entry.id), ['b', 'a', 'c']);
+  assert.deepEqual(orderLibrary([a, b, c], '', 'name').map((entry) => entry.id), ['b', 'c', 'a']);
+  assert.deepEqual(orderLibrary([a, b, c], '', 'tracks').map((entry) => entry.id), ['b', 'c', 'a']);
+  // ties: identical items + same updatedAt resolve by name
+  const d1 = { id: 'd1', name: 'Same B', items: [1], updatedAt: 4 };
+  const d2 = { id: 'd2', name: 'Same A', items: [1], updatedAt: 4 };
+  assert.deepEqual(orderLibrary([d1, d2], '', 'recent').map((entry) => entry.id), ['d2', 'd1']);
+});
+
+test('formatEditedAgo buckets relative time and is empty without a stamp', () => {
+  const now = 1000000000000;
+  assert.equal(formatEditedAgo(undefined, now), '');
+  assert.equal(formatEditedAgo('nope', now), '');
+  assert.equal(formatEditedAgo(now - 10_000, now), 'just now');
+  assert.equal(formatEditedAgo(now - 120_000, now), '2m ago');
+  assert.equal(formatEditedAgo(now - 3 * 3_600_000, now), '3h ago');
+  assert.equal(formatEditedAgo(now - 2 * 86_400_000, now), '2d ago');
 });

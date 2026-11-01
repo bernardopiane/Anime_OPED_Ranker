@@ -58,13 +58,48 @@ function normalizeItems(items) {
   return out;
 }
 
-export function createList({ id, name, items } = {}) {
+export function createList({ id, name, items, updatedAt } = {}) {
   const cleanId = typeof id === 'string' && id.trim() ? id.trim() : makeListId();
-  return {
+  const out = {
     id: cleanId,
     name: sanitizeName(name) || 'Untitled list',
     items: normalizeItems(items),
   };
+  const stamp = normalizeUpdatedAt(updatedAt);
+  if (stamp !== undefined) out.updatedAt = stamp;
+  return out;
+}
+
+function normalizeUpdatedAt(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : undefined;
+}
+
+export function orderLibrary(lists, query, sort) {
+  const needle = sanitizeName(query).toLowerCase();
+  const filtered = lists.filter((list) => !needle || sanitizeName(list.name).toLowerCase().includes(needle));
+  return filtered.toSorted((a, b) => {
+    let delta = 0;
+    if (sort === 'name') {
+      delta = 0;
+    } else if (sort === 'tracks') {
+      delta = (b.items?.length ?? 0) - (a.items?.length ?? 0);
+    } else {
+      delta = (normalizeUpdatedAt(b.updatedAt) ?? 0) - (normalizeUpdatedAt(a.updatedAt) ?? 0);
+    }
+    if (delta !== 0) return delta;
+    const nameDelta = String(a.name).localeCompare(String(b.name), undefined, { sensitivity: 'base' });
+    return nameDelta !== 0 ? nameDelta : String(a.name).localeCompare(String(b.name));
+  });
+}
+
+export function formatEditedAgo(updatedAt, now) {
+  const stamp = normalizeUpdatedAt(updatedAt);
+  if (stamp === undefined) return '';
+  const seconds = Math.floor((now - stamp) / 1000);
+  if (seconds < 45) return 'just now';
+  if (seconds < 3600) return `${Math.max(1, Math.floor(seconds / 60))}m ago`;
+  if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+  return `${Math.floor(seconds / 86400)}d ago`;
 }
 
 export function starterList(items) {
@@ -171,11 +206,14 @@ function normalizeV3(record) {
     if (!id || seen.has(id)) id = `list-${index + 1}`;
     while (seen.has(id)) id = `${id}-x`;
     seen.add(id);
-    lists.push({
+    const stamp = normalizeUpdatedAt(raw.updatedAt);
+    const entry = {
       id,
       name: sanitizeName(raw.name) || `List ${index + 1}`,
       items: normalizeItems(raw.items),
-    });
+    };
+    if (stamp !== undefined) entry.updatedAt = stamp;
+    lists.push(entry);
   });
 
   let activeListId = typeof record.activeListId === 'string' ? record.activeListId : '';
