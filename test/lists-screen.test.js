@@ -47,6 +47,7 @@ test('renderLibrary filters, sorts, and fills the hero', () => {
   assert.match(render, /el\('library-empty'\)/);
   const card = js.match(/function libraryCard\(entry\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
   assert.ok(card.length > 0);
+  assert.match(card, /state\.items\.length > 0/, 'the duel action is disabled for an empty active list');
   assert.match(card, /formatEditedAgo\(entry\.updatedAt/, 'the meta row uses the real relative time');
   assert.match(js, /btn\.setAttribute\('aria-label', ariaLabel\)/, 'the button helper labels assertively');
   for (const text of ['Active in tournament', 'Not active', 'Starter', 'Share list ', 'icon-btn--danger']) {

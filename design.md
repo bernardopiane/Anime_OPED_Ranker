@@ -110,7 +110,7 @@ added later; it is not required.
   the uppercase wordmark, one line of voice, and a client-side privacy card) above a
   **7 / 5 bento grid**. The wordmark sets on **one line** once the hero splits into a
   row at 75em, scaling with its own column so it never wraps or crowds the privacy
-  card. The main column holds the setup card and the playlist tool;
+  card. The main column holds the setup card;
   the side column holds the Twitch card and a real **Current roster** preview. The
   setup card carries the gradient rail, a **status pill** (dot + text: ready / error),
   a config strip (shuffle + CSV picker), one **Start** / **Resume** primary with an
@@ -160,27 +160,46 @@ on the obsidian ground:
 
 ## Lists — the library world
 
-The library is a quiet, workmanlike room next to the duel, not a third arena. It
-uses the same obsidian ground, card surfaces, rules, and coral action as the Start
-screen; no new colours, fonts, or motion are introduced.
+The library is the app's **Collection Manager** — a workroom next to the duel, not a
+third arena. It uses the same obsidian ground, card surfaces, rules, and coral action
+as the Start screen; no new colours, fonts, or motion are introduced.
 
-- **Macro — Shelf:** an uppercase `YOUR LIBRARY` kicker over an `h1` **Lists**, one
-  line of voice ("Build a YouTube ranking list, reuse it, or share it as one code."),
-  then a toolbar with **Back** on the left and **New list** / **Import code** on the
-  right. Below it, a vertical stack of list cards inside a borderless
-  `--color-paper-2` layer (`--radius-lg`) — the list cards are the only bordered
-  surfaces, so the panel never reads as a card inside a card.
-- **List card:** a `--color-paper` surface with a `--color-rule` border and
-  `--radius-md`. The head row pairs the list name (`--text-md`, wraps anywhere) with
-  a mono uppercase pill badge — filled `--color-accent` + `--color-accent-ink` for
-  **Active**, outlined `--color-paper-2` + `--color-muted` for **Starter**. The meta
-  line is mono `--text-xs` in `--color-muted` ("12 videos"). The active card swaps
-  its border for `--color-accent` and adds a 1px inset accent ring, so activation is
-  legible without a dropdown.
-- **Card actions:** a wrapped row of buttons at the card foot. **Use** is the filled
-  accent primary and appears only on inactive lists; **Edit**, **Share**, and
-  **Duplicate** / **Duplicate to edit** are outlined chips; **Delete** is an outlined
-  danger chip. The starter offers no Delete and no Use while active.
+- **Macro — Head row + hero:** a crumb row — a quiet **← Back to Arena** chip and a
+  mono `/ Collection Manager` label on the left, **Import code** / **New list**
+  (filled accent) on the right. Below it, a **Lists & video pools** hero panel on
+  `--color-paper-2` (`--radius-lg`) with a coral→cyan gradient rail, one line of voice
+  ("Build a YouTube ranking list, reuse it, or share it as one code."), and a live mono
+  stats line — `N Custom Lists · M Tracks · Active: <name>` — with cyan numbers and the
+  active name in coral. The starter list is excluded from both counts and never shows
+  a timestamp.
+- **Playlist tool:** the bookmarklet card lives here (it left the Start screen), at the
+  top of the panel. Same `playlist-tool` disclosure as before — all ids and behaviour
+  untouched — restyled as a collapsible tool card with an icon, a title/summary line,
+  and a chevron.
+- **Filter bar:** a real search field (**Search lists…**, name-only) beside a real
+  sort select — **Recently edited** (default), **Name (A–Z)**, **Track count**. Search
+  and sort compose, apply live over the whole library (including the starter card),
+  and reset whenever the page is opened. An empty result shows `--color-paper-3`
+  dashed empty state, no fake "no lists yet" cheerleading.
+- **List card:** a `--color-paper-3` surface with a `--color-rule` border,
+  `--radius-lg`, and a 2px inside rail — coral for the active list, neutral for the
+  starter. Anatomy, top to bottom: a mono uppercase pill chip (**Active in tournament**
+  coral on `--color-accent-soft` / **Starter** neutral / **Not active** outlined), the
+  list name (`--text-md`, wraps anywhere), and the meta line — mono `N tracks`, plus
+  `· Edited 3h ago` with a real store-backed `updatedAt` ("just now" / minutes /
+  hours / days; no timestamp is shown before the list's first edit). The active card
+  adds a soft coral glow and a 2px hover lift.
+- **Card actions:** a primary row — active lists carry **Resume** / **Duel** (to the
+  arena) plus **Edit**; inactive lists carry **Use** (filled accent) plus **Edit** —
+  and a right-aligned row of square icon buttons with `aria-label`s: **Share**,
+  **Duplicate** (or **Duplicate to edit** for the starter), and **Delete**
+  (`--color-danger` on hover; the starter offers no Delete). Custom-only metadata is
+  refused by design: no "Local Storage" / "YouTube Sync" labels, no cache size, no
+  "Backup All", no "Ready to Import" chip, no per-list type icons.
+- **Timestamps are real:** every content edit (rename, add, remove, move, retitle,
+  URL change), import, duplicate, and new-list creation stamps `updatedAt` at load
+  time in `Date.now()`; switching lists alone does not. Lists saved before the field
+  existed keep working and simply show no "Edited …" text until their first edit.
 - **Editor:** the same panel, swapped in place: toolbar with **Back to library**,
   **Duplicate**, and a mono video count, then the name field (capped at 32rem), the
   add-video form (URL + optional title, separated by rules above and below), and the

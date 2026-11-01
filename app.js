@@ -357,10 +357,13 @@ function libraryCard(entry) {
   const primary = document.createElement('div');
   primary.className = 'list-card-primary';
   if (isActive) {
-    primary.appendChild(uiButton(runInProgress() ? 'Resume' : 'Duel', () => {
+    const canDuel = state.items.length > 0;
+    const duelBtn = uiButton(runInProgress() ? 'Resume' : 'Duel', () => {
       showScreen('match');
       renderMatch();
-    }, 'primary', `Go to the duel for ${entry.name}`));
+    }, 'primary', canDuel ? `Go to the duel for ${entry.name}` : `${entry.name} has no videos yet — Edit it first`);
+    if (!canDuel) duelBtn.disabled = true;
+    primary.appendChild(duelBtn);
   } else {
     primary.appendChild(uiButton('Use', () => activateList(entry.id), 'primary', `Use list ${entry.name}`));
   }
