@@ -14,7 +14,8 @@ body {
   background: var(--color-paper);
   background-attachment: fixed;
   background-image:
-    radial-gradient(90% 60% at 50% -10%, color-mix(in oklab, var(--color-ink) 5%, transparent), transparent 70%);
+    radial-gradient(70% 48% at 10% -8%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 70%),
+    radial-gradient(60% 44% at 90% -6%, color-mix(in oklab, var(--color-team-b) 10%, transparent), transparent 72%);
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.55;
@@ -476,7 +477,6 @@ button:disabled {
   width: 2rem;
   height: 2rem;
   color: var(--color-accent-ink);
-  background: color-mix(in oklab, var(--color-paper) 22%, transparent);
   border-radius: var(--radius-sm);
 }
 .start-main-icon svg { width: 1.1rem; height: 1.1rem; }
@@ -489,12 +489,12 @@ button:disabled {
 .keycap {
   flex: 0 0 auto;
   padding: var(--space-3xs) var(--space-xs);
-  color: var(--color-accent-ink);
-  background: color-mix(in oklab, var(--color-paper) 30%, transparent);
+  color: var(--color-accent);
+  background: var(--color-accent-ink);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -885,7 +885,7 @@ button.subtle {
   min-height: calc(100dvh - var(--page-pad) - var(--page-pad));
 }
 
-.arena-bar {
+.arena-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -895,9 +895,57 @@ button.subtle {
   padding: var(--space-xs) var(--space-md);
   background: var(--color-paper-2);
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
 }
+.arena-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.arena-wordmark {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.arena-mode {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.arena-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+.arena-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 36px;
+  padding: var(--space-2xs) var(--space-sm);
+  color: var(--color-ink-soft);
+  background: var(--color-paper-3);
+  border-color: var(--color-rule);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+.arena-action:hover {
+  color: var(--color-ink);
+  border-color: var(--color-rule-strong);
+}
+.arena-action .control-icon { width: 1rem; height: 1rem; }
 .arena-round {
   display: flex;
   align-items: center;
@@ -954,6 +1002,20 @@ button.subtle {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.arena-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: var(--space-2xs) var(--space-sm) var(--space-2xs) var(--space-md);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
 .arena-chat-block {
   display: flex;
   align-items: center;
@@ -998,6 +1060,7 @@ button.subtle {
   gap: var(--space-xs);
   flex: 0 1 30rem;
   min-width: 15rem;
+  margin-inline-start: auto;
 }
 .sentiment-side {
   display: flex;
@@ -1030,8 +1093,8 @@ button.subtle {
   border-radius: inherit;
   transition: width var(--dur-short) var(--ease-out);
 }
-.sentiment-fill--a { width: 0; background: var(--color-team-a); }
-.sentiment-fill--b { width: 0; background: var(--color-team-b); }
+.sentiment-fill--a { width: 0; background: var(--color-team-a-fill); }
+.sentiment-fill--b { width: 0; background: var(--color-team-b-fill); }
 .vote-total {
   display: inline-flex;
   align-items: center;
@@ -1073,6 +1136,8 @@ button.subtle {
   --team-strong: var(--color-team-a-strong);
   --team-soft: var(--color-team-a-soft);
   --team-ink: var(--color-team-a-ink);
+  --team-fill: var(--color-team-a-fill);
+  --team-glow: var(--color-team-a-glow);
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -1081,11 +1146,11 @@ button.subtle {
   min-height: 0;
   padding: var(--space-md);
   cursor: pointer;
-  background-color: var(--color-paper-2);
-  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--team) 13%, transparent), transparent 9rem);
+  background-color: var(--color-paper-3);
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--team) 10%, transparent), transparent 8rem);
   border: 1px solid var(--color-rule);
-  border-block-start: 3px solid var(--team);
-  border-radius: var(--radius-lg);
+  border-block-start: 2px solid var(--team);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
   transition: background-color var(--dur-micro) var(--ease-out),
     border-color var(--dur-micro) var(--ease-out),
@@ -1096,10 +1161,12 @@ button.subtle {
   --team-strong: var(--color-team-b-strong);
   --team-soft: var(--color-team-b-soft);
   --team-ink: var(--color-team-b-ink);
+  --team-fill: var(--color-team-b-fill);
+  --team-glow: var(--color-team-b-glow);
 }
 .panel:focus-within {
-  border-color: var(--team-strong);
-  box-shadow: 0 0 0 2px var(--team);
+  border-color: var(--team);
+  box-shadow: 0 0 0 2px var(--team-glow), 0 18px 44px var(--team-glow);
 }
 
 .panel-head {
@@ -1121,7 +1188,7 @@ button.subtle {
   align-items: center;
   padding: 2px 0.5rem;
   color: var(--team-ink);
-  background: var(--team);
+  background: var(--team-fill);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -1140,31 +1207,20 @@ button.subtle {
 }
 .panel-chat .cmd--a,
 .panel-chat .cmd--b {
-  color: var(--team-soft);
-  background: var(--team);
+  color: var(--team-ink);
+  background: var(--team-fill);
   border-color: transparent;
 }
 .panel .title {
   margin: 0;
+  color: var(--color-ink);
   font-size: clamp(var(--text-lg), 2vw + 0.5rem, 2.15rem);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   overflow-wrap: anywhere;
   min-width: 0;
-}
-.keycap {
-  flex: 0 0 auto;
-  padding: 2px 8px;
-  color: var(--team-ink);
-  background: var(--team);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
 }
 
 .panel-stage {
@@ -1335,16 +1391,21 @@ button.subtle {
   margin-block-start: auto;
   padding: var(--space-xs) var(--space-md);
   color: var(--team-ink);
-  background: var(--team);
-  border-color: var(--team);
+  background: var(--team-fill);
+  border-color: var(--team-fill);
   border-radius: var(--radius-md);
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: normal;
   text-align: start;
+  transition: filter var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
 }
-.pick-btn:hover { filter: brightness(1.07); }
+.pick-btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 0 0 1px var(--team-glow), 0 12px 30px var(--team-glow);
+}
 .pick-btn .control-icon { width: 1.25rem; height: 1.25rem; }
 .pick-btn-main {
   display: flex;
@@ -1419,7 +1480,7 @@ button.subtle {
   border-radius: 50%;
   background:
     linear-gradient(var(--color-paper), var(--color-paper)) padding-box,
-    linear-gradient(135deg, var(--color-team-a), var(--color-team-b)) border-box;
+    linear-gradient(135deg, var(--color-team-a-fill), var(--color-team-b-fill)) border-box;
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: var(--text-md);
@@ -1439,7 +1500,7 @@ button.subtle {
   padding: var(--space-xs) var(--space-md);
   background: var(--color-paper-2);
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
 }
 .match-actions {
@@ -2037,13 +2098,13 @@ button.danger {
   }
   .playlist-tool > summary:hover { color: var(--color-accent-strong); }
   .panel:hover {
-    border-color: var(--team-strong);
-    box-shadow: var(--shadow-lift);
+    border-color: var(--team);
+    box-shadow: 0 0 0 1px var(--team-glow), 0 20px 48px var(--team-glow);
   }
   .pick-btn:hover {
     color: var(--team-ink);
-    background: var(--team-strong);
-    border-color: var(--team-strong);
+    background: var(--team-fill);
+    border-color: var(--team-fill);
   }
   .podium-slot:hover { transform: translateY(-2px); }
   #results-list li:hover { background: var(--color-paper-2); }
@@ -2096,8 +2157,51 @@ button.danger {
   .wordmark { font-size: clamp(3rem, 8.6cqw, 5.25rem); }
 }
 
+@media (min-width: 45.001em) and (min-height: 40em) {
+  #match-screen {
+    height: calc(100vh - var(--page-pad) - var(--page-pad));
+    height: calc(100dvh - var(--page-pad) - var(--page-pad));
+  }
+}
+
+/* Short, wide screens: compact the cockpit so the vote buttons and dock stay on
+   screen, and clamp pathological titles rather than letting them push the CTA out. */
+@media (min-width: 45.001em) and (max-height: 47em) {
+  #match-screen {
+    gap: var(--space-xs);
+    min-height: auto;
+  }
+  .arena-head {
+    gap: var(--space-2xs) var(--space-md);
+    padding-block: var(--space-2xs);
+  }
+  .arena-bar { padding-block: var(--space-2xs); }
+  .ladder { display: none; }
+  .panel {
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+  }
+  .panel-head { gap: var(--space-3xs); }
+  .panel .title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--text-md);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .panel .controls button { min-height: 36px; }
+  .pick-btn { min-height: 56px; }
+  .match-footer {
+    gap: var(--space-xs);
+    padding-block: var(--space-2xs);
+  }
+  .hint { display: none; }
+}
+
 @media (max-width: 45em) {
-  #panels { flex-direction: column; }
+  #panels { flex-direction: column; flex: 0 0 auto; }
+  .panel { flex: 0 0 auto; min-height: min(70vh, 30rem); }
+  .arena-head { gap: var(--space-xs) var(--space-sm); }
   .arena-bar { gap: var(--space-xs) var(--space-sm); }
   .arena-sentiment { flex: 1 1 100%; min-width: 0; }
   .vs-badge { padding-block: var(--space-2xs); }
@@ -2138,6 +2242,8 @@ button.danger {
   .start-stat-value--b { font-size: var(--text-xs); }
   .playlist-tool > summary { padding: var(--space-md); }
   .arena-round { gap: var(--space-2xs) var(--space-xs); }
+  .arena-wordmark { font-size: var(--text-sm); }
+  .arena-mode { display: none; }
   .chat-legend { white-space: normal; }
   .pick-btn {
     min-height: 56px;
@@ -2154,6 +2260,7 @@ button.danger {
     min-height: auto;
   }
   .arena-bar { padding-block: var(--space-2xs); }
+  .arena-head { padding-block: var(--space-2xs); }
   .ladder { display: none; }
   .panel { padding: var(--space-xs); gap: var(--space-xs); }
   .panel-head { gap: var(--space-3xs); }

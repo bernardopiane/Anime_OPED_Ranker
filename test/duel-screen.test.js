@@ -27,9 +27,13 @@ function matchBlock(source, opener) {
 }
 
 test('duel opens with a real arena status bar', () => {
-  assert.match(html, /<header class="arena-bar">/);
-  assert.ok(!html.includes('<header class="hud">'), 'the bare HUD was replaced by the arena bar');
+  assert.match(html, /<header class="arena-head">/);
+  assert.match(html, /<div class="arena-bar">/);
+  assert.ok(!html.includes('<header class="hud">'), 'the bare HUD was replaced by the arena head');
   assert.match(html, /<h1 class="hud-kicker">Duel<\/h1>/);
+  assert.match(html, /class="arena-wordmark">OP\/ED Ranker</);
+  assert.match(html, /class="arena-mode">Tournament mode</);
+  assert.match(html, /id="arena-lists-btn"/);
   assert.match(html, /id="progress-label"/);
   assert.match(html, /id="round-ladder"/);
   assert.match(html, /id="chat-status"/);
@@ -39,6 +43,10 @@ test('duel opens with a real arena status bar', () => {
   assert.match(html, /class="sentiment-track"[\s\S]{0,120}?role="meter"/);
   assert.match(html, /id="sentiment-fill-a"/);
   assert.match(html, /id="sentiment-fill-b"/);
+});
+
+test('the arena header opens the real library screen', () => {
+  assert.match(js, /el\('arena-lists-btn'\)\.addEventListener\('click', openLibrary\)/);
 });
 
 test('the vote total lives in the sentiment block, not the VS medallion', () => {
@@ -106,7 +114,7 @@ test('the vote CTA carries its command and keyboard hint', () => {
   assert.match(js, /arrow\.textContent = side === 'a' \? '←' : '→'/);
   assert.match(js, /pickBtn\.setAttribute\('aria-label', `Pick \$\{item\.title\}`\)/);
   assert.match(rule('.pick-btn'), /min-height:\s*60px/);
-  assert.match(rule('.pick-btn'), /background:\s*var\(--team\)/);
+  assert.match(rule('.pick-btn'), /background:\s*var\(--team-fill\)/);
   assert.match(rule('.pick-btn'), /color:\s*var\(--team-ink\)/);
 });
 
@@ -129,8 +137,8 @@ test('the sentiment bar renders the real tally and percentages', () => {
   assert.match(js, /track\.setAttribute\(\s*'aria-label',\s*`Chat sentiment: A \$\{counts\.percentA\}%, B \$\{counts\.percentB\}%`/);
   assert.match(js, /vs\.textContent = counts\.total === 1 \? '1 vote' : `\$\{counts\.total\} votes`/);
   assert.match(rule('.sentiment-track'), /display:\s*flex/);
-  assert.match(rule('.sentiment-fill--a'), /var\(--color-team-a\)/);
-  assert.match(rule('.sentiment-fill--b'), /var\(--color-team-b\)/);
+  assert.match(rule('.sentiment-fill--a'), /var\(--color-team-a-fill\)/);
+  assert.match(rule('.sentiment-fill--b'), /var\(--color-team-b-fill\)/);
 });
 
 test('the cockpit footer exposes undo, preview, pause, and master volume', () => {
@@ -163,7 +171,7 @@ test('arena and lane styling use the shared token system', () => {
   assert.match(bar, /border:\s*1px solid var\(--color-rule\)/);
   assert.match(bar, /border-radius:\s*var\(--radius-md\)/);
   assert.match(bar, /box-shadow:\s*var\(--shadow-card\)/);
-  assert.match(rule('.entry-chip'), /background:\s*var\(--team\)/);
+  assert.match(rule('.entry-chip'), /background:\s*var\(--team-fill\)/);
   assert.match(rule('.entry-chip'), /color:\s*var\(--team-ink\)/);
   assert.match(rule('.stage-state'), /position:\s*absolute/);
   assert.match(rule('.stage-state'), /pointer-events:\s*none/);
@@ -172,7 +180,7 @@ test('arena and lane styling use the shared token system', () => {
 
 test('the duel adapts to phones and short viewports', () => {
   const phone = css.slice(css.indexOf('@media (max-width: 45em)'));
-  assert.match(phone, /#panels \{ flex-direction: column; \}/);
+  assert.match(phone, /#panels \{ flex-direction: column; flex: 0 0 auto; \}/);
   assert.match(phone, /\.arena-sentiment \{ flex: 1 1 100%; min-width: 0; \}/);
   const narrow = css.slice(css.indexOf('@media (max-width: 30rem)'));
   assert.match(narrow, /\.pick-btn \{\s*min-height: 56px;/);
@@ -182,6 +190,21 @@ test('the duel adapts to phones and short viewports', () => {
   assert.match(short, /\.arena-bar \{ padding-block: var\(--space-2xs\); \}/);
 });
 
+test('the duel fits a short laptop without hiding the dock', () => {
+  assert.match(
+    css,
+    /@media \(min-width: 45\.001em\) and \(min-height: 40em\)[\s\S]{0,160}height:\s*calc\(100dvh/,
+  );
+  const compact = css.slice(css.indexOf('@media (min-width: 45.001em) and (max-height: 47em)'));
+  assert.match(compact, /-webkit-line-clamp:\s*3/);
+  assert.match(compact, /\.hint \{ display: none; \}/);
+});
+
+test('stacked phones give each contender room instead of squashing', () => {
+  const stack = css.slice(css.indexOf('@media (max-width: 45em)'));
+  assert.match(stack, /\.panel \{ flex: 0 0 auto; min-height: min\(70vh, 30rem\); \}/);
+});
+
 test('new motion is disabled under reduced motion', () => {
   const reduce = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
   assert.match(reduce, /\.sentiment-fill/);
@@ -189,7 +212,7 @@ test('new motion is disabled under reduced motion', () => {
 });
 
 test('design.md documents the duel system', () => {
-  assert.match(design, /arena status bar/i);
+  assert.match(design, /\*\*arena head\*\*/i);
   assert.match(design, /Vote entry A \/ Vote entry B/);
   assert.match(design, /Undo pick `Z`/);
   assert.match(design, /Sentiment bar/);
@@ -197,4 +220,12 @@ test('design.md documents the duel system', () => {
   assert.match(design, /Z` undoes the last pick/);
   assert.match(design, /no\s+"Match 7 of 16"/);
   assert.match(design, /never an estimated\s+percentage or a match count/);
+});
+
+test('design.md records the obsidian palette and omits invented chrome', () => {
+  assert.match(design, /#0a0e16/);
+  assert.match(design, /#ff4655/);
+  assert.match(design, /#00f2fe/);
+  assert.match(design, /Obsidian Arena/);
+  assert.match(design, /There is no[\s\S]{0,240}"Exit Tournament" chrome/);
 });

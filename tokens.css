@@ -33,6 +33,7 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
+  --radius-xl: 16px;
   --radius-pill: 999px;
 
   --page-pad: 1.5rem;
@@ -45,110 +46,118 @@
   --z-toast: 500;
 }
 
-/* Hallmark theme · Versus (custom dual light/dark) · duotone duel · base hue 285 */
-/* Team A stays warm, Team B stays cool, in both axes, so a side always reads the same. */
+/* Obsidian arena · dark-first esports system · coral A / cyan B */
+/* Side A is always coral and side B always cyan; only the light theme deepens text. */
 
 /* dark (default; also used when no theme is set) */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-paper: oklch(15% 0.020 285);
-  --color-paper-2: oklch(19% 0.024 285);
-  --color-paper-3: oklch(24% 0.028 285);
-  --color-rule: oklch(31% 0.030 285);
-  --color-rule-strong: oklch(48% 0.032 285);
-  --color-neutral: oklch(60% 0.018 285);
-  --color-muted: oklch(72% 0.016 285);
-  --color-ink-soft: oklch(85% 0.012 285);
-  --color-ink: oklch(96% 0.008 285);
+  --color-paper: #0a0e16;
+  --color-paper-2: #0f131c;
+  --color-paper-3: #181c24;
+  --color-rule: #232936;
+  --color-rule-strong: #3a4252;
+  --color-neutral: #64748b;
+  --color-muted: #94a3b8;
+  --color-ink-soft: #cbd5e1;
+  --color-ink: #f8fafc;
 
-  --color-accent: oklch(70% 0.185 34);
-  --color-accent-strong: oklch(76% 0.160 40);
-  --color-accent-soft: oklch(28% 0.080 34);
-  --color-accent-ink: oklch(17% 0.040 34);
-  --color-focus: oklch(80% 0.160 40);
+  --color-accent: #ff4655;
+  --color-accent-strong: #ff6b77;
+  --color-accent-soft: rgba(255, 70, 85, 0.15);
+  --color-accent-ink: #0a0e16;
+  --color-focus: #f8fafc;
 
-  --color-team-a: oklch(70% 0.185 34);
-  --color-team-a-strong: oklch(78% 0.150 40);
-  --color-team-a-soft: oklch(28% 0.080 34);
-  --color-team-a-ink: oklch(17% 0.040 34);
+  --color-team-a: #ff4655;
+  --color-team-a-strong: #ff6b77;
+  --color-team-a-soft: rgba(255, 70, 85, 0.15);
+  --color-team-a-ink: #0a0e16;
+  --color-team-a-fill: #ff4655;
+  --color-team-a-glow: rgba(255, 70, 85, 0.28);
 
-  --color-team-b: oklch(74% 0.125 200);
-  --color-team-b-strong: oklch(82% 0.110 200);
-  --color-team-b-soft: oklch(28% 0.060 210);
-  --color-team-b-ink: oklch(16% 0.030 210);
+  --color-team-b: #00f2fe;
+  --color-team-b-strong: #66f7ff;
+  --color-team-b-soft: rgba(0, 242, 254, 0.15);
+  --color-team-b-ink: #0a0e16;
+  --color-team-b-fill: #00f2fe;
+  --color-team-b-glow: rgba(0, 242, 254, 0.24);
 
-  --color-danger: oklch(70% 0.170 25);
-  --color-danger-soft: oklch(28% 0.070 25);
-  --color-media: oklch(11% 0.012 285);
-  --color-media-ink: oklch(92% 0.008 285);
-  --color-scrim: oklch(9% 0.020 285 / 0.70);
+  --color-danger: #ff6b6b;
+  --color-danger-soft: rgba(255, 107, 107, 0.15);
+  --color-media: #05070b;
+  --color-media-ink: #f8fafc;
+  --color-scrim: rgba(5, 7, 11, 0.72);
 
-  --crown-gold: oklch(86% 0.130 85);
-  --crown-silver: oklch(86% 0.015 250);
-  --crown-bronze: oklch(72% 0.100 55);
+  --crown-gold: #f6d27a;
+  --crown-silver: #cbd5e1;
+  --crown-bronze: #d08b52;
 
-  --color-champion: oklch(83% 0.140 84);
-  --color-champion-strong: oklch(89% 0.115 88);
-  --color-champion-soft: oklch(30% 0.060 82);
-  --color-champion-ink: oklch(25% 0.060 82);
-  --color-champion-text: oklch(86% 0.120 85);
-  --color-stage: oklch(11% 0.020 300);
+  --color-champion: #f6c96b;
+  --color-champion-strong: #ffdd94;
+  --color-champion-soft: rgba(246, 201, 107, 0.16);
+  --color-champion-ink: #2a1f08;
+  --color-champion-text: #f6c96b;
+  --color-stage: #0b0f18;
 
-  --shadow-modal: 0 20px 50px oklch(4% 0.02 285 / 0.55);
-  --shadow-card: 0 8px 22px oklch(5% 0.02 285 / 0.45);
-  --shadow-lift: 0 14px 34px oklch(5% 0.02 285 / 0.55);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-lift: 0 18px 44px rgba(0, 0, 0, 0.6);
 }
 
-/* light */
+/* light — daylight arena: white surfaces, same coral/cyan hues, deepened text */
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --color-paper: oklch(97% 0.010 285);
-  --color-paper-2: oklch(94% 0.014 285);
-  --color-paper-3: oklch(90% 0.018 285);
-  --color-rule: oklch(85% 0.016 285);
-  --color-rule-strong: oklch(68% 0.030 285);
-  --color-neutral: oklch(50% 0.020 285);
-  --color-muted: oklch(44% 0.020 285);
-  --color-ink-soft: oklch(35% 0.024 285);
-  --color-ink: oklch(23% 0.026 285);
+  --color-paper: #f8fafc;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #eef2f7;
+  --color-rule: #dbe3ee;
+  --color-rule-strong: #94a3b8;
+  --color-neutral: #64748b;
+  --color-muted: #475569;
+  --color-ink-soft: #334155;
+  --color-ink: #0a0e16;
 
-  --color-accent: oklch(46% 0.185 34);
-  --color-accent-strong: oklch(41% 0.180 34);
-  --color-accent-soft: oklch(93% 0.045 40);
-  --color-accent-ink: oklch(99% 0.010 40);
-  --color-focus: oklch(50% 0.200 34);
+  --color-accent: #c81e2e;
+  --color-accent-strong: #a81624;
+  --color-accent-soft: #fde8ea;
+  --color-accent-ink: #ffffff;
+  --color-focus: #c81e2e;
 
-  --color-team-a: oklch(46% 0.185 34);
-  --color-team-a-strong: oklch(41% 0.180 34);
-  --color-team-a-soft: oklch(93% 0.045 40);
-  --color-team-a-ink: oklch(99% 0.010 40);
+  --color-team-a: #c81e2e;
+  --color-team-a-strong: #a81624;
+  --color-team-a-soft: #fde8ea;
+  --color-team-a-ink: #0a0e16;
+  --color-team-a-fill: #ff4655;
+  --color-team-a-glow: rgba(255, 70, 85, 0.24);
 
-  --color-team-b: oklch(46% 0.120 220);
-  --color-team-b-strong: oklch(40% 0.125 220);
-  --color-team-b-soft: oklch(92% 0.040 215);
-  --color-team-b-ink: oklch(99% 0.010 215);
+  --color-team-b: #00707c;
+  --color-team-b-strong: #005a63;
+  --color-team-b-soft: #e2f8fa;
+  --color-team-b-ink: #0a0e16;
+  --color-team-b-fill: #00f2fe;
+  --color-team-b-glow: rgba(0, 242, 254, 0.22);
 
-  --color-danger: oklch(50% 0.200 25);
-  --color-danger-soft: oklch(94% 0.040 25);
-  --color-media: oklch(20% 0.020 285);
-  --color-media-ink: oklch(92% 0.008 285);
-  --color-scrim: oklch(30% 0.030 285 / 0.52);
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-media: #05070b;
+  --color-media-ink: #f8fafc;
+  --color-scrim: rgba(10, 14, 22, 0.55);
 
-  --crown-gold: oklch(70% 0.130 80);
-  --crown-silver: oklch(50% 0.015 250);
-  --crown-bronze: oklch(52% 0.095 55);
+  --crown-gold: #b07d14;
+  --crown-silver: #64748b;
+  --crown-bronze: #a05a2c;
 
-  --color-champion: oklch(78% 0.130 84);
-  --color-champion-strong: oklch(72% 0.150 84);
-  --color-champion-soft: oklch(94% 0.045 84);
-  --color-champion-ink: oklch(28% 0.070 82);
-  --color-champion-text: oklch(44% 0.130 78);
-  --color-stage: oklch(94% 0.035 85);
+  --color-champion: #d4a02a;
+  --color-champion-strong: #b3831a;
+  --color-champion-soft: #fdf3d9;
+  --color-champion-ink: #2a1f08;
+  --color-champion-text: #8a6410;
+  --color-stage: #fff8e7;
 
-  --shadow-modal: 0 20px 50px oklch(40% 0.04 285 / 0.28);
-  --shadow-card: 0 8px 22px oklch(40% 0.04 285 / 0.18);
-  --shadow-lift: 0 14px 34px oklch(40% 0.04 285 / 0.24);
+  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.28);
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --shadow-lift: 0 18px 44px rgba(15, 23, 42, 0.18);
 }

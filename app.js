@@ -781,6 +781,7 @@ async function init() {
   });
 
   el('lists-btn').addEventListener('click', openLibrary);
+  el('arena-lists-btn').addEventListener('click', openLibrary);
   el('lists-back-btn').addEventListener('click', () => showScreen('start'));
   el('editor-back-btn').addEventListener('click', openLibrary);
 

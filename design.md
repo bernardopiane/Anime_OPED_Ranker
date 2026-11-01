@@ -1,8 +1,8 @@
 # Design system — Anime OP/ED Ranker
 
-Locked by an Impeccable `redesign` pass (superseding the earlier Hallmark "Sakura" pass).
-This document is the source of truth for every screen. New screens must reuse these
-tokens, shapes, motion, and voice rather than inventing new ones.
+Locked by the 2026-10 Obsidian Arena pass, which supersedes the earlier "Versus"
+paper system. This document is the source of truth for every screen. New screens must
+reuse these tokens, shapes, motion, and voice rather than inventing new ones.
 
 ## Brief
 
@@ -10,68 +10,71 @@ tokens, shapes, motion, and voice rather than inventing new ones.
   endings into a personal ranking.
 - **Who it's for:** anime fans ranking OP/EDs, and the friends they share a ranking
   with.
-- **Tone:** bold-playful — a broadcast fight card. Confident and game-like, never
+- **Tone:** a dark esports broadcast — confident, loud at the right moments, never
   corporate or generic.
 - **Audience action per screen:** Start → begin or resume a ranking. Duel → pick a
   winner. Results → read, copy, or download the finished ranking. Library → manage,
   edit, share, or activate a list.
 
-## Theme — "Versus" (custom, dual light/dark)
+## Theme — "Obsidian Arena" (custom, dual light/dark)
 
-A tuned OKLCH duotone system, not a catalog theme: the app must run offline with
-system fonts only, so colour, shape, and motion carry the personality instead.
+A dark-first esports system: an obsidian stage, one coral contender, one cyan
+contender, white titles, slate meta. It runs offline with system fonts only, so
+colour, shape, and motion carry the personality.
 
 The core idea is **two sides of a duel, colour-coded for instant recognition**:
 
-- **Team A / accent — warm** (hue **34**, vermillion-coral). Also the primary action
-  colour, the left panel, and the `←` keycap.
-- **Team B — cool** (hue **200–220**, teal). The right panel and the `→` keycap.
-- **Ground — neutral indigo-plum** (hue **285**). Paper, rules, ink.
+- **Team A / accent — neon coral** (`#ff4655`). The primary action colour, the left
+  card, and the `←` keycap.
+- **Team B — electric cyan** (`#00f2fe`). The right card and the `→` keycap.
+- **Ground — obsidian** (`#0a0e16` base, `#0f131c` containers, `#181c24` cards).
 
-Warm/cool holds in *both* axes, so a side always reads the same. The two fills are
-near-complementary, so the diptych separates at a glance.
+The two solids are near-complementary and both take near-black ink, so the diptych
+separates at a glance and every label stays readable. Gold survives only as the
+Results reveal world.
 
-Axes: **light → dark (dual, user-toggleable)** · **system-native type** ·
-**chromatic-duotone (warm ↔ cool)**.
+Axes: **dark-first, light as a daylight variant** · **system-native type** ·
+**chromatic-duotone (coral ↔ cyan)**.
 
 ### Palette tokens (`tokens.css`)
 
 | token | dark (default) | light |
 | --- | --- | --- |
-| `--color-paper` | `oklch(15% 0.020 285)` | `oklch(97% 0.010 285)` |
-| `--color-paper-2` | `oklch(19% 0.024 285)` | `oklch(94% 0.014 285)` |
-| `--color-paper-3` | `oklch(24% 0.028 285)` | `oklch(90% 0.018 285)` |
-| `--color-rule` | `oklch(31% 0.030 285)` | `oklch(85% 0.016 285)` |
-| `--color-rule-strong` | `oklch(48% 0.032 285)` | `oklch(68% 0.030 285)` |
-| `--color-neutral` | `oklch(60% 0.018 285)` | `oklch(50% 0.020 285)` |
-| `--color-muted` | `oklch(72% 0.016 285)` | `oklch(44% 0.020 285)` |
-| `--color-ink-soft` | `oklch(85% 0.012 285)` | `oklch(35% 0.024 285)` |
-| `--color-ink` | `oklch(96% 0.008 285)` | `oklch(23% 0.026 285)` |
-| `--color-accent` (= team A) | `oklch(70% 0.185 34)` | `oklch(46% 0.185 34)` |
-| `--color-accent-strong` | `oklch(76% 0.160 40)` | `oklch(41% 0.180 34)` |
-| `--color-accent-soft` | `oklch(28% 0.080 34)` | `oklch(93% 0.045 40)` |
-| `--color-accent-ink` | `oklch(17% 0.040 34)` | `oklch(99% 0.010 40)` |
-| `--color-team-b` | `oklch(74% 0.125 200)` | `oklch(46% 0.120 220)` |
-| `--color-team-b-soft` | `oklch(28% 0.060 210)` | `oklch(92% 0.040 215)` |
-| `--color-team-b-ink` | `oklch(16% 0.030 210)` | `oklch(99% 0.010 215)` |
-| `--color-focus` | `oklch(80% 0.160 40)` | `oklch(50% 0.200 34)` |
-| `--color-media` | `oklch(11% 0.012 285)` | `oklch(20% 0.020 285)` |
-| `--color-media-ink` | `oklch(92% 0.008 285)` | `oklch(92% 0.008 285)` |
-| `--color-champion` | `oklch(83% 0.140 84)` | `oklch(78% 0.130 84)` |
-| `--color-stage` | `oklch(11% 0.020 300)` | `oklch(94% 0.035 85)` |
+| `--color-paper` | `#0a0e16` | `#f8fafc` |
+| `--color-paper-2` | `#0f131c` | `#ffffff` |
+| `--color-paper-3` | `#181c24` | `#eef2f7` |
+| `--color-rule` | `#232936` | `#dbe3ee` |
+| `--color-rule-strong` | `#3a4252` | `#94a3b8` |
+| `--color-neutral` | `#64748b` | `#64748b` |
+| `--color-muted` | `#94a3b8` | `#475569` |
+| `--color-ink-soft` | `#cbd5e1` | `#334155` |
+| `--color-ink` | `#f8fafc` | `#0a0e16` |
+| `--color-accent` / team A | `#ff4655` | `#c81e2e` |
+| `--color-team-a-fill` | `#ff4655` | `#ff4655` |
+| `--color-team-b` | `#00f2fe` | `#00707c` |
+| `--color-team-b-fill` | `#00f2fe` | `#00f2fe` |
+| `--color-team-a-ink` / `-b-ink` | `#0a0e16` | `#0a0e16` |
+| `--color-accent-ink` | `#0a0e16` | `#ffffff` |
+| `--color-media` | `#05070b` | `#05070b` |
+| `--color-champion` | `#f6c96b` | `#d4a02a` |
+| `--color-stage` | `#0b0f18` | `#fff8e7` |
 
-Team A is an alias of `--color-accent`; Team B has its own `--team-b*` family. Panels
-remap `--team*` per side, so one rule styles both. Semantic tokens (`--danger*`,
-`--crown-*`, `--shadow-*`) follow the same axis.
+Each team has three related tokens: a **text tone** (`--color-team-a` /
+`-b`, deepened on light surfaces), a **solid fill** (`--color-team-a-fill` /
+`-b-fill`, the neon used by vote buttons, chips, and the sentiment bar), and a **glow**
+(`rgba(...)` at 22–28%) used by card hover and focus rings. Panels remap the whole
+`--team*` family per side, so one rule styles both.
 
-The **champion family** (`--color-champion`, `-strong`, `-soft`, `-ink`, `-text`, plus
-`--color-stage`) is the gold used only by the Results screen. It is a fill
+Semantic tokens (`--danger*`, `--crown-*`, `--shadow-*`) follow the same axis. The
+**champion family** (`--color-champion`, `-strong`, `-soft`, `-ink`, `-text`, plus
+`--color-stage`) is gold used only by Results. It is a fill
 (`--color-champion` + `--color-champion-ink` text) and a text tone
 (`--color-champion-text`, ≥ 4.5:1 on paper); never gold body text on gold fill.
 
-Contrast targets: body ink ≥ 4.5:1 on paper, accent/team as text ≥ 4.5:1 on paper,
-and team-ink ≥ 4.5:1 on its team fill (light accents are held at L ≤ 46% so white
-keys/caps stay legible).
+Contrast targets: body ink ≥ 4.5:1 on paper, team text ≥ 4.5:1 on paper, and
+team-ink (`#0a0e16`) ≥ 4.5:1 on every team fill (coral 5.8:1, cyan 13.9:1). The light
+theme deepens team text to `#c81e2e` / `#00707c` while keeping neon fills for the
+buttons, so the daylight variant never washes out a label.
 
 ## Type
 
@@ -88,15 +91,17 @@ added later; it is not required.
 
 ## Shape
 
-- Cards, media panels, podium stands: `--radius-lg` (18px) / `--radius-md`.
-- Buttons: pill (`--radius-pill`).
-- Inputs, keycaps, badges, rungs: `--radius-sm` (8px) / pill.
+- Cards, panels, and the arena header/dock: `--radius-xl` (16px).
+- Media stages, buttons, inputs: `--radius-md` (12px).
+- Keycaps, badges, rungs: `--radius-sm` (8px); status chips and the theme toggle stay
+  pill-shaped.
 - Every interactive control keeps a **44×44 CSS-px hit target**, including the
   compact panel controls and the editor's row actions. Repetitive list actions and
   editor controls carry contextual `aria-label`s for screen readers.
-- Panels carry a **3px team-coloured top rail** and a soft team-tinted top wash. The
-  Start setup card and the Twitch card are the exceptions: a 3px gradient rail from
-  `--color-accent` through `--color-accent-strong` to `--color-team-b`, no wash — they
+- Contender cards carry a **2px team top rail**, a soft team-tinted top wash, a
+  1px `--color-rule` border, and a team glow on hover/focus. The Start setup card and
+  the Twitch card are the exceptions: a 3px gradient rail from `--color-accent`
+  through `--color-accent-strong` to `--color-team-b` (coral → cyan), no wash — they
   are control surfaces, not contestants.
 
 ## Macrostructures
@@ -108,35 +113,35 @@ added later; it is not required.
   card. The main column holds the setup card and the playlist tool;
   the side column holds the Twitch card and a real **Current roster** preview. The
   setup card carries the gradient rail, a **status pill** (dot + text: ready / error),
-  a config strip (shuffle + CSV picker), one **Start** / **Resume** primary (56px on
-  phones, 64px from 48em, 72px from 64em) with an `[Enter]` keycap, a secondary
-  **Lists** / **Reset** row, and a 3-up metrics strip
+  a config strip (shuffle + CSV picker), one **Start** / **Resume** primary with an
+  `[Enter]` keycap, a secondary **Lists** / **Reset** row, and a 3-up metrics strip
   (real entries, "Head-to-head", real rounds). A three-step **how it works** strip and
   the statement footer close the screen. Nothing on the screen invents data: the
   roster is the first five real items, and the counts come from the active list.
-- **Duel — Split Arena:** an **arena status bar** across the top, a diptych of two
-  lane cards, and a cockpit footer. The bar is a `--color-paper-2` surface with
-  `--color-rule`, `--radius-md`, and the card shadow: an accent **Duel** pill, the
-  real **Round N of M** in mono tabular figures, a round ladder, the chat chip with
-  its optional legend, and a split sentiment bar that only appears while chat is
-  active. Each lane card carries an `Entry A` / `Entry B` team chip, an optional
+- **Duel — Split Arena:** an **arena head** across the top, a **sentiment bar**, a
+  diptych of two contender cards, and a cockpit dock. The head is a `--color-paper-2`
+  surface with `--color-rule`, `--radius-xl`, and the card shadow: an uppercase
+  **OP/ED Ranker** wordmark over a coral **Tournament mode** kicker, an accent **Duel**
+  pill, the real **Round N of M** in mono tabular figures, a round ladder, the chat
+  chip, and a **Lists** shortcut into the real library. The sentiment bar below it
+  carries the chat legend and the split tally, and only appears while chat is active.
+  Each contender card carries an `Entry A` / `Entry B` team chip, an optional
   **Chat vote !1 / !2** hint, a large `h2` title, a media stage with a real playback
-  state badge, compact play / mute / restart controls, and a team-filled
-  **Vote entry A / B** button with its command and `←` / `→` hint. A split-ring
-  `VS` medallion separates the lanes — `V` in team A, `S` in team B. The footer is
-  the cockpit: **Undo pick `Z`**, **Clear votes** (chat only), **Preview ranking**,
-  **Pause & exit**, **Master volume**, and the interaction hint. The arena rests on
-  the clean neutral ground paper, elevating the lanes as distinct cards with card
-  shadows instead of leaking blotchy ambient radial washes into the margins. It
-  never invents a match count — only the round is known up front.
+  state badge, compact play / mute / restart controls, and a full-width solid
+  **Vote entry A / B** button with its command and `←` / `→` hint. A split-ring `VS`
+  medallion separates the cards — `V` in coral, `S` in cyan. The dock is the cockpit:
+  **Undo pick `Z`**, **Clear votes** (chat only), **Preview ranking**,
+  **Pause & exit**, **Master volume**, and the interaction hint. It never invents a
+  match count — only the round is known up front.
 - **Results — Awards Stage:** a heading over a spotlighted gold stage; the
   three-step podium stands on it (2nd left / 1st centre / 3rd right), then the
   index-first **Full ranking** board. This is the one screen that leaves the duel's
-  warm/cool duotone for a gold "reveal" world — see below.
+  coral/cyan duotone for a gold "reveal" world — see below.
 
 ### Results — the reveal world
 
-The payoff diverges from the duel on purpose. It is its own contained world:
+The payoff diverges from the duel on purpose. It is its own contained world, now lit
+on the obsidian ground:
 
 - **Stage:** a `--color-stage` panel lit by two stacked `--color-champion` spotlights
   (a wide cone plus a tight core) with a bottom floor-glow, a masked dot field, a
@@ -156,7 +161,7 @@ The payoff diverges from the duel on purpose. It is its own contained world:
 ## Lists — the library world
 
 The library is a quiet, workmanlike room next to the duel, not a third arena. It
-uses the same neutral ground, card surfaces, rules, and accent action as the Start
+uses the same obsidian ground, card surfaces, rules, and coral action as the Start
 screen; no new colours, fonts, or motion are introduced.
 
 - **Macro — Shelf:** an uppercase `YOUR LIBRARY` kicker over an `h1` **Lists**, one
@@ -172,8 +177,8 @@ screen; no new colours, fonts, or motion are introduced.
   line is mono `--text-xs` in `--color-muted` ("12 videos"). The active card swaps
   its border for `--color-accent` and adds a 1px inset accent ring, so activation is
   legible without a dropdown.
-- **Card actions:** a wrapped row of pill buttons at the card foot. **Use** is the
-  filled accent primary and appears only on inactive lists; **Edit**, **Share**, and
+- **Card actions:** a wrapped row of buttons at the card foot. **Use** is the filled
+  accent primary and appears only on inactive lists; **Edit**, **Share**, and
   **Duplicate** / **Duplicate to edit** are outlined chips; **Delete** is an outlined
   danger chip. The starter offers no Delete and no Use while active.
 - **Editor:** the same panel, swapped in place: toolbar with **Back to library**,
@@ -223,19 +228,20 @@ screen; no new colours, fonts, or motion are introduced.
   its outer edge (`panel-enter-a` / `panel-enter-b`, `backwards` fill so hover-lift
   still works afterwards). The unchanged side is never re-rendered, so its video
   keeps playing — picks feel instant.
-- Hover: panels deepen their border and lift a soft shadow (no surface tint, no
-  transform, `@media (hover: hover)`).
+- Hover: contender cards raise their border to the team colour and grow a team glow
+  (no transform, `@media (hover: hover)`). The vote CTA brightens and gains the same
+  glow.
 - Instant focus ring: `:focus-visible` outline, no delay.
 - Every animation is disabled under `prefers-reduced-motion: reduce`.
 
 ## Microinteractions
 
-- Buttons dip 1px on `:active`; the primary CTA is a filled pill that deepens on hover.
-- The per-side **Vote entry** button is a full-width, team-filled action pinned to
+- Buttons dip 1px on `:active`; the primary CTA is filled coral and deepens on hover.
+- The per-side **Vote entry** button is a full-width, solid team action pinned to
   the lane's foot — the explicit "this one" affordance, carrying the matching
-  `!1` / `!2` command and an `or press ← / →` hint.
-- Panels deepen their border and shadow on hover; both the panel and its vote
-  button use the team colour.
+  `!1` / `!2` command, an `or press ← / →` hint, and near-black ink.
+- Contender cards glow in their team colour on hover; the VS medallion is a coral →
+  cyan split ring.
 - The arena sentiment fill and the round ladder transition width / colour with
   `--dur-short` / `--ease-out`; the stage badge re-dots on paused / loading.
 - Results rows tint on hover; the champion's figure, stand rail, rank chip, and row
@@ -257,18 +263,18 @@ button stays the loudest thing on screen.
   five states: **Not connected**, **Connecting…**, **Connected to #name**,
   **Reconnecting in Ns…** (with "still trying" after repeated failures), and a
   terminal error in `--color-danger`. While active the input is disabled.
-- **HUD chat chip:** a mono, pill-shaped `--color-paper-3` chip inside the arena bar
-  that reads **Chat off** at rest, **#channel** with an `--color-accent` live dot
-  when connected, **Connecting… / Reconnecting…** in the muted tone otherwise, and
-  **Chat error** in `--color-danger`. Its dot is a pseudo-element, so the text is
-  the only content. Beside it, a **Chat voting `!1` for A / `!2` for B** legend
-  appears only while chat is active.
+- **HUD chat chip:** a mono, pill-shaped `--color-paper-3` chip in the arena head that
+  reads **Chat off** at rest, **#channel** with a coral live dot when connected,
+  **Connecting… / Reconnecting…** in the muted tone otherwise, and **Chat error** in
+  `--color-danger`. Its dot is a pseudo-element, so the text is the only content.
+  Beside it, a **Chat voting `!1` for A / `!2` for B** legend appears only while chat
+  is active.
 - **Sentiment bar:** the arena bar's split meter carries the real tally while chat is
   active — `!1` + team-A percentage on the left, the shared track in the middle, `!2`
   + team-B percentage on the right, and the total ("N votes") in a mono chip at the
-  end. Each fill uses its team colour and its width animates with `--dur-short` /
-  `--ease-out`; the track is a `role="meter"` with an aria-label that restates both
-  percentages. The whole block is hidden while chat is off.
+  end. The left fill is coral, the right is cyan, and each width animates with
+  `--dur-short` / `--ease-out`; the track is a `role="meter"` with an aria-label that
+  restates both percentages. The whole block is hidden while chat is off.
 - **Lane chat hint:** each lane shows a small **Chat vote `!1` / `!2`** hint beside its
   entry chip. The arena sentiment bar is the only tally; a lane never repeats a count or
   a fill of its own, and the hint is hidden when chat is off.
@@ -312,13 +318,13 @@ button stays the loudest thing on screen.
 
 ## CTA voice
 
-- **Primary** (Start / Resume): filled accent pill, `--color-accent-ink` text. The Start
-  primary is a full-width control that grows from 56px on phones to 72px on desktop,
-  carrying a play tile and an `[Enter]` keycap; below 30rem both the tile and the keycap
-  drop so the label keeps its full text. On the Results screen, **Play again** is the
-  filled gold `--color-champion` primary.
-- **Pick A / Pick B → Vote entry A / Vote entry B:** filled team pill, full width, at
-  the lane foot, with the matching `!1` / `!2` command and an `or press ← / →` hint.
+- **Primary** (Start / Resume): filled coral rect, `--color-accent-ink` text. The Start
+  primary is a full-width control carrying a play tile and an `[Enter]` keycap; below
+  30rem both the tile and the keycap drop so the label keeps its full text. On the
+  Results screen, **Play again** is the filled gold `--color-champion` primary.
+- **Pick A / Pick B → Vote entry A / Vote entry B:** solid coral (A) / cyan (B), full
+  width, uppercase and letterspaced, at the lane foot, with the matching `!1` / `!2`
+  command and an `or press ← / →` hint. Ink is near-black on both.
 - **Secondary** (Copy, Download, Undo pick, Preview ranking, Pause & exit, Clear
   votes, mute / restart): outlined chip. **Undo pick** carries a mono `Z` keycap in
   the cockpit.
@@ -341,12 +347,12 @@ Lists." · "Built for the eternal rewatch — rank the bangers, settle the debat
 - `test/styles.test.js` layout contracts are preserved (app width cap, 100dvh match
   screen, letterboxed media, phone stacking).
 - No inline colours/fonts in `styles.css` — tokens only.
-- Mobile-ready at 320 / 375 / 414 / 768.
+- Mobile-ready at 320 / 375 / 414 / 768; no horizontal overflow at any of them.
 - The match screen shows only the **round** (known up front), never an estimated
   percentage or a match count — the comparison count is choice-dependent. There is no
   "Match 7 of 16", "DUEL 07", "ROUND OF 32", "BO1", "1080p 60FPS", "Sync A/B",
   "Bracket View", or "Exit Tournament" chrome: every label on the screen maps to real
-  tournament state.
+  tournament state. There are no Bracket, Standings, or Match Log tabs.
 - The duel's chrome is token-only — `--color-paper-2/3`, `--color-rule`,
   `--color-muted`, `--color-ink`, `--team*`, `--color-accent`, `--color-danger`,
   `--font-mono`, and the existing radii / shadows. No new colours or fonts.
