@@ -24,6 +24,8 @@ import {
   sameStructure,
   isResumableRecord,
   normalizeRecord,
+  orderLibrary,
+  formatEditedAgo,
 } from './src/lists.js';
 import { encodeList, decodeList } from './src/share.js';
 import { normalizeYouTubeUrl, fetchVideoTitle } from './src/youtube.js';
@@ -51,6 +53,9 @@ const state = {
 };
 
 const el = (id) => document.getElementById(id);
+
+let libraryQuery = '';
+let librarySort = 'recent';
 
 function showScreen(name) {
   for (const screen of ['start', 'match', 'results', 'lists']) {
@@ -279,13 +284,38 @@ function uiButton(label, onClick, className, ariaLabel) {
   return btn;
 }
 
+const CARD_ICON_SHARE =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5" /><path d="M19 5l-8 8" /><path d="M9 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" /></svg>';
+const CARD_ICON_DUPLICATE =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>';
+const CARD_ICON_DELETE =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16" /><path d="M10 4h4a1 1 0 0 1 1 1v2H9V5a1 1 0 0 1 1-1z" /><path d="M6 7l1 13h10l1-13" /><path d="M10 11v6M14 11v6" /></svg>';
+
+function iconButton(label, onClick, svg, className = '') {
+  const btn = uiButton('', onClick, className, label);
+  btn.innerHTML = svg;
+  return btn;
+}
+
 function renderLibrary() {
-  const list = el('library-list');
-  if (!list) return;
-  list.innerHTML = '';
-  for (const entry of [state.starter, ...state.lists]) {
-    list.appendChild(libraryCard(entry));
+  const ul = el('library-list');
+  if (!ul) return;
+
+  const entries = orderLibrary([state.starter, ...state.lists], libraryQuery, librarySort);
+  ul.innerHTML = '';
+  for (const entry of entries) {
+    ul.appendChild(libraryCard(entry));
   }
+
+  const active = activeList();
+  el('library-stats').innerHTML = `<strong>${state.lists.length}</strong> Custom Lists&nbsp;&nbsp;·&nbsp;&nbsp;<strong>${state.lists.reduce((n, list) => n + list.items.length, 0)}</strong> Tracks&nbsp;&nbsp;·&nbsp;&nbsp;Active: <strong class="lists-hero-active">${active ? escapeHtml(active.name) : '—'}</strong>`;
+
+  const empty = el('library-empty');
+  empty.classList.toggle('hidden', entries.length !== 0);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 }
 
 function libraryCard(entry) {
@@ -293,49 +323,70 @@ function libraryCard(entry) {
   li.className = 'list-card';
   const isActive = entry.id === state.activeListId;
   if (isActive) li.classList.add('is-active');
+  if (entry.id === STARTER_ID) li.classList.add('is-starter');
 
-  const head = document.createElement('div');
-  head.className = 'list-card-head';
-  const title = document.createElement('h2');
-  title.textContent = entry.name;
-  head.appendChild(title);
+  const rail = document.createElement('div');
+  rail.className = 'list-card-rail';
 
-  const badge = document.createElement('span');
+  const badge = document.createElement('p');
+  badge.className = 'badge';
   if (isActive) {
-    badge.className = 'badge';
-    badge.textContent = 'Active';
-    head.appendChild(badge);
+    badge.classList.add('badge--active');
+    badge.textContent = 'Active in tournament';
   } else if (entry.id === STARTER_ID) {
-    badge.className = 'badge badge--muted';
+    badge.classList.add('badge--starter');
     badge.textContent = 'Starter';
-    head.appendChild(badge);
+  } else {
+    badge.classList.add('badge--idle');
+    badge.textContent = 'Not active';
   }
-  li.appendChild(head);
+  rail.appendChild(badge);
+
+  const title = document.createElement('h2');
+  title.classList.add('list-card-title');
+  title.textContent = entry.name;
+  rail.appendChild(title);
 
   const meta = document.createElement('p');
-  meta.className = 'list-card-meta';
+  meta.classList.add('list-card-meta');
   const count = entry.items.length;
-  meta.textContent = `${count} video${count === 1 ? '' : 's'}`;
-  li.appendChild(meta);
+  const ago = formatEditedAgo(entry.updatedAt, Date.now());
+  meta.innerHTML = `<strong>${count}</strong> track${count === 1 ? '' : 's'}${ago ? ` · Edited ${escapeHtml(ago)}` : ''}`;
+  rail.appendChild(meta);
 
-  const actions = document.createElement('div');
-  actions.className = 'actions';
-  if (!isActive) {
-    actions.appendChild(uiButton('Use', () => activateList(entry.id), 'primary', `Use list ${entry.name}`));
-  }
-  actions.appendChild(uiButton('Edit', () => openEditor(entry.id), '', `Edit list ${entry.name}`));
-  actions.appendChild(uiButton('Share', () => openShare(entry.id), '', `Share list ${entry.name}`));
-  if (entry.id === STARTER_ID) {
-    actions.appendChild(uiButton('Duplicate to edit', () => duplicateList(entry.id), '', `Duplicate list ${entry.name} to edit`));
+  const primary = document.createElement('div');
+  primary.className = 'list-card-primary';
+  if (isActive) {
+    primary.appendChild(uiButton(runInProgress() ? 'Resume' : 'Duel', () => {
+      showScreen('match');
+      renderMatch();
+    }, 'primary', `Go to the duel for ${entry.name}`));
   } else {
-    actions.appendChild(uiButton('Duplicate', () => duplicateList(entry.id), '', `Duplicate list ${entry.name}`));
-    actions.appendChild(uiButton('Delete', () => deleteList(entry.id), 'danger', `Delete list ${entry.name}`));
+    primary.appendChild(uiButton('Use', () => activateList(entry.id), 'primary', `Use list ${entry.name}`));
   }
-  li.appendChild(actions);
+  primary.appendChild(uiButton('Edit', () => openEditor(entry.id), '', `Edit list ${entry.name}`));
+  rail.appendChild(primary);
+
+  const icons = document.createElement('div');
+  icons.className = 'list-card-icons';
+  icons.appendChild(iconButton(`Share list ${entry.name}`, () => openShare(entry.id), CARD_ICON_SHARE, 'icon-btn'));
+  if (entry.id === STARTER_ID) {
+    icons.appendChild(iconButton(`Duplicate list ${entry.name} to edit`, () => duplicateList(entry.id), CARD_ICON_DUPLICATE, 'icon-btn'));
+  } else {
+    icons.appendChild(iconButton(`Duplicate list ${entry.name}`, () => duplicateList(entry.id), CARD_ICON_DUPLICATE, 'icon-btn'));
+    icons.appendChild(iconButton(`Delete list ${entry.name}`, () => deleteList(entry.id), CARD_ICON_DELETE, 'icon-btn icon-btn--danger'));
+  }
+  rail.appendChild(icons);
+
+  li.appendChild(rail);
   return li;
 }
 
 function openLibrary() {
+  libraryQuery = '';
+  librarySort = 'recent';
+  el('library-search').value = '';
+  el('library-sort').value = 'recent';
   showScreen('lists');
   el('editor-view').classList.add('hidden');
   el('library-view').classList.remove('hidden');
@@ -784,6 +835,14 @@ async function init() {
   el('arena-lists-btn').addEventListener('click', openLibrary);
   el('lists-back-btn').addEventListener('click', () => showScreen('start'));
   el('editor-back-btn').addEventListener('click', openLibrary);
+  el('library-search').addEventListener('input', (e) => {
+    libraryQuery = e.target.value;
+    renderLibrary();
+  });
+  el('library-sort').addEventListener('change', (e) => {
+    librarySort = e.target.value;
+    renderLibrary();
+  });
 
   el('new-list-btn').addEventListener('click', () => {
     const list = createList({ name: uniqueName('New list', listNames()), items: [], updatedAt: Date.now() });

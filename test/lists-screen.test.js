@@ -36,3 +36,29 @@ test('the playlist tool lives on the lists screen with untouched ids', () => {
   const start = html.slice(html.indexOf('class="start-grid"'), html.indexOf('class="start-steps"'));
   assert.ok(!start.includes('playlist-tool'), 'the start grid no longer hosts the tool');
 });
+
+test('renderLibrary filters, sorts, and fills the hero', () => {
+  assert.match(js, /^let libraryQuery = '';/m);
+  assert.match(js, /^let librarySort = 'recent';/m);
+  const render = js.match(/function renderLibrary\(\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.ok(render.length > 0);
+  assert.match(render, /orderLibrary\(/);
+  assert.match(render, /el\('library-stats'\)/);
+  assert.match(render, /el\('library-empty'\)/);
+  const card = js.match(/function libraryCard\(entry\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.ok(card.length > 0);
+  assert.match(card, /formatEditedAgo\(entry\.updatedAt/, 'the meta row uses the real relative time');
+  assert.match(js, /btn\.setAttribute\('aria-label', ariaLabel\)/, 'the button helper labels assertively');
+  for (const text of ['Active in tournament', 'Not active', 'Starter', 'Share list ', 'icon-btn--danger']) {
+    assert.ok(card.includes(text), `the card owns the "${text}" field`);
+  }
+  assert.ok(!/textContent = item\.type|YouTube Sync|Local Storage/.test(js), 'no invented origin labels');
+});
+
+test('the filter bar is wired and resets on open', () => {
+  assert.match(js, /el\('library-search'\)\.addEventListener\('input'/);
+  assert.match(js, /el\('library-sort'\)\.addEventListener\('change'/);
+  const open = js.match(/function openLibrary\(\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.match(open, /libraryQuery = '';/);
+  assert.match(open, /librarySort = 'recent';/);
+});
