@@ -154,42 +154,6 @@
                 </div>
               </div>
             </div>
-
-            <details id="playlist-tool" class="playlist-tool">
-              <summary>
-                <span class="playlist-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 6h11M4 12h11M4 18h7" />
-                    <path d="m16 15 5 3-5 3z" />
-                  </svg>
-                </span>
-                <span class="playlist-summary-copy">
-                  <span class="playlist-summary-title">Turn a YouTube playlist into a CSV</span>
-                  <span class="playlist-summary-sub">Open the playlist on YouTube, then run the bookmarklet.</span>
-                </span>
-              </summary>
-              <div class="playlist-body">
-                <label class="playlist-field">
-                  <span>Playlist link</span>
-                  <input id="playlist-url" type="url" placeholder="https://www.youtube.com/playlist?list=…" />
-                </label>
-                <button id="playlist-open-btn" type="button">Open playlist</button>
-                <p class="playlist-help">
-                  Drag this bookmarklet to your bookmarks bar once. Keep this app open, then click the bookmarklet on the YouTube playlist tab.
-                </p>
-                <div class="playlist-bookmarklet-actions">
-                  <a id="playlist-bookmarklet" href="#">Import playlist into Ranker</a>
-                  <button id="playlist-copy-bookmarklet" type="button">Copy bookmarklet</button>
-                </div>
-
-                <p id="playlist-status" class="playlist-status" role="status" aria-live="polite"></p>
-
-                <div class="actions">
-                  <button id="playlist-download-btn" type="button" disabled>Download CSV</button>
-                  <button id="playlist-use-btn" class="primary" type="button" disabled>Use this list</button>
-                </div>
-              </div>
-            </details>
           </div>
 
           <aside class="start-side">
@@ -379,20 +343,79 @@
 
       <section id="lists-screen" class="screen hidden">
         <header class="lists-head">
-          <p class="kicker">Your library</p>
-          <h1>Lists</h1>
-          <p class="lede">Build a YouTube ranking list, reuse it, or share it as one code.</p>
+          <div class="lists-head-row">
+            <div class="lists-crumb">
+              <button id="lists-back-btn" type="button"><span aria-hidden="true">&larr;</span> Back to Arena</button>
+              <span class="lists-crumb-label">/ Collection Manager</span>
+            </div>
+            <div class="lists-toolbar-actions">
+              <button id="import-list-btn" type="button">Import code</button>
+              <button id="new-list-btn" type="button" class="primary">New list</button>
+            </div>
+          </div>
+          <section class="lists-hero">
+            <h1>Lists &amp; video pools</h1>
+            <p class="lists-hero-sub">Build a YouTube ranking list, reuse it, or share it as one code.</p>
+            <p id="library-stats" class="lists-hero-stats" role="status" aria-live="polite"></p>
+          </section>
         </header>
 
         <div id="library-view" class="lists-panel">
-          <div class="lists-toolbar">
-            <button id="lists-back-btn" type="button">Back</button>
-            <div class="lists-toolbar-actions">
-              <button id="new-list-btn" type="button">New list</button>
-              <button id="import-list-btn" type="button">Import code</button>
+          <details id="playlist-tool" class="playlist-tool">
+            <summary>
+              <span class="playlist-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h11M4 12h11M4 18h7" />
+                  <path d="m16 15 5 3-5 3z" />
+                </svg>
+              </span>
+              <span class="playlist-summary-copy">
+                <span class="playlist-summary-title">Turn a YouTube playlist into a CSV</span>
+                <span class="playlist-summary-sub">Open the playlist on YouTube, then run the bookmarklet.</span>
+              </span>
+            </summary>
+            <div class="playlist-body">
+              <label class="playlist-field">
+                <span>Playlist link</span>
+                <input id="playlist-url" type="url" placeholder="https://www.youtube.com/playlist?list=…" />
+              </label>
+              <button id="playlist-open-btn" type="button">Open playlist</button>
+              <p class="playlist-help">
+                Drag this bookmarklet to your bookmarks bar once. Keep this app open, then click the bookmarklet on the YouTube playlist tab.
+              </p>
+              <div class="playlist-bookmarklet-actions">
+                <a id="playlist-bookmarklet" href="#">Import playlist into Ranker</a>
+                <button id="playlist-copy-bookmarklet" type="button">Copy bookmarklet</button>
+              </div>
+
+              <p id="playlist-status" class="playlist-status" role="status" aria-live="polite"></p>
+
+              <div class="actions">
+                <button id="playlist-download-btn" type="button" disabled>Download CSV</button>
+                <button id="playlist-use-btn" class="primary" type="button" disabled>Use this list</button>
+              </div>
             </div>
+          </details>
+
+          <div class="lists-filter">
+            <label class="field lists-filter-search">
+              <span class="sr-only">Search lists</span>
+              <input id="library-search" type="search" placeholder="Search lists…" autocomplete="off" />
+            </label>
+            <label class="field lists-filter-sort">
+              <span class="sr-only">Sort lists</span>
+              <select id="library-sort">
+                <option value="recent">Recently edited</option>
+                <option value="name">Name (A–Z)</option>
+                <option value="tracks">Track count</option>
+              </select>
+            </label>
           </div>
           <ul id="library-list" class="library-list" aria-label="Your lists"></ul>
+          <p id="library-empty" class="lists-empty hidden" role="status">
+            <span>No lists match your search.</span>
+          </p>
+        </div>
         </div>
 
         <div id="editor-view" class="lists-panel hidden">

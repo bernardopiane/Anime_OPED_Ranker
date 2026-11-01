@@ -22,8 +22,8 @@ test('start screen groups hero, setup card, and streamer tools', () => {
   assert.ok(grid.includes('class="start-main"'));
   assert.ok(grid.includes('class="start-side"'));
   assert.ok(
-    grid.indexOf('playlist-tool') < grid.indexOf('twitch-card'),
-    'the playlist tool follows the setup card in the main column',
+    !grid.includes('playlist-tool'),
+    'the playlist tool moved to the Lists screen',
   );
   assert.ok(
     grid.indexOf('twitch-card') < grid.indexOf('roster-card'),
@@ -161,7 +161,7 @@ test('the start card animation only staggers real children', () => {
   const delays = [...css.matchAll(/#start-screen \.start-card > \*:nth-child\((\d+)\)/g)].map((m) =>
     Number(m[1]),
   );
-  const card = html.slice(html.indexOf('class="start-card"'), html.indexOf('<details id="playlist-tool"'));
+  const card = html.slice(html.indexOf('class="start-card"'), html.indexOf('class="start-side"'));
   const children = ['start-card-head', 'start-options', 'start-actions', 'start-metrics'];
   for (const child of children) {
     assert.ok(card.includes(`class="${child}"`), `the card has a ${child} block`);

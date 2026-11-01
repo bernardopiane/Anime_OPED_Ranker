@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 const js = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 test('list edits stamp updatedAt at the choke point', () => {
   const apply = js.match(/function applyListEdit\(before, after\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
@@ -12,4 +13,26 @@ test('list edits stamp updatedAt at the choke point', () => {
   assert.match(js, /duplicateList\(id\)\s*\{[\s\S]{0,400}?updatedAt:\s*Date\.now\(\)/);
   assert.match(js, /importShareCode\(\)\s*\{[\s\S]{0,900}?updatedAt:\s*Date\.now\(\)/);
   assert.match(js, /el\('new-list-btn'\)\.addEventListener\('click'[\s\S]{0,300}?updatedAt:\s*Date\.now\(\)/);
+});
+
+test('the lists screen is the collection manager', () => {
+  assert.match(html, /<div class="lists-head-row">/);
+  assert.match(html, /id="lists-back-btn"[\s\S]{0,120}Back to Arena/);
+  assert.match(html, /<span class="lists-crumb-label">\/ Collection Manager<\/span>/);
+  assert.match(html, /<section class="lists-hero"/);
+  assert.match(html, /id="library-stats"/);
+  assert.match(html, /id="library-search" type="search"/);
+  assert.match(html, /<option value="recent">Recently edited<\/option>/);
+  assert.match(html, /<option value="name">Name \(A–Z\)<\/option>/);
+  assert.match(html, /<option value="tracks">Track count<\/option>/);
+  assert.match(html, /id="library-empty"/);
+});
+
+test('the playlist tool lives on the lists screen with untouched ids', () => {
+  const lists = html.slice(html.indexOf('<section id="lists-screen"'));
+  for (const id of ['playlist-tool', 'playlist-url', 'playlist-open-btn', 'playlist-bookmarklet', 'playlist-copy-bookmarklet', 'playlist-status', 'playlist-download-btn', 'playlist-use-btn']) {
+    assert.ok(lists.includes(`id="${id}"`), `${id} is on the lists screen`);
+  }
+  const start = html.slice(html.indexOf('class="start-grid"'), html.indexOf('class="start-steps"'));
+  assert.ok(!start.includes('playlist-tool'), 'the start grid no longer hosts the tool');
 });
