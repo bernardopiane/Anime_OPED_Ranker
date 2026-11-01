@@ -13,6 +13,7 @@ test('list edits stamp updatedAt at the choke point', () => {
   assert.match(js, /duplicateList\(id\)\s*\{[\s\S]{0,400}?updatedAt:\s*Date\.now\(\)/);
   assert.match(js, /importShareCode\(\)\s*\{[\s\S]{0,900}?updatedAt:\s*Date\.now\(\)/);
   assert.match(js, /el\('new-list-btn'\)\.addEventListener\('click'[\s\S]{0,300}?updatedAt:\s*Date\.now\(\)/);
+  assert.match(js, /function createAndActivate\(items, name\)\s*\{[\s\S]{0,300}?updatedAt:\s*Date\.now\(\)/, 'file/playlist imports stamp too');
 });
 
 test('the lists screen is the collection manager', () => {
@@ -74,4 +75,10 @@ test('the collection manager styles carry the obsidian system', () => {
   assert.match(css, /\.list-card\.is-active\s*\{[^}]*var\(--color-accent\)/, 'the active card carries the coral rail');
   assert.match(css, /\.icon-btn\s*\{[^}]*min-height:\s*2\.25rem/, 'icon buttons are square tap targets');
   assert.match(css, /\.icon-btn--danger[^}]*var\(--color-danger\)/, 'the delete button owns the danger colour');
+});
+
+test('the editor toolbar keeps its row layout after the toolbar refactor', () => {
+  assert.match(css, /\.lists-toolbar\s*\{[^}]*display:\s*flex/, 'the editor wrapper still gets the flex row');
+  const mq = css.slice(css.indexOf('max-width: 35em'), css.indexOf('max-width: 35em') + 900);
+  assert.match(mq, /\.lists-toolbar\s*\{[^}]*align-items:\s*stretch/, 'narrow screens stretch the editor toolbar');
 });

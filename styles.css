@@ -1964,6 +1964,14 @@ button.subtle {
   border-radius: var(--radius-lg);
 }
 
+.lists-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
 .lists-filter {
   display: flex;
   flex-wrap: wrap;
@@ -2371,6 +2379,7 @@ button.danger {
 @media (max-width: 35em) {
   .lists-panel { padding: var(--space-md); }
   .lists-head-row { align-items: stretch; }
+  .lists-toolbar { align-items: stretch; }
   .lists-toolbar-actions { width: 100%; }
   .lists-toolbar-actions button { flex: 1 1 auto; }
   .lists-filter-search { flex: 1 1 100%; }

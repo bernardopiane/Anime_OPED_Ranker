@@ -249,7 +249,7 @@ function activateList(id) {
 }
 
 function createAndActivate(items, name) {
-  const list = createList({ name: uniqueName(name, listNames()), items });
+  const list = createList({ name: uniqueName(name, listNames()), items, updatedAt: Date.now() });
   state.lists.push(list);
   activateList(list.id);
   showScreen('start');
