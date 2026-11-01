@@ -68,9 +68,8 @@ tool relocated there from the Start screen.
   identical; markers (`#playlist-…`) untouched so `app.js` needs no rewiring.
 - **Search / sort bar:** text input (placeholder "Search lists…", labelled)
   + `select` (Recently edited / Name (A–Z) / Track count). Both live in a
-  module-level filter state defaulting on every `openLibrary` reset? No —
-  state persists within the session between visits only for unintended
-  confusion; `openLibrary()` resets search and sort to defaults.
+  module-level filter state; `openLibrary()` resets search and sort to
+  their defaults so the page always opens neutral.
 - **Library grid:** two-column card grid (single column at narrow widths).
   Each card: status chip ("Active in tournament" coral / "Not active" neutral;
   starter card chip "Starter"), title, meta row `N tracks · Edited 3h ago`
