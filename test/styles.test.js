@@ -64,7 +64,7 @@ test('the active list card is outlined with the accent colour', () => {
 });
 
 test('list counts and card headings can wrap long names', () => {
-  assert.match(rule('.list-card-head h2'), /overflow-wrap:\s*anywhere/);
+  assert.match(rule('.list-card-title'), /overflow-wrap:\s*anywhere/);
   assert.match(rule('.list-count'), /font-variant-numeric:\s*tabular-nums/);
 });
 

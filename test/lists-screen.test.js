@@ -62,3 +62,15 @@ test('the filter bar is wired and resets on open', () => {
   assert.match(open, /libraryQuery = '';/);
   assert.match(open, /librarySort = 'recent';/);
 });
+
+const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+
+test('the collection manager styles carry the obsidian system', () => {
+  assert.match(css, /\.lists-hero\s*\{[^}]*background:\s*var\(--color-paper-2\)/);
+  assert.match(css, /\.lists-hero-stats\s*strong\s*\{/, 'stat numbers get their own emphasis');
+  assert.match(css, /\.badge--active\s*\{[^}]*var\(--color-accent\)/, 'the active chip is coral');
+  assert.match(css, /\.library-list\s*\{[^}]*display:\s*grid/m, 'the cards render as a grid');
+  assert.match(css, /\.list-card\.is-active\s*\{[^}]*var\(--color-accent\)/, 'the active card carries the coral rail');
+  assert.match(css, /\.icon-btn\s*\{[^}]*min-height:\s*2\.25rem/, 'icon buttons are square tap targets');
+  assert.match(css, /\.icon-btn--danger[^}]*var\(--color-danger\)/, 'the delete button owns the danger colour');
+});
