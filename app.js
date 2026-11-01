@@ -255,7 +255,7 @@ function applyListEdit(before, after) {
   if (index === -1) return false;
   const structural = !sameStructure(before.items, after.items);
   const active = after.id === state.activeListId;
-  state.lists[index] = after;
+  state.lists[index] = after !== before ? { ...after, updatedAt: Date.now() } : after;
   if (active) {
     state.items = after.items;
     if (structural) {
@@ -524,7 +524,7 @@ function removeListItem(listId, itemId) {
 function duplicateList(id) {
   const source = findList(id);
   if (!source) return;
-  const copy = createList({ name: uniqueName(source.name, listNames()), items: source.items });
+  const copy = createList({ name: uniqueName(source.name, listNames()), items: source.items, updatedAt: Date.now() });
   state.lists.push(copy);
   persist();
   openEditor(copy.id);
@@ -681,7 +681,7 @@ async function importShareCode() {
     setShareStatus('That code is not a valid list.', true);
     return;
   }
-  const list = createList({ name: uniqueName(decoded.name, listNames()), items: decoded.items });
+  const list = createList({ name: uniqueName(decoded.name, listNames()), items: decoded.items, updatedAt: Date.now() });
   state.lists.push(list);
   persist();
   renderLibrary();
@@ -786,7 +786,7 @@ async function init() {
   el('editor-back-btn').addEventListener('click', openLibrary);
 
   el('new-list-btn').addEventListener('click', () => {
-    const list = createList({ name: uniqueName('New list', listNames()), items: [] });
+    const list = createList({ name: uniqueName('New list', listNames()), items: [], updatedAt: Date.now() });
     state.lists.push(list);
     persist();
     openEditor(list.id);
