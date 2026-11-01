@@ -954,6 +954,9 @@ function updateVoteVisibility() {
   document.querySelectorAll('.arena-sentiment').forEach((node) => {
     node.classList.toggle('hidden', !visible);
   });
+  document.querySelectorAll('.arena-bar').forEach((node) => {
+    node.classList.toggle('hidden', !visible);
+  });
 }
 
 function handleChatMessage({ username, text }) {

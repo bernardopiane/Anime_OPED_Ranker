@@ -28,7 +28,7 @@ function matchBlock(source, opener) {
 
 test('duel opens with a real arena status bar', () => {
   assert.match(html, /<header class="arena-head">/);
-  assert.match(html, /<div class="arena-bar">/);
+  assert.match(html, /<div class="arena-bar hidden">/);
   assert.ok(!html.includes('<header class="hud">'), 'the bare HUD was replaced by the arena head');
   assert.match(html, /<h1 class="hud-kicker">Duel<\/h1>/);
   assert.match(html, /class="arena-wordmark">OP\/ED Ranker</);
@@ -123,6 +123,7 @@ test('chat chrome stays hidden until the chat is active', () => {
   assert.match(js, /function updateVoteVisibility\(\)\s*\{[\s\S]*?const visible = chatActive\(\)/);
   assert.match(js, /querySelectorAll\('\.chat-legend'\)/);
   assert.match(js, /querySelectorAll\('\.arena-sentiment'\)/);
+  assert.match(js, /querySelectorAll\('\.arena-bar'\)[\s\S]{0,120}classList\.toggle\('hidden', !visible\)/);
   assert.match(js, /querySelector\('\.panel-chat'\)/);
   assert.doesNotMatch(js, /vote-meter/);
   assert.doesNotMatch(css, /\.vote-meter/);
