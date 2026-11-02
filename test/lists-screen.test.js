@@ -114,3 +114,26 @@ test('the editor toolbar keeps its row layout after the toolbar refactor', () =>
   const mq = css.slice(css.indexOf('max-width: 35em'), css.indexOf('max-width: 35em') + 900);
   assert.match(mq, /\.lists-toolbar\s*\{[^}]*align-items:\s*stretch/, 'narrow screens stretch the editor toolbar');
 });
+
+test('the top bar styles carry the obsidian system', () => {
+  assert.match(css, /\.topbar\s*\{[^}]*position:\s*sticky/, 'the bar sticks to the top');
+  assert.match(css, /\.topbar\s*\{[^}]*background:\s*var\(--color-paper-2\)/);
+  assert.match(css, /\.topbar-chip\.is-live/, 'live state has its own dim/lit styling');
+  const mq = css.slice(css.indexOf('max-width: 35em'), css.indexOf('max-width: 35em') + 1400);
+  assert.match(mq, /\.topbar-sub\s*\{[^}]*display:\s*none/, 'the subtitle drops out on narrow screens');
+});
+
+test('the playlist tool renders as the three-step card', () => {
+  assert.match(css, /\.playlist-steps\s*\{[^}]*display:\s*grid/, 'the steps form a grid');
+  const stepsBlock = css.match(/\.playlist-steps\s*\{[^}]*\}/)?.[0] ?? '';
+  assert.match(stepsBlock, /grid-template-columns:\s*repeat\(3/, 'three equal columns');
+  const mq = css.slice(css.indexOf('max-width: 35em'), css.indexOf('max-width: 35em') + 1400);
+  assert.match(mq, /\.playlist-steps\s*\{[^}]*grid-template-columns:\s*1fr/, 'columns collapse on narrow screens');
+  assert.match(css, /\.playlist-drag-btn[^}]*var\(--color-accent\)/, 'the drag link is the coral affordance');
+  assert.match(css, /\.playlist-foot\s*\{[^}]*display:\s*flex/, 'the footer is a split row');
+  assert.match(css, /\.playlist-tool-chip/, 'the tool chip is styled');
+});
+
+test('the hero title is uppercase like the mockup', () => {
+  assert.match(css, /\.lists-hero h1\s*\{[^}]*text-transform:\s*upper/, 'the h1 sets in caps');
+});

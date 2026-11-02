@@ -2040,6 +2040,7 @@ function syncTopbarMute() {
   const btn = el('topbar-mute');
   if (!btn) return;
   const muted = !(masterVolume > 0);
+  btn.classList.toggle('is-muted', muted);
   const icon = muted ? TOPBAR_ICON_MUTED : TOPBAR_ICON_VOLUME;
   if (btn.dataset.icon !== (muted ? 'mute' : 'volume')) {
     btn.dataset.icon = muted ? 'mute' : 'volume';
