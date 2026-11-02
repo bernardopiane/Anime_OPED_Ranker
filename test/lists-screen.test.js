@@ -62,6 +62,15 @@ test('step 2 warns the playlist must be fully scrolled before the bookmarklet ru
     'the panel explains the YouTube limitation');
 });
 
+test('the step cards bottom-align their actions on one rhythm', () => {
+  const step = css.match(/\.playlist-step\s*\{[^}]*\}/)?.[0] ?? '';
+  assert.match(step, /gap:\s*var\(--space-xs\)/, 'steps breathe beyond the hairline gap');
+  const steps = css.match(/\.playlist-steps\s*\{[^}]*\}/)?.[0] ?? '';
+  assert.match(steps, /gap:\s*var\(--space-md\)/, 'the three cards separate by a full unit');
+  assert.match(css, /\.playlist-step > \.playlist-drag-btn,\s*\n\.playlist-step > \.playlist-field,\s*\n\.playlist-step > \.playlist-step-info\s*\{[^}]*margin-top:\s*auto/,
+    'every step tail rides the bottom edge so the actions align across cards');
+});
+
 test('the lists hero carries the mockup voice', () => {
   assert.match(html, /<h1>Lists &amp; video pools<\/h1>/);
   assert.match(html, /Manage, seed, and share your custom and imported video playlists for ranked tournament duels\./);

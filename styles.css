@@ -1003,14 +1003,14 @@ button.subtle {
 .playlist-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-sm);
+  gap: var(--space-md);
 }
 
 .playlist-step {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
   padding: var(--space-md);
   background: var(--color-paper);
   border: 1px solid var(--color-rule);
@@ -1119,6 +1119,10 @@ button.subtle {
 .playlist-foot-actions { margin-block-start: 0; }
 .playlist-status { min-height: 1.25rem; margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
 .playlist-status.is-error { color: var(--color-danger); }
+
+.playlist-step > .playlist-drag-btn,
+.playlist-step > .playlist-field,
+.playlist-step > .playlist-step-info { margin-top: auto; }
 
 .playlist-step-warn {
   display: flex;
@@ -2576,7 +2580,7 @@ button.danger {
   #lists-screen { max-width: var(--shell-lg); }
   #results-screen { max-width: var(--shell-lg); }
   .lists-hero h1 { font-size: calc(var(--text-2xl) * 1.25); }
-  .playlist-steps { gap: var(--space-md); }
+  .playlist-steps { gap: var(--space-lg); }
 }
 
 @media (min-width: 75em) {
