@@ -53,6 +53,15 @@ test('the playlist tool is a three-step card with a footer', () => {
   assert.match(tool, /<a id="playlist-bookmarklet"/, 'the bookmarklet stays a draggable link');
 });
 
+test('step 2 warns the playlist must be fully scrolled before the bookmarklet runs', () => {
+  const tool = html.slice(html.indexOf('<details id="playlist-tool"'), html.indexOf('</details>'));
+  const step2 = tool.slice(tool.indexOf('class="playlist-step playlist-step-2"'), tool.indexOf('class="playlist-step playlist-step-3"'));
+  assert.match(step2, /Scroll down until the playlist is fully loaded/i,
+    'step 2 carries the scroll demand before the trip');
+  assert.match(step2, /YouTube only loads videos while you scroll/i,
+    'the panel explains the YouTube limitation');
+});
+
 test('the lists hero carries the mockup voice', () => {
   assert.match(html, /<h1>Lists &amp; video pools<\/h1>/);
   assert.match(html, /Manage, seed, and share your custom and imported video playlists for ranked tournament duels\./);

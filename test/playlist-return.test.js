@@ -17,6 +17,13 @@ test('a returning bookmarklet import lands directly on the lists page', () => {
     'the import hash is still cleaned up');
 });
 
+test('opening the playlist repeats the scroll demand at the moment of departure', () => {
+  assert.match(js, /Playlist opened\.[^']*[^']*scroll down until the playlist is fully loaded/i,
+    'the go-to-YouTube status demands the full scroll');
+  assert.match(js, /YouTube only loads videos while you scroll/i,
+    'the departure status explains why the scroll is mandatory');
+});
+
 test('init lands on start before the playlist tool restores, so the return route wins', () => {
   assert.ok(init.length > 0, 'init exists');
   const startIdx = init.indexOf("showScreen('start');");

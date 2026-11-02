@@ -2170,7 +2170,7 @@ function initPlaylistTool() {
       return;
     }
     playlistWindow.focus();
-    playlistStatus('Playlist opened. Click the saved bookmarklet on the YouTube tab to import its videos.');
+    playlistStatus('Playlist opened. Scroll down until the playlist is fully loaded, then click the saved bookmarklet — YouTube only loads videos while you scroll.');
   });
 
   el('playlist-copy-bookmarklet').addEventListener('click', async () => {
