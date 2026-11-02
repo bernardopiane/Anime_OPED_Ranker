@@ -68,6 +68,14 @@ test('normalizePlaylistItems validates and de-duplicates extracted videos', () =
   ]);
 });
 
+test('bookmarklet scans the whole playlist page for watch links', () => {
+  const code = createPlaylistBookmarklet('https://ranker.example/', 'https://ranker.example');
+  assert.match(code, /document\.querySelectorAll\('a\[href\*="\/watch\?v="\]'\)/,
+    'the scan reads document-level watch links');
+  assert.ok(!code.includes('.ytItemSectionRendererHost'),
+    'the dead .ytItemSectionRendererHost wrapper is gone from the scan');
+});
+
 test('bookmarklet sends only indexed videos from the active playlist', () => {
   const playlistId = 'PLtarget123';
   const links = [
@@ -88,7 +96,6 @@ test('bookmarklet sends only indexed videos from the active playlist', () => {
       textContent: '',
     };
   });
-  const host = { querySelectorAll: () => links };
   let message;
   runInNewContext(
     createPlaylistBookmarklet('https://ranker.example/', 'https://ranker.example')
@@ -96,7 +103,7 @@ test('bookmarklet sends only indexed videos from the active playlist', () => {
     {
       URL,
       location: { href: `https://www.youtube.com/playlist?list=${playlistId}` },
-      document: { querySelectorAll: () => [host] },
+      document: { querySelectorAll: (sel) => (sel.includes('/watch?v=') ? links : []) },
       window: {
         opener: { closed: false, postMessage: (payload) => { message = payload; } },
       },
