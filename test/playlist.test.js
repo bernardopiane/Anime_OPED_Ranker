@@ -68,6 +68,16 @@ test('normalizePlaylistItems validates and de-duplicates extracted videos', () =
   ]);
 });
 
+test('the bookmarklet warns that YouTube only loads playlist videos while you scroll', () => {
+  const code = createPlaylistBookmarklet('https://ranker.example/', 'https://ranker.example');
+  assert.match(code, /alert\('No playlist videos found\. Scroll down until the playlist is fully loaded, then try again\.'\)/,
+    'the empty-page alert tells the user to scroll the lazy-loaded list');
+  assert.match(code, /YouTube only loads the playlist videos while you scroll/,
+    'the success alert explains the YouTube limitation');
+  assert.match(code, /scroll all the way down and run the bookmarklet again/,
+    'the success alert says how to capture the rest of the list');
+});
+
 test('bookmarklet scans the whole playlist page for watch links', () => {
   const code = createPlaylistBookmarklet('https://ranker.example/', 'https://ranker.example');
   assert.match(code, /document\.querySelectorAll\('a\[href\*="\/watch\?v="\]'\)/,
