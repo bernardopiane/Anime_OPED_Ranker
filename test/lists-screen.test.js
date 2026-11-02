@@ -38,6 +38,21 @@ test('the playlist tool lives on the lists screen with untouched ids', () => {
   assert.ok(!start.includes('playlist-tool'), 'the start grid no longer hosts the tool');
 });
 
+test('the playlist tool is a three-step card with a footer', () => {
+  const tool = html.slice(html.indexOf('<details id="playlist-tool"'), html.indexOf('</details>'));
+  assert.ok(tool.length > 0);
+  const steps = ['playlist-step-1', 'playlist-step-2', 'playlist-step-3'];
+  for (const step of steps) {
+    assert.ok(tool.includes(`class="playlist-step ${step}"`), `${step} exists`);
+  }
+  assert.match(tool, /Drag to Bookmarks Bar/, 'step 1 leads with the drag affordance');
+  assert.match(tool, /Copy Code/, 'copy is its own step-1 action');
+  assert.match(tool, /Go to YouTube/, 'step 2 opens the playlist');
+  assert.match(tool, /send you back|sends you back|right back/i, 'step 3 describes the real auto-return');
+  assert.match(tool, /id="playlist-foot"/, 'the footer row exists');
+  assert.match(tool, /<a id="playlist-bookmarklet"/, 'the bookmarklet stays a draggable link');
+});
+
 test('renderLibrary filters, sorts, and fills the hero', () => {
   assert.match(js, /^let libraryQuery = '';/m);
   assert.match(js, /^let librarySort = 'recent';/m);
