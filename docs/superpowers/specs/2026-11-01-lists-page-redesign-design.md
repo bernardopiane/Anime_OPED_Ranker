@@ -66,6 +66,57 @@ tool relocated there from the Start screen.
   current playlist URL input, "Open playlist", bookmarklet link/copy,
   status line, and CSV / "Use this list" actions. All ids and behaviour stay
   identical; markers (`#playlist-…`) untouched so `app.js` needs no rewiring.
+
+### Top bar (global, real state only — topbar-and-tool-fidelity round)
+
+A sticky `header#topbar` above every screen, in the Obsidian Arena language.
+Every element is backed by actual app state; nothing is invented:
+
+- **Brand block:** wordmark `OP/ED RANKER` (accented "Ranker") plus a mono
+  kicker "CHAMPIONSHIP EDITION" (drops out ≤35em).
+- **Tournament Mode chip** (`#topbar-mode`): a `role="status"` chip that is
+  lit (`is-live`, coral + glow dot) only while `runInProgress() &&
+  !isComplete(state.tournament)`; dim and aria-labelled with the real state
+  otherwise. Updated from `updateResumeButton()` via `setTopbarMode()`.
+- **Twitch chip** (`#topbar-chat`): mirrors the existing `#chat-status` state
+  machine — `setChatChip` updates BOTH targets; the start-card chip may be
+  absent, and a missing target never throws.
+- **Mute button** (`#topbar-mute`): toggles `masterVolume` between 0 and the
+  last non-zero value (`lastMasterVolume`, default 1). Icon + `aria-label`
+  + an `is-muted` danger class follow; `syncTopbarMute()` runs at the top of
+  `applyAudio()` so the match-screen volume slider keeps the bar truthful,
+  and a stored 0 volume renders muted on reload.
+- **Keys button + popover** (`#topbar-keys` / `#topbar-shortcuts`): a
+  non-modal `aria-expanded` popover (no focus trap) listing ONLY the real
+  bindings: Enter start/resume, ←/→ vote, U mute left player, Z undo,
+  Escape close modals. Closes on outside click and Escape.
+- **Gear = the existing `#theme-toggle`** relocated into the bar; the id and
+  aria contract (`aria-label="Dark theme"`) are unchanged, `initTheme()` and
+  the inert-page lookup still find it by id.
+
+### The playlist tool as the three-step bookmarklet card
+
+The tool card body is the mockup's three-column grid (one column ≤35em),
+with numbered step headers — all ids and behaviours identical, no
+`app.js` rewiring beyond what the new markup requires:
+
+1. **Add bookmarklet** — the red draggable `<a id="playlist-bookmarklet">`
+   ("★ Drag to Bookmarks Bar") stays a real `href` link, plus a "Copy Code"
+   button.
+2. **Open playlist** — the `#playlist-url` input and "Go to YouTube" button
+   (the old "Open playlist" button).
+3. **Click & auto-return** — describes the honest flow: click the bookmark
+   on the YouTube tab, it pulls the tracks and redirects back via the
+   `#playlist-import=` hash with the list mounted, "Automatic redirect &
+   instant load".
+
+A split footer row (`#playlist-foot`) carries the live `#playlist-status`
+line (still `role="status"`) and the help note on the left, and
+"Download CSV" + "Use this list" on the right. Supporting copy changes:
+hero sub reads "Manage, seed, and share your custom and imported video
+playlists for ranked tournament duels."; header actions carry download/plus
+glyphs; card primaries carry play (Duel/Resume) and flag (Use) glyphs via
+the `has-glyph` button variant; the hero `h1` sets uppercase.
 - **Search / sort bar:** text input (placeholder "Search lists…", labelled)
   + `select` (Recently edited / Name (A–Z) / Track count). Both live in a
   module-level filter state; `openLibrary()` resets search and sort to

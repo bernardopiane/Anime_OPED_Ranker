@@ -286,6 +286,7 @@ function applyListEdit(before, after) {
 function uiButton(label, onClick, className, ariaLabel, icon = '') {
   const btn = document.createElement('button');
   btn.type = 'button';
+  if (className) btn.className = className;
   if (icon) {
     btn.classList.add('has-glyph');
     btn.innerHTML = icon;
@@ -295,7 +296,6 @@ function uiButton(label, onClick, className, ariaLabel, icon = '') {
   } else {
     btn.textContent = label;
   }
-  if (className) btn.className = className;
   if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
   btn.addEventListener('click', onClick);
   return btn;

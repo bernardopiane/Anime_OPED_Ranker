@@ -70,6 +70,17 @@ test('the card primaries carry glyphs from the mockup', () => {
   assert.ok(card.includes('CARD_ICON_USE'), 'Use carries its flag glyph');
 });
 
+test('glyph buttons keep their has-glyph class at runtime', () => {
+  const fn = js.match(/function uiButton\([\s\S]*?\n\}/)?.[0] ?? '';
+  const setClass = fn.indexOf('btn.className = className;');
+  const addGlyph = fn.indexOf("btn.classList.add('has-glyph')");
+  assert.ok(setClass !== -1 && addGlyph !== -1 && setClass < addGlyph,
+    'the static class is assigned before has-glyph joins it');
+  const headRow = html.slice(html.indexOf('<div class="lists-head-row">'), html.indexOf('<div class="lists-head-row">') + 1100);
+  assert.match(headRow, /id="import-list-btn"[^>]*class="has-glyph"/, 'Import code stays flexed');
+  assert.match(headRow, /id="new-list-btn"[^>]*class="primary has-glyph"/, 'New list stays flexed');
+});
+
 test('renderLibrary filters, sorts, and fills the hero', () => {
   assert.match(js, /^let libraryQuery = '';/m);
   assert.match(js, /^let librarySort = 'recent';/m);
