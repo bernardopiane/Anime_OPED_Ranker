@@ -109,6 +109,7 @@ test('the filter bar is wired and resets on open', () => {
 });
 
 const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+const tokens = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
 
 test('the collection manager styles carry the obsidian system', () => {
   assert.match(css, /\.lists-hero\s*\{[^}]*background:\s*var\(--color-paper-2\)/);
@@ -149,15 +150,20 @@ test('the hero title is uppercase like the mockup', () => {
   assert.match(css, /\.lists-hero h1\s*\{[^}]*text-transform:\s*upper/, 'the h1 sets in caps');
 });
 
-test('the collection manager widens on large displays', () => {
-  const wideStart = css.indexOf('Collection Manager wide tiers');
-  assert.ok(wideStart !== -1, 'the wide tiers section exists');
+test('the app shares one wide-display shell ladder across screens', () => {
+  assert.match(tokens, /--shell-md:\s*76rem/, 'tokens.css owns the compact shell');
+  assert.match(tokens, /--shell-lg:\s*88rem/, 'tokens.css owns the full shell');
+  assert.match(css, /#start-screen\s*\{[^}]*max-width:\s*var\(--shell-lg\)/, 'start rides the full shell');
+  assert.match(css, /#results-screen\s*\{[^}]*max-width:\s*var\(--shell-md\)/, 'results ride the compact shell');
+  const wideStart = css.indexOf('App-wide shell tiers');
+  assert.ok(wideStart !== -1, 'the shared tier section exists');
   const wide = css.slice(wideStart);
   const tier1 = wide.match(/@media \(min-width: 64em\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
   const tier2 = wide.match(/@media \(min-width: 90em\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
   assert.ok(tier1.length > 0 && tier2.length > 0, 'both tiers are media blocks');
-  assert.match(tier1, /#lists-screen\s*\{[^}]*max-width:\s*76rem/, 'desktop tier matches the results-screen width');
-  assert.match(tier2, /#lists-screen\s*\{[^}]*max-width:\s*88rem/, 'the widest tier matches the start-screen width');
+  assert.match(tier1, /#lists-screen\s*\{[^}]*max-width:\s*var\(--shell-md\)/, 'desktop tier matches the results-screen width');
+  assert.match(tier2, /#lists-screen\s*\{[^}]*max-width:\s*var\(--shell-lg\)/, 'the widest tier matches the start-screen width');
+  assert.match(tier2, /#results-screen\s*\{[^}]*max-width:\s*var\(--shell-lg\)/, 'results scale up on the widest tier too');
   assert.match(tier1, /\.lists-hero\s*\{[^}]*padding-inline:\s*var\(--space-xl\)/, 'the hero earns more air on wide displays');
   assert.match(tier2, /\.lists-hero h1\s*\{[^}]*font-size:\s*calc\(/, 'the hero headline scales up from its token');
 });

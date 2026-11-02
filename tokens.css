@@ -38,6 +38,10 @@
 
   --page-pad: 1.5rem;
 
+  /* App-wide shell ladder for large displays */
+  --shell-md: 76rem; /* compact shell — results, lists on desktop */
+  --shell-lg: 88rem; /* full shell — start, and every screen ≥90em */
+
   --z-base: 1;
   --z-raised: 10;
   --z-dropdown: 100;

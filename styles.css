@@ -294,7 +294,7 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
-  max-width: 88rem;
+  max-width: var(--shell-lg);
   margin-inline: auto;
   padding-block-start: clamp(4rem, 8vh, 5.5rem);
   padding-block-end: clamp(var(--space-2xl), 10vh, 5rem);
@@ -1811,7 +1811,7 @@ button.subtle {
 /* -------------------------------------------------------------- Results ---- */
 
 #results-screen {
-  max-width: 76rem;
+  max-width: var(--shell-md);
   margin-inline: auto;
   padding-block-start: clamp(var(--space-lg), 6vh, var(--space-2xl));
 }
@@ -2544,9 +2544,9 @@ button.danger {
   }
 }
 
-/* Collection Manager wide tiers */
+/* App-wide shell tiers */
 @media (min-width: 64em) {
-  #lists-screen { max-width: 76rem; }
+  #lists-screen { max-width: var(--shell-md); }
   .lists-hero {
     padding: var(--space-xl);
     padding-inline: var(--space-xl);
@@ -2558,7 +2558,8 @@ button.danger {
 }
 
 @media (min-width: 90em) {
-  #lists-screen { max-width: 88rem; }
+  #lists-screen { max-width: var(--shell-lg); }
+  #results-screen { max-width: var(--shell-lg); }
   .lists-hero h1 { font-size: calc(var(--text-2xl) * 1.25); }
   .playlist-steps { gap: var(--space-md); }
 }
