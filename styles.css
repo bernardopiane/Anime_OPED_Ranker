@@ -2544,6 +2544,25 @@ button.danger {
   }
 }
 
+/* Collection Manager wide tiers */
+@media (min-width: 64em) {
+  #lists-screen { max-width: 76rem; }
+  .lists-hero {
+    padding: var(--space-xl);
+    padding-inline: var(--space-xl);
+  }
+  .lists-hero h1 { font-size: calc(var(--text-2xl) * 1.1); }
+  .lists-panel { padding: var(--space-xl); }
+  .playlist-tool > summary { padding: var(--space-lg); }
+  .playlist-body { padding: 0 var(--space-xl) var(--space-lg); }
+}
+
+@media (min-width: 90em) {
+  #lists-screen { max-width: 88rem; }
+  .lists-hero h1 { font-size: calc(var(--text-2xl) * 1.25); }
+  .playlist-steps { gap: var(--space-md); }
+}
+
 @media (min-width: 75em) {
   .start-hero {
     flex-direction: row;
