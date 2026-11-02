@@ -53,6 +53,23 @@ test('the playlist tool is a three-step card with a footer', () => {
   assert.match(tool, /<a id="playlist-bookmarklet"/, 'the bookmarklet stays a draggable link');
 });
 
+test('the lists hero carries the mockup voice', () => {
+  assert.match(html, /<h1>Lists &amp; video pools<\/h1>/);
+  assert.match(html, /Manage, seed, and share your custom and imported video playlists for ranked tournament duels\./);
+});
+
+test('the header actions carry glyphs from the mockup', () => {
+  const headRow = html.slice(html.indexOf('<div class="lists-head-row">'), html.indexOf('<div class="lists-head-row">') + 1100);
+  assert.match(headRow, /<path d="M12 3v14"[\s\S]{0,300}?Import code/, 'Import carries its download glyph');
+  assert.match(headRow, /<path d="M12 5v14M5 12h14"[\s\S]{0,300}?New list/, 'New list carries its plus glyph');
+});
+
+test('the card primaries carry glyphs from the mockup', () => {
+  const card = js.match(/function libraryCard\(entry\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.ok(card.includes('CARD_ICON_RESUME'), 'Resume duels carries a play glyph');
+  assert.ok(card.includes('CARD_ICON_USE'), 'Use carries its flag glyph');
+});
+
 test('renderLibrary filters, sorts, and fills the hero', () => {
   assert.match(js, /^let libraryQuery = '';/m);
   assert.match(js, /^let librarySort = 'recent';/m);

@@ -283,10 +283,18 @@ function applyListEdit(before, after) {
   return true;
 }
 
-function uiButton(label, onClick, className, ariaLabel) {
+function uiButton(label, onClick, className, ariaLabel, icon = '') {
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.textContent = label;
+  if (icon) {
+    btn.classList.add('has-glyph');
+    btn.innerHTML = icon;
+    const text = document.createElement('span');
+    text.textContent = label;
+    btn.appendChild(text);
+  } else {
+    btn.textContent = label;
+  }
   if (className) btn.className = className;
   if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
   btn.addEventListener('click', onClick);
@@ -299,6 +307,10 @@ const CARD_ICON_DUPLICATE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>';
 const CARD_ICON_DELETE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16" /><path d="M10 4h4a1 1 0 0 1 1 1v2H9V5a1 1 0 0 1 1-1z" /><path d="M6 7l1 13h10l1-13" /><path d="M10 11v6M14 11v6" /></svg>';
+const CARD_ICON_RESUME =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8V4z" /></svg>';
+const CARD_ICON_USE =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18" /><path d="M5 4h13l-3 4 3 4H5" /></svg>';
 
 function iconButton(label, onClick, svg, className = '') {
   const btn = uiButton('', onClick, className, label);
@@ -370,11 +382,11 @@ function libraryCard(entry) {
     const duelBtn = uiButton(runInProgress() ? 'Resume' : 'Duel', () => {
       showScreen('match');
       renderMatch();
-    }, 'primary', canDuel ? `Go to the duel for ${entry.name}` : `${entry.name} has no videos yet — Edit it first`);
+    }, 'primary', canDuel ? `Go to the duel for ${entry.name}` : `${entry.name} has no videos yet — Edit it first`, CARD_ICON_RESUME);
     if (!canDuel) duelBtn.disabled = true;
     primary.appendChild(duelBtn);
   } else {
-    primary.appendChild(uiButton('Use', () => activateList(entry.id), 'primary', `Use list ${entry.name}`));
+    primary.appendChild(uiButton('Use', () => activateList(entry.id), 'primary', `Use list ${entry.name}`, CARD_ICON_USE));
   }
   primary.appendChild(uiButton('Edit', () => openEditor(entry.id), '', `Edit list ${entry.name}`));
   rail.appendChild(primary);
