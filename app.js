@@ -955,9 +955,9 @@ async function init() {
     persist();
   });
 
+  showScreen('start');
   initPlaylistTool();
   initTwitch();
-  showScreen('start');
 }
 
 function setChatStatus(message, isError) {
@@ -2140,14 +2140,16 @@ function importPlaylistItems(items) {
 function restorePlaylistImport() {
   if (!location.hash.startsWith('#playlist-import=')) return;
   const encoded = new URLSearchParams(location.hash.slice(1)).get('playlist-import');
+  let restored;
   try {
-    importPlaylistItems(JSON.parse(encoded || 'null'));
+    restored = JSON.parse(encoded || 'null');
+    importPlaylistItems(restored);
   } catch {
     playlistStatus('The returned playlist data was invalid. Run the bookmarklet again.', true);
   }
+  if (pendingPlaylistItems) showScreen('lists');
   history.replaceState(null, '', `${location.pathname}${location.search}`);
 }
-
 function initPlaylistTool() {
   if (!el('playlist-tool')) return;
 
