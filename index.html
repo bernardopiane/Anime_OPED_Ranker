@@ -24,21 +24,51 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <button
-      id="theme-toggle"
-      class="theme-toggle"
-      type="button"
-      aria-label="Dark theme"
-      aria-pressed="true"
-    >
-      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.2" />
-        <path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" />
-      </svg>
-      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-      </svg>
-    </button>
+    <header id="topbar" class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-wordmark" id="topbar-wordmark">OP/ED <b>Ranker</b></span>
+        <span class="topbar-sub">Championship Edition</span>
+        <span id="topbar-mode" class="topbar-chip" role="status" aria-label="No tournament in progress">Tournament Mode</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="topbar-keys" type="button" aria-expanded="false" aria-controls="topbar-shortcuts" aria-label="Keyboard shortcuts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="6.5" width="19" height="11" rx="2" />
+            <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 13.5h10" />
+          </svg>
+          <span class="keycap">←→</span>
+        </button>
+        <span id="topbar-chat" class="topbar-chip topbar-chat" role="status">Twitch</span>
+        <button id="topbar-mute" type="button" aria-label="Mute all videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9h4l5-4v14l-5-4H4V9Z" />
+            <path d="M16.5 9.5a4.5 4.5 0 0 1 0 5" />
+          </svg>
+        </button>
+        <button
+          id="theme-toggle"
+          class="topbar-theme"
+          type="button"
+          aria-label="Dark theme"
+          aria-pressed="true"
+        >
+          <svg class="topbar-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2" />
+            <path d="M12 2.8v2.4M12 18.8v2.4M4.8 7.2l2 1.2M17.2 15.6l2 1.2M4.8 16.8l2-1.2M17.2 8.4l2-1.2" />
+          </svg>
+        </button>
+      </div>
+      <div id="topbar-shortcuts" class="topbar-shortcuts hidden" role="dialog" aria-label="Keyboard shortcuts" aria-modal="false">
+        <h2>Keyboard shortcuts</h2>
+        <ul>
+          <li><span class="keycap">Enter</span> Start or resume the duel</li>
+          <li><span class="keycap">←</span><span class="keycap">→</span> Vote for a side</li>
+          <li><span class="keycap">U</span> Mute or unmute the left player</li>
+          <li><span class="keycap">Z</span> Undo the last vote</li>
+          <li><span class="keycap">Esc</span> Close modals</li>
+        </ul>
+      </div>
+    </header>
     <main id="app">
       <p id="warning" class="warning hidden">
         Progress can’t be saved — storage is unavailable or full. Your ranking will still work during this session.

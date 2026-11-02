@@ -158,6 +158,15 @@ function updateResumeButton() {
     if (label) label.textContent = 'Resume';
     resumeBtn.classList.add('hidden');
   }
+  setTopbarMode();
+}
+
+function setTopbarMode() {
+  const chip = el('topbar-mode');
+  if (!chip) return;
+  const live = runInProgress() && !isComplete(state.tournament);
+  chip.classList.toggle('is-live', live);
+  chip.setAttribute('aria-label', live ? 'A tournament is in progress' : 'No tournament in progress');
 }
 
 function setStartStatus(message, isError) {
@@ -1032,15 +1041,25 @@ function handleChatMessage({ username, text }) {
 
 function setChatChip(status) {
   const chip = el('chat-status');
-  if (!chip) return;
-  let text = 'Chat off';
-  if (status.state === 'connected') text = `#${status.channel}`;
-  else if (status.state === 'connecting') text = 'Connecting…';
-  else if (status.state === 'reconnecting') text = 'Reconnecting…';
-  else if (status.state === 'error') text = 'Chat error';
-  chip.textContent = text;
-  chip.classList.toggle('is-live', status.state === 'connected');
-  chip.classList.toggle('is-error', status.state === 'error');
+  if (chip) {
+    let text = 'Chat off';
+    if (status.state === 'connected') text = `#${status.channel}`;
+    else if (status.state === 'connecting') text = 'Connecting…';
+    else if (status.state === 'reconnecting') text = 'Reconnecting…';
+    else if (status.state === 'error') text = 'Chat error';
+    chip.textContent = text;
+    chip.classList.toggle('is-live', status.state === 'connected');
+    chip.classList.toggle('is-error', status.state === 'error');
+  }
+  const barChip = el('topbar-chat');
+  if (barChip) {
+    let barText = 'Twitch';
+    if (status.state === 'connected') barText = `#${status.channel}`;
+    else if (status.state === 'connecting') barText = 'Connecting…';
+    else if (status.state === 'reconnecting') barText = 'Reconnecting…';
+    barChip.textContent = barText;
+    barChip.classList.toggle('is-live', status.state === 'connected');
+  }
 }
 
 function handleChatStatus(status) {
@@ -1124,6 +1143,7 @@ const media = {
 let activeSide = null;
 let lockedSide = null;
 let masterVolume = 1;
+let lastMasterVolume = 1;
 
 const CHAT_CHANNEL_KEY = 'oped-twitch-channel';
 let chat = null;
@@ -1196,6 +1216,7 @@ function syncPanelState(side) {
 }
 
 function applyAudio() {
+  syncTopbarMute();
   for (const side of ['a', 'b']) {
     const entry = media[side];
     const muted = side !== activeSide;
@@ -1997,6 +2018,69 @@ el('again-btn').addEventListener('click', () => {
 });
 
 initTheme();
+
+const TOPBAR_ICON_VOLUME =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4V9Z" /><path d="M16.5 9.5a4.5 4.5 0 0 1 0 5" /></svg>';
+const TOPBAR_ICON_MUTED =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4V9Z" /><path d="M16.5 9.5 21 14M21 9.5l-4.5 4.5" /></svg>';
+
+function syncTopbarMute() {
+  const btn = el('topbar-mute');
+  if (!btn) return;
+  const muted = !(masterVolume > 0);
+  const icon = muted ? TOPBAR_ICON_MUTED : TOPBAR_ICON_VOLUME;
+  if (btn.dataset.icon !== (muted ? 'mute' : 'volume')) {
+    btn.dataset.icon = muted ? 'mute' : 'volume';
+    btn.innerHTML = icon;
+  }
+  btn.setAttribute(
+    'aria-label',
+    muted ? `Restore volume to ${Math.round((lastMasterVolume || 1) * 100)}%` : 'Mute all videos',
+  );
+}
+
+function setupTopbar() {
+  const mute = el('topbar-mute');
+  if (mute) {
+    mute.addEventListener('click', () => {
+      if (masterVolume > 0) {
+        lastMasterVolume = masterVolume;
+        masterVolume = 0;
+      } else {
+        masterVolume = lastMasterVolume || 1;
+      }
+      applyAudio();
+    });
+  }
+
+  const keysBtn = el('topbar-keys');
+  const popover = el('topbar-shortcuts');
+  const closeShortcuts = () => {
+    if (!popover || popover.classList.contains('hidden')) return;
+    popover.classList.add('hidden');
+    keysBtn.setAttribute('aria-expanded', 'false');
+  };
+  if (keysBtn && popover) {
+    keysBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = popover.classList.toggle('hidden') === false;
+      keysBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (popover.classList.contains('hidden')) return;
+      if (popover.contains(e.target) || keysBtn.contains(e.target)) return;
+      closeShortcuts();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeShortcuts();
+    });
+  }
+
+  setTopbarMode();
+  syncTopbarMute();
+}
+
+setupTopbar();
 
 let pendingPlaylistItems = null;
 let playlistWindow = null;
