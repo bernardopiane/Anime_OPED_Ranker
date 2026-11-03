@@ -212,7 +212,7 @@ as the Start screen; no new colours, fonts, or motion are introduced.
   `--text-sm` / `--color-muted`; validation and structural warnings switch to
   `--color-danger`. Messages are terse and in-voice: "Title saved.", "Video removed.",
   "That video is already in this list.", "Link updated. The ranking was reset."
-- **Share modal:** reuses the dialog shell at `min(42rem, 100%)`. Two `share-block`
+- **Share modal:** reuses the dialog shell at `min(42rem, 100%)`. Two `list-code-block`
   sections divided by a rule: export on top (mono, read-only textarea showing the
   `oped1:` code, note naming the list and count, **Copy code**), import below (mono
   textarea plus **Import**, note "Paste a code to add that list to your library.").

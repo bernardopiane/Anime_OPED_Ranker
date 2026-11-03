@@ -87,6 +87,15 @@ test('the share modal is wider than the preview modal but still bounded', () => 
   assert.match(rule('#share-modal .modal-card'), /width:\s*min\(42rem,\s*100%\)/);
 });
 
+test('share modal sections use a neutral class name ad filters cannot hide', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(css, /\.list-code-block\s*\{/, 'sections are styled via .list-code-block');
+  assert.ok(!css.includes('share-block'), 'styles.css must not use the filter-colliding share-block class');
+  assert.ok(!html.includes('share-block'), 'index.html must not use the filter-colliding share-block class');
+  assert.match(html, /<section id="share-out" class="list-code-block"/, 'export section keeps its id and gains the neutral class');
+  assert.match(css, /\.list-code-block\s*\{[^}]*display:\s*flex/, 'sections stay flex columns');
+});
+
 test('destructive list actions use the danger colour', () => {
   assert.match(rule('button.danger'), /color:\s*var\(--color-danger\)/);
   assert.match(rule('button.danger'), /border-color:\s*var\(--color-danger\)/);

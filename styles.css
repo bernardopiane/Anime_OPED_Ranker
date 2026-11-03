@@ -2489,19 +2489,19 @@ button.danger {
 
 #share-modal .modal-card { width: min(42rem, 100%); }
 
-.share-block {
+.list-code-block {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
   padding-block: var(--space-md);
   border-block-start: 1px solid var(--color-rule);
 }
-.share-block:first-of-type {
+.list-code-block:first-of-type {
   padding-block-start: 0;
   border-block-start: 0;
 }
-.share-block .modal-note { margin: 0; }
-.share-block .actions { margin-block-start: 0; }
+.list-code-block .modal-note { margin: 0; }
+.list-code-block .actions { margin-block-start: 0; }
 
 /* ------------------------------------------------------------ Responsive ---- */
 
