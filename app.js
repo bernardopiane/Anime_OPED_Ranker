@@ -1065,7 +1065,7 @@ function setChatChip(status) {
   }
   const barChip = el('topbar-chat');
   if (barChip) {
-    let barText = 'Twitch';
+    let barText = 'Twitch Live';
     if (status.state === 'connected') barText = `#${status.channel}`;
     else if (status.state === 'connecting') barText = 'Connecting…';
     else if (status.state === 'reconnecting') barText = 'Reconnecting…';

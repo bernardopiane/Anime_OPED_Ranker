@@ -51,3 +51,13 @@ test('the keys popover lists only real bindings', () => {
   assert.match(shortcuts, /\bZ\b[\s\S]{0,80}undo/i);
   assert.match(shortcuts, /Esc(ape)?[\s\S]{0,80}close/i);
 });
+
+test('the bar carries the mockup brand mark', () => {
+  const bar = html.slice(html.indexOf('<header id="topbar"'), html.indexOf('</header>', html.indexOf('<header id="topbar"')));
+  assert.match(bar, /<span class="topbar-logo" aria-hidden="true">\s*<svg/, 'the brand mark leads the wordmark');
+});
+
+test('the topbar Twitch chip advertises "Twitch Live" at rest', () => {
+  const setChat = js.match(/function setChatChip\(status\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.match(setChat, /'Twitch Live'/, 'the resting label matches the mockup');
+});
