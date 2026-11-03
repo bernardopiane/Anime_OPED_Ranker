@@ -85,14 +85,12 @@
           <div class="start-hero-copy">
             <div class="start-badges">
               <p class="kicker">OP / ED Tournament</p>
-              <p id="active-list-badge" class="start-list-badge">
-                <span class="sr-only">Active list: </span><span id="active-list-name">Starter list</span>
-              </p>
+              <p class="start-engine-chip">Bracket Engine v2.4</p>
             </div>
             <h1 class="wordmark">Anime OP/ED <span class="wordmark-accent">Ranker</span></h1>
             <p class="lede">
-              Rank your favorite openings and endings, one duel at a time. Settle the debate with
-              head-to-head matchups — by personal taste or stream vote.
+              Rank your favorite tracks and videos, one duel at a time. Settle debates through head-to-head
+              bracket showdowns powered by stream voting or pure personal taste.
             </p>
           </div>
           <aside class="privacy-card">
@@ -128,14 +126,10 @@
                     </svg>
                   </span>
                   <span class="shuffle-copy">
-                    <strong>Shuffle starting order</strong>
-                    <span>Randomize matchups on launch</span>
+                    <strong>Shuffle Seed Order <span id="shuffle-state" class="shuffle-pill">Disabled</span></strong>
+                    <span>Randomize bracket pairings on launch</span>
                   </span>
                   <input id="shuffle" type="checkbox" />
-                </label>
-                <label class="load-csv">
-                  <span>Load your own CSV</span>
-                  <input id="file-input" type="file" accept=".csv,text/csv" />
                 </label>
               </div>
 
@@ -214,7 +208,7 @@
 
             <section class="roster-card" aria-labelledby="roster-title">
               <div class="roster-head">
-                <h2 id="roster-title" class="roster-title">Current roster</h2>
+                <h2 id="roster-title" class="roster-title">Current Seed Roster</h2>
                 <span id="roster-meta" class="roster-meta">0 entries</span>
               </div>
               <ol id="roster-list" class="roster-list"></ol>
@@ -222,6 +216,13 @@
                 No videos in this list yet. Load a CSV or add some in Lists.
               </p>
               <p id="roster-more" class="roster-more hidden"></p>
+              <footer class="roster-foot">
+                <label class="load-csv roster-csv">
+                  <span id="active-list-name">Starter list</span> · drag CSV or load preset to replace pool
+                  <input id="file-input" type="file" accept=".csv,text/csv" />
+                </label>
+                <button id="randomize-btn" type="button">Randomize Now</button>
+              </footer>
             </section>
           </aside>
         </div>

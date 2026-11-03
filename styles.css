@@ -335,11 +335,10 @@ button:disabled {
   gap: var(--space-sm);
 }
 
-.start-list-badge {
+.start-engine-chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
-  max-width: 22rem;
   margin: 0;
   padding: var(--space-3xs) var(--space-xs);
   color: var(--color-ink-soft);
@@ -351,7 +350,7 @@ button:disabled {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.start-list-badge::before {
+.start-engine-chip::before {
   content: "";
   flex: 0 0 auto;
   width: 0.4rem;
@@ -565,6 +564,27 @@ button:disabled {
 .shuffle-copy { display: flex; flex-direction: column; min-width: 0; }
 .shuffle-copy strong { font-size: var(--text-sm); font-weight: 600; }
 .shuffle-copy > span { color: var(--color-muted); font-size: var(--text-xs); }
+
+.shuffle-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: var(--space-2xs);
+  padding: 2px var(--space-3xs);
+  color: var(--color-muted);
+  background: var(--color-paper-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.shuffle-pill.is-on {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-color: transparent;
+}
 .shuffle-toggle input {
   flex: 0 0 auto;
   width: 1.35rem;
@@ -919,6 +939,62 @@ button.subtle {
   margin: 0;
   color: var(--color-muted);
   font-size: var(--text-xs);
+}
+
+.roster-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-block-start: var(--space-xs);
+  border-block-start: 1px solid var(--color-rule);
+}
+.roster-csv {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: var(--space-3xs);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  color: var(--color-muted);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+}
+.roster-csv > span { color: var(--color-ink-soft); font-weight: 600; }
+.roster-csv:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.roster-csv input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+#randomize-btn {
+  min-height: 0;
+  flex: 0 0 auto;
+  padding: 0;
+  color: var(--color-accent);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#randomize-btn:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ------------------------------------------------------- Playlist tool ---- */

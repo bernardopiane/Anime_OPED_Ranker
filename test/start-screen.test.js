@@ -157,6 +157,43 @@ test('metrics and roster are driven by the active list', () => {
   assert.match(js, /n > ROSTER_LIMIT \? `\+\$\{n - ROSTER_LIMIT\} more in Lists\.`/, 'the overflow is named');
 });
 
+test('the hero trades the list badge for the engine chip, and the roster owns the CSV footer', () => {
+  assert.match(html, /<p class="start-engine-chip">Bracket Engine v2\.4<\/p>/);
+  assert.match(html, /<h1 class="wordmark">Anime OP\/ED <span class="wordmark-accent">Ranker<\/span><\/h1>/);
+
+  const roster = html.slice(html.indexOf('class="roster-card"'), html.indexOf('</section>', html.indexOf('class="roster-card"')));
+  assert.ok(roster.includes('id="active-list-name"'), 'the active list name lives in the roster footer now');
+  assert.ok(roster.includes('class="load-csv'), 'the CSV input moved with it');
+  assert.ok(roster.includes('id="randomize-btn"'));
+
+  const hero = html.slice(html.indexOf('class="start-hero"'), html.indexOf('class="start-grid"'));
+  assert.ok(!hero.includes('active-list-badge'), 'the old hero badge is gone');
+  assert.ok(!hero.includes('load-csv'), 'the CSV chip left the hero region');
+});
+
+test('the shuffle row wears the mockup shape with an honest ENABLED pill', () => {
+  assert.match(html, /<strong>Shuffle Seed Order <span id="shuffle-state" class="shuffle-pill">Disabled<\/span><\/strong>/);
+  assert.match(html, /Randomize bracket pairings on launch/);
+  assert.match(html, /<span id="shuffle-state" class="shuffle-pill">Disabled<\/span>/);
+  const options = html.slice(html.indexOf('class="start-options"'), html.indexOf('class="start-actions"'));
+  assert.ok(!options.includes('load-csv'), 'the config strip holds only the shuffle row');
+
+  assert.match(js, /function updateShufflePill\(\)/);
+  assert.match(js, /el\('shuffle'\)\.addEventListener\('change', updateShufflePill\)/);
+  assert.match(js, /updateShufflePill\(\);/, 'the pill initializes with the checkbox');
+
+  const randomize = js.match(/el\('randomize-btn'\)\.addEventListener\('click'[^;]*\{[\s\S]*?\}\);/)?.[0] ?? '';
+  assert.match(randomize, /checked = true/, 'randomize enables the shuffle seed order');
+  assert.ok(!randomize.includes('createTournament') && !randomize.includes('persist'), 'randomize only flips the checkbox');
+});
+
+test('no new start-screen class name trips cosmetic ad filters', () => {
+  const region = html.slice(html.indexOf('<main id="app">'), html.indexOf('<section id="match-screen"'));
+  for (const banned of ['share-social', 'share-block', 'social-share', 'sponsor-banner']) {
+    assert.ok(!region.includes(banned), `avoid filter-bait class "${banned}"`);
+  }
+});
+
 test('the start card animation only staggers real children', () => {
   const delays = [...css.matchAll(/#start-screen \.start-card > \*:nth-child\((\d+)\)/g)].map((m) =>
     Number(m[1]),

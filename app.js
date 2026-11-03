@@ -161,6 +161,14 @@ function updateResumeButton() {
   setTopbarMode();
 }
 
+function updateShufflePill() {
+  const pill = el('shuffle-state');
+  const box = el('shuffle');
+  if (!pill || !box) return;
+  pill.textContent = box.checked ? 'Enabled' : 'Disabled';
+  pill.classList.toggle('is-on', box.checked);
+}
+
 function setTopbarMode() {
   const chip = el('topbar-mode');
   if (!chip) return;
@@ -856,6 +864,14 @@ async function init() {
   });
 
   el('lists-btn').addEventListener('click', openLibrary);
+  el('shuffle').addEventListener('change', updateShufflePill);
+  el('randomize-btn').addEventListener('click', () => {
+    const box = el('shuffle');
+    if (!box) return;
+    box.checked = true;
+    updateShufflePill();
+  });
+  updateShufflePill();
   el('arena-lists-btn').addEventListener('click', openLibrary);
   el('lists-back-btn').addEventListener('click', () => showScreen('start'));
   el('editor-back-btn').addEventListener('click', openLibrary);
