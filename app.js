@@ -218,7 +218,11 @@ function renderRoster() {
       const title = document.createElement('span');
       title.className = 'roster-name';
       title.textContent = item.title;
-      row.append(rank, title);
+      const seed = document.createElement('span');
+      seed.className = 'roster-seed';
+      seed.setAttribute('aria-hidden', 'true');
+      seed.textContent = `Seed #${index + 1}`;
+      row.append(rank, title, seed);
       return row;
     }),
   );
@@ -227,7 +231,7 @@ function renderRoster() {
   const more = el('roster-more');
   more.classList.toggle('hidden', n <= ROSTER_LIMIT);
   more.textContent = n > ROSTER_LIMIT ? `+${n - ROSTER_LIMIT} more in Lists.` : '';
-  el('roster-meta').textContent = `${n} ${n === 1 ? 'entry' : 'entries'}`;
+  el('roster-meta').textContent = n === 0 ? 'No seeds' : `Round of ${n}`;
 }
 
 function resetTournament() {

@@ -194,6 +194,19 @@ test('no new start-screen class name trips cosmetic ad filters', () => {
   }
 });
 
+test('roster rows wear the seed-pill chrome and the meta counts the pool, honestly', () => {
+  const render = js.match(/function renderRoster\(\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.match(render, /roster-seed/, 'each row carries its seed pill');
+  assert.match(render, /`Seed #\$\{index \+ 1\}`/);
+  assert.match(render, /setAttribute\('aria-hidden', 'true'\)/, 'the pill decorates the rank that screen readers already read');
+  assert.match(render, /Round of \$\{n\}/, 'the meta mirrors the mockup copy');
+  assert.match(render, /No seeds/, 'an empty pool does not read "Round of 0"');
+
+  const block = css.match(/\.roster-seed\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(block, /margin-inline-start:\s*auto/, 'the pill hugs the row edge');
+  assert.match(block, /var\(--color-team-b\)/, 'the pill is Team-B cyan like the mockup');
+});
+
 test('the start card animation only staggers real children', () => {
   const delays = [...css.matchAll(/#start-screen \.start-card > \*:nth-child\((\d+)\)/g)].map((m) =>
     Number(m[1]),
