@@ -635,6 +635,12 @@ button:disabled {
   gap: var(--space-sm);
 }
 
+button.primary.start-main-btn {
+  color: var(--color-accent-ink);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
+  border: 0;
+}
+
 .start-main-btn {
   display: flex;
   align-items: center;
@@ -642,9 +648,6 @@ button:disabled {
   width: 100%;
   min-height: 56px;
   padding-inline: var(--space-md);
-  color: var(--color-accent-ink);
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
-  border: 0;
   border-radius: var(--radius-pill);
   font-size: var(--text-md);
   font-weight: 700;

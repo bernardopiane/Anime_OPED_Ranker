@@ -55,7 +55,7 @@ test('the start card is the primary surface', () => {
 });
 
 test('the primary call to action is a hero button with a working Enter hint', () => {
-  const block = rule('.start-main-btn');
+  const block = css.match(/^\.start-main-btn\s*\{([^}]*)\}/m)?.[1] ?? '';
   assert.match(block, /min-height:\s*56px/);
   assert.match(block, /width:\s*100%/);
   assert.match(block, /font-size:\s*var\(--text-md\)/);
@@ -243,8 +243,10 @@ test('the steps strip is renamed and tinted per the mockup, and the CTA glows', 
   assert.match(steps, /03\. Standings &amp; Crown/);
   assert.match(steps, /<svg/, 'each kicker carries its glyph');
 
-  const btn = css.match(/\.start-main-btn\s*\{([^}]*)\}/)?.[1] ?? '';
-  assert.match(btn, /linear-gradient\(/, 'the CTA carries the mockup gradient');
+  const btn = css.match(/^\.start-main-btn\s*\{([^}]*)\}/m)?.[1] ?? '';
+  assert.match(btn, /min-height:\s*56px/, 'the hero CTA keeps its scale');
+  const chrome = css.match(/button\.primary\.start-main-btn\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(chrome, /linear-gradient\(/, 'the CTA gradient outranks the generic primary chrome and actually paints');
   assert.match(css, /--color-violet/, 'duel-arena steps stay in the token palette or later tasks tint them');
 });
 
