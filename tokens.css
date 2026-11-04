@@ -88,6 +88,8 @@
   --color-team-b-fill: #00f2fe;
   --color-team-b-glow: rgba(0, 242, 254, 0.24);
 
+  --color-violet: #b18cff;
+
   --color-danger: #ff6b6b;
   --color-danger-soft: rgba(255, 107, 107, 0.15);
   --color-media: #05070b;
@@ -143,6 +145,8 @@
   --color-team-b-ink: #0a0e16;
   --color-team-b-fill: #00f2fe;
   --color-team-b-glow: rgba(0, 242, 254, 0.22);
+
+  --color-violet: #6d3bd4;
 
   --color-danger: #b91c1c;
   --color-danger-soft: #fee2e2;

@@ -139,7 +139,7 @@ test('the start status pill reflects its state', () => {
 
 test('metrics and roster are driven by the active list', () => {
   assert.match(html, /id="stat-entries"/);
-  assert.match(html, /id="stat-rounds"/);
+  assert.match(html, /id="stat-duels"/);
   assert.match(html, /id="active-list-name"/);
   assert.match(html, /id="roster-list"/);
   assert.match(html, /id="roster-empty"/);
@@ -148,7 +148,6 @@ test('metrics and roster are driven by the active list', () => {
   const label = js.match(/function updateSourceLabel\(\)[\s\S]*?\n\}/)?.[0] ?? '';
   assert.match(label, /el\('active-list-name'\)/, 'the badge names the active list');
   assert.match(label, /el\('stat-entries'\)/, 'entries come from the real items');
-  assert.match(label, /Math\.ceil\(Math\.log2\(n\)\)/, 'rounds use the tournament formula');
   assert.match(label, /renderRoster\(\)/);
 
   assert.match(js, /const ROSTER_LIMIT = 5/);
@@ -192,6 +191,26 @@ test('no new start-screen class name trips cosmetic ad filters', () => {
   for (const banned of ['share-social', 'share-block', 'social-share', 'sponsor-banner']) {
     assert.ok(!region.includes(banned), `avoid filter-bait class "${banned}"`);
   }
+});
+
+test('the metric row speaks Contenders / Single Elim / Est. Duels', () => {
+  assert.match(html, /id="stat-duels"/);
+  assert.match(html, /id="stat-entries"/);
+  assert.ok(!html.includes('id="stat-rounds"'), 'the old rounds id is gone');
+  assert.match(html, /Est\. Duels/);
+  assert.match(html, /<strong class="start-stat-value start-stat-value--b">Single Elim<\/strong>/);
+
+  const label = js.match(/function updateSourceLabel\(\)[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.match(label, /Contenders/, 'entries speak contender-speak');
+  assert.match(label, /n === 1 \? 'Contender' : 'Contenders'/, 'singular is honest');
+  assert.match(label, /n - 1/, 'est. duels are n minus one for single elim');
+  assert.ok(!label.includes('Math.ceil(Math.log2('), 'the duel count is not the round count');
+  assert.match(label, /el\('stat-duels'\)/);
+
+  const tokens = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  assert.match(tokens, /--color-violet:\s*#/, 'dark theme owns the violet accent');
+  const filtered = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(filtered, /--color-violet/, 'violet is consumed via var(), never a raw hex in styles');
 });
 
 test('the Twitch card matches the mockup: no lede, side-colored commands, channel placeholder', () => {

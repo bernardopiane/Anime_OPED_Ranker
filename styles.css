@@ -736,7 +736,7 @@ button.subtle {
   letter-spacing: 0.01em;
   line-height: 1.2;
 }
-.start-stat-value--alt { color: var(--color-ink); }
+.start-stat-value--alt { color: var(--color-violet); }
 
 /* -------------------------------------------------------- Streamer tools ---- */
 

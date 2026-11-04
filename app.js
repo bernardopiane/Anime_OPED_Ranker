@@ -195,9 +195,9 @@ function updateSourceLabel() {
   const badge = el('active-list-name');
   if (badge) badge.textContent = name;
   const entries = el('stat-entries');
-  if (entries) entries.textContent = String(n);
-  const rounds = el('stat-rounds');
-  if (rounds) rounds.textContent = n > 1 ? String(Math.ceil(Math.log2(n))) : '0';
+  if (entries) entries.textContent = `${n} ${n === 1 ? 'Contender' : 'Contenders'}`;
+  const duels = el('stat-duels');
+  if (duels) duels.textContent = n > 1 ? `${n - 1} Matches` : '0 Matches';
   renderRoster();
 }
 
