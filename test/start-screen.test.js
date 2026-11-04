@@ -204,11 +204,13 @@ test('the metric row speaks Contenders / Single Elim / Est. Duels', () => {
   assert.match(label, /Contenders/, 'entries speak contender-speak');
   assert.match(label, /n === 1 \? 'Contender' : 'Contenders'/, 'singular is honest');
   assert.match(label, /n - 1/, 'est. duels are n minus one for single elim');
+  assert.match(label, /n === 2 \? 'Match' : 'Matches'/, 'a two-pool bracket is one match, said honestly');
   assert.ok(!label.includes('Math.ceil(Math.log2('), 'the duel count is not the round count');
   assert.match(label, /el\('stat-duels'\)/);
 
   const tokens = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
   assert.match(tokens, /--color-violet:\s*#/, 'dark theme owns the violet accent');
+  assert.equal((tokens.match(/--color-violet:/g) || []).length, 2, 'the violet accent exists in both themes');
   const filtered = css.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.match(filtered, /--color-violet/, 'violet is consumed via var(), never a raw hex in styles');
 });
@@ -221,6 +223,11 @@ test('the Twitch card matches the mockup: no lede, side-colored commands, channe
   assert.match(card, /Side A \(Coral\) or <code[\s\S]*Side B \(Cyan\)\./);
   assert.match(card, /The tally shows on your streamer HUD/);
   assert.match(card, /placeholder="your_twitch_channel"/);
+
+  const cmdA = css.match(/^\.twitch-help code\.twitch-cmd--a\s*\{([^}]*)\}/m)?.[1] ?? '';
+  const cmdB = css.match(/^\.twitch-help code\.twitch-cmd--b\s*\{([^}]*)\}/m)?.[1] ?? '';
+  assert.match(cmdA, /var\(--color-team-a\)/, 'the coral chip outranks the .twitch-help code base color');
+  assert.match(cmdB, /var\(--color-team-b\)/, 'the cyan chip outranks the .twitch-help code base color');
 });
 
 test('roster rows wear the seed-pill chrome and the meta counts the pool, honestly', () => {

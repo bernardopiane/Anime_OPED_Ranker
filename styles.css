@@ -869,8 +869,8 @@ button.subtle {
   border-radius: var(--radius-sm);
   padding: 0 var(--space-3xs);
 }
-.twitch-cmd--a { color: var(--color-team-a); }
-.twitch-cmd--b { color: var(--color-team-b); }
+.twitch-help code.twitch-cmd--a { color: var(--color-team-a); }
+.twitch-help code.twitch-cmd--b { color: var(--color-team-b); }
 
 /* ----------------------------------------------------------- Roster ---- */
 

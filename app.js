@@ -197,7 +197,7 @@ function updateSourceLabel() {
   const entries = el('stat-entries');
   if (entries) entries.textContent = `${n} ${n === 1 ? 'Contender' : 'Contenders'}`;
   const duels = el('stat-duels');
-  if (duels) duels.textContent = n > 1 ? `${n - 1} Matches` : '0 Matches';
+  if (duels) duels.textContent = n > 1 ? `${n - 1} ${n === 2 ? 'Match' : 'Matches'}` : '0 Matches';
   renderRoster();
 }
 
