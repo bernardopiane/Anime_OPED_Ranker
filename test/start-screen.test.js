@@ -194,6 +194,16 @@ test('no new start-screen class name trips cosmetic ad filters', () => {
   }
 });
 
+test('the Twitch card matches the mockup: no lede, side-colored commands, channel placeholder', () => {
+  const card = html.slice(html.indexOf('class="twitch-card"'), html.indexOf('class="roster-card"'));
+  assert.ok(!card.includes('twitch-lede'), 'the standalone lede is gone');
+  assert.match(card, /<code class="twitch-cmd twitch-cmd--a">!1<\/code>/);
+  assert.match(card, /<code class="twitch-cmd twitch-cmd--b">!2<\/code>/);
+  assert.match(card, /Side A \(Coral\) or <code[\s\S]*Side B \(Cyan\)\./);
+  assert.match(card, /The tally shows on your streamer HUD/);
+  assert.match(card, /placeholder="your_twitch_channel"/);
+});
+
 test('roster rows wear the seed-pill chrome and the meta counts the pool, honestly', () => {
   const render = js.match(/function renderRoster\(\)\s*\{[\s\S]*?\n\}/)?.[0] ?? '';
   assert.match(render, /roster-seed/, 'each row carries its seed pill');

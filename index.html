@@ -192,17 +192,16 @@
                 <p id="twitch-title" class="twitch-title">Twitch chat voting</p>
                 <p id="twitch-status" class="twitch-status" role="status" aria-live="polite">Not connected</p>
               </div>
-              <p class="twitch-lede">Let chat weigh in on the duel while you keep the final call.</p>
               <div class="twitch-row">
                 <label class="twitch-field">
                   <span class="sr-only">Twitch channel</span>
-                  <input id="twitch-channel" type="text" placeholder="your_channel" autocomplete="off" spellcheck="false" />
+                  <input id="twitch-channel" type="text" placeholder="your_twitch_channel" autocomplete="off" spellcheck="false" />
                 </label>
                 <button id="twitch-connect-btn" type="button">Connect</button>
               </div>
               <div class="twitch-help">
-                <p>Chat votes with <code>!1</code> for the left and <code>!2</code> for the right.</p>
-                <p>The tally shows on the duel screen. You always make the final pick.</p>
+                <p>Chat votes in real time by typing <code class="twitch-cmd twitch-cmd--a">!1</code> for Side A (Coral) or <code class="twitch-cmd twitch-cmd--b">!2</code> for Side B (Cyan).</p>
+                <p>The tally shows on your streamer HUD. You always retain final say to lock in each pick.</p>
               </div>
             </section>
 
