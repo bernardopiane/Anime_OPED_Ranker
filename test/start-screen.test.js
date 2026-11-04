@@ -236,6 +236,18 @@ test('roster rows wear the seed-pill chrome and the meta counts the pool, honest
   assert.match(block, /var\(--color-team-b\)/, 'the pill is Team-B cyan like the mockup');
 });
 
+test('the steps strip is renamed and tinted per the mockup, and the CTA glows', () => {
+  const steps = html.slice(html.indexOf('class="start-steps"'), html.indexOf('class="site-footer"'));
+  assert.match(steps, /01\. Load Playlist/);
+  assert.match(steps, /02\. Duel Arena/);
+  assert.match(steps, /03\. Standings &amp; Crown/);
+  assert.match(steps, /<svg/, 'each kicker carries its glyph');
+
+  const btn = css.match(/\.start-main-btn\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(btn, /linear-gradient\(/, 'the CTA carries the mockup gradient');
+  assert.match(css, /--color-violet/, 'duel-arena steps stay in the token palette or later tasks tint them');
+});
+
 test('the start card animation only staggers real children', () => {
   const delays = [...css.matchAll(/#start-screen \.start-card > \*:nth-child\((\d+)\)/g)].map((m) =>
     Number(m[1]),

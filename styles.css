@@ -436,6 +436,9 @@ button:disabled {
   border-radius: var(--radius-lg);
 }
 .start-step-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
   margin: 0;
   color: var(--color-accent);
   font-family: var(--font-mono);
@@ -444,8 +447,13 @@ button:disabled {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.start-step-kicker svg {
+  flex: 0 0 auto;
+  width: 0.85rem;
+  height: 0.85rem;
+}
 .start-step-kicker--b { color: var(--color-team-b); }
-.start-step-kicker--alt { color: var(--color-ink); }
+.start-step-kicker--alt { color: var(--color-violet); }
 .start-step-body {
   margin: 0;
   color: var(--color-muted);
@@ -634,6 +642,9 @@ button:disabled {
   width: 100%;
   min-height: 56px;
   padding-inline: var(--space-md);
+  color: var(--color-accent-ink);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
+  border: 0;
   border-radius: var(--radius-pill);
   font-size: var(--text-md);
   font-weight: 700;
