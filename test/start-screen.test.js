@@ -183,6 +183,9 @@ test('the shuffle row wears the mockup shape with an honest ENABLED pill', () =>
 
   const randomize = js.match(/el\('randomize-btn'\)\.addEventListener\('click'[^;]*\{[\s\S]*?\}\);/)?.[0] ?? '';
   assert.match(randomize, /checked = true/, 'randomize enables the shuffle seed order');
+  assert.match(randomize, /setStartStatus\(/, 'the click confirms itself on the aria-live status pill');
+  assert.match(randomize, /Randomized/, 'the confirmation says the seed draw was randomized');
+  assert.match(randomize, /reshuffles/, 'the copy stays honest about when the draw lands');
   assert.ok(!randomize.includes('createTournament') && !randomize.includes('persist'), 'randomize only flips the checkbox');
 });
 

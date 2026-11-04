@@ -874,6 +874,7 @@ async function init() {
     if (!box) return;
     box.checked = true;
     updateShufflePill();
+    setStartStatus('Randomized — the seed draw reshuffles at every tournament start.');
   });
   updateShufflePill();
   el('arena-lists-btn').addEventListener('click', openLibrary);
