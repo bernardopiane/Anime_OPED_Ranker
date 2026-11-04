@@ -1,5 +1,5 @@
 import { parseCsv } from './src/csv.js';
-import { createTournament, nextMatchup, recordWinner, getProgress, isComplete, getRanking, getCurrentRanking, shuffleIds } from './src/tournament.js';
+import { createTournament, nextMatchup, recordWinner, getProgress, isComplete, getRanking, getCurrentRanking, shuffleIds, duelCeiling } from './src/tournament.js';
 import { fetchVideoForItem, parseYouTubeUrl } from './src/resolve.js';
 import { save, load, loadRaw, saveBackup } from './src/storage.js';
 import {
@@ -197,7 +197,7 @@ function updateSourceLabel() {
   const entries = el('stat-entries');
   if (entries) entries.textContent = `${n} ${n === 1 ? 'Contender' : 'Contenders'}`;
   const duels = el('stat-duels');
-  if (duels) duels.textContent = n > 1 ? `${n - 1} ${n === 2 ? 'Match' : 'Matches'}` : '0 Matches';
+  if (duels) duels.textContent = n > 1 ? `≤ ${duelCeiling(n)}` : '0';
   renderRoster();
 }
 

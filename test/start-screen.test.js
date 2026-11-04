@@ -193,20 +193,24 @@ test('no new start-screen class name trips cosmetic ad filters', () => {
   }
 });
 
-test('the metric row speaks Contenders / Single Elim / Est. Duels', () => {
+test('the metric row speaks Contenders / Merge Duels / Est. Duels', () => {
   assert.match(html, /id="stat-duels"/);
   assert.match(html, /id="stat-entries"/);
   assert.ok(!html.includes('id="stat-rounds"'), 'the old rounds id is gone');
+  assert.ok(!html.includes('Single Elim'), 'the app ranks the whole list by merging duels, not a single-elim bracket');
   assert.match(html, /Est\. Duels/);
-  assert.match(html, /<strong class="start-stat-value start-stat-value--b">Single Elim<\/strong>/);
+  assert.match(html, /<strong class="start-stat-value start-stat-value--b">Merge Duels<\/strong>/);
 
   const label = js.match(/function updateSourceLabel\(\)[\s\S]*?\n\}/)?.[0] ?? '';
   assert.match(label, /Contenders/, 'entries speak contender-speak');
   assert.match(label, /n === 1 \? 'Contender' : 'Contenders'/, 'singular is honest');
-  assert.match(label, /n - 1/, 'est. duels are n minus one for single elim');
-  assert.match(label, /n === 2 \? 'Match' : 'Matches'/, 'a two-pool bracket is one match, said honestly');
-  assert.ok(!label.includes('Math.ceil(Math.log2('), 'the duel count is not the round count');
-  assert.match(label, /el\('stat-duels'\)/);
+  assert.match(label, /duelCeiling\(n\)/, 'the count is the merge sweep ceiling, not n minus one');
+  assert.match(label, /n > 1 \? `≤ \$\{duelCeiling\(n\)\}` : '0'/, 'the estimate owns its plus side honestly');
+  assert.ok(!label.includes("n - 1"), 'the duel count is not single-elim math');
+  assert.match(js, /duelCeiling,?\s*\}| duelCeiling,/, 'the ceiling comes from the real tournament module');
+
+  const tournament = readFileSync(new URL('../src/tournament.js', import.meta.url), 'utf8');
+  assert.match(tournament, /export function duelCeiling/, 'the ceiling lives next to the merge sweep it caps');
 
   const tokens = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
   assert.match(tokens, /--color-violet:\s*#/, 'dark theme owns the violet accent');

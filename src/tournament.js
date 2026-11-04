@@ -75,6 +75,15 @@ export function createTournament(ids) {
   return { ids: [...ids], winners: [] };
 }
 
+// Worst-case duel count of the merge sweep that fully ranks n contenders:
+// every merge interleaves completely (m + n - 1 comparisons). The real run
+// can only take fewer, which is why the homepage estimate reads "≤ N".
+export function duelCeiling(n) {
+  if (n <= 1) return 0;
+  const levels = Math.ceil(Math.log2(n));
+  return n * levels - 2 ** levels + 1;
+}
+
 export function shuffleIds(ids, rng = Math.random) {
   const out = [...ids];
   for (let i = out.length - 1; i > 0; i -= 1) {

@@ -10,6 +10,7 @@ import {
   undo,
   shuffleIds,
   getCurrentRanking,
+  duelCeiling,
 } from '../src/tournament.js';
 
 const choose = (a, b) => (a < b ? a : b);
@@ -31,6 +32,32 @@ test('handles an odd number of items', () => {
   const ids = [4, 1, 3, 2, 5];
   const sorted = getRanking(playAll(ids));
   assert.deepEqual(sorted, [1, 2, 3, 4, 5]);
+});
+
+test('duelCeiling caps the merge sweep: never more duels than the stat row advertises', () => {
+  assert.equal(duelCeiling(0), 0);
+  assert.equal(duelCeiling(1), 0);
+  assert.equal(duelCeiling(2), 1);
+  assert.equal(duelCeiling(3), 3);
+  assert.equal(duelCeiling(4), 5);
+  assert.equal(duelCeiling(100), 573);
+
+  for (const n of [2, 3, 4, 5, 7, 8, 16, 100]) {
+    for (const order of ['asc', 'rev']) {
+      let s = createTournament(Array.from({ length: n }, (_, i) => (order === 'asc' ? i : n - 1 - i)));
+      let m;
+      let duels = 0;
+      while ((m = nextMatchup(s))) {
+        s = recordWinner(s, choose(m.a, m.b));
+        duels += 1;
+      }
+      assert.ok(
+        duels <= duelCeiling(n),
+        `n=${n} order=${order} played ${duels} duels, over the advertised ceiling`,
+      );
+      assert.deepEqual(getRanking(s), Array.from({ length: n }, (_, i) => i));
+    }
+  }
 });
 
 test('reports completion and returns null matchup when done', () => {
