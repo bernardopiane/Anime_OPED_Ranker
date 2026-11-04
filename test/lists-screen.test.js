@@ -185,3 +185,24 @@ test('the app shares one wide-display shell ladder across screens', () => {
   assert.match(tier1, /\.lists-hero\s*\{[^}]*padding-inline:\s*var\(--space-xl\)/, 'the hero earns more air on wide displays');
   assert.match(tier2, /\.lists-hero h1\s*\{[^}]*font-size:\s*calc\(/, 'the hero headline scales up from its token');
 });
+
+test('the library sort select wears the authored field chrome with a site-glyph chevron', () => {
+  assert.match(css, /^\.field input,\s*\n\.field select,\s*\n\.field textarea\s*\{/m, 'selects share the field chrome');
+  assert.match(css, /\.field input:enabled:hover,\s*\n\.field select:enabled:hover/, 'the hover state reaches the select');
+
+  const bespoke = css.match(/\.field select\s*\{[^}]*\}/)?.[0] ?? '';
+  assert.match(bespoke, /appearance:\s*none/, 'the native UA metal is switched off');
+  assert.match(bespoke, /cursor:\s*pointer/, 'the control invites interaction');
+  assert.match(bespoke, /padding-right/, 'the chevron reserves its own room');
+
+  const sortStart = html.indexOf('<select id="library-sort"');
+  const sortBlock = html.slice(sortStart, html.indexOf('</label>', sortStart));
+  assert.match(sortBlock, /<svg[^>]*class="field-chevron"/, 'the chevron ships with the markup');
+  assert.match(sortBlock, /aria-hidden="true"/, 'the chevron stays decorative');
+  assert.match(sortBlock, /stroke="currentColor"/, 'the glyph takes tone from the theme like every other icon');
+
+  assert.match(css, /\.lists-filter-sort\s*\{[^}]*position:\s*relative/, 'the label anchors the chevron');
+  const glyph = css.match(/\.lists-filter-sort \.field-chevron\s*\{[^}]*\}/)?.[0] ?? '';
+  assert.match(glyph, /pointer-events:\s*none/, 'the glyph never eats clicks');
+  assert.match(glyph, /color:\s*var\(--color-muted\)/, 'the chevron tokenizes its tone');
+});

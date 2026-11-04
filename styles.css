@@ -2358,7 +2358,17 @@ button.subtle {
   gap: var(--space-sm);
 }
 .lists-filter-search { flex: 1 1 14rem; }
-.lists-filter-sort { flex: 0 1 auto; }
+.lists-filter-sort { position: relative; flex: 0 1 auto; }
+.lists-filter-sort .field-chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-sm);
+  width: 0.95rem;
+  height: 0.95rem;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  pointer-events: none;
+}
 .lists-filter input,
 .lists-filter select {
   min-height: 2.6rem;
@@ -2504,6 +2514,7 @@ button.subtle {
 }
 .field > span { font-weight: 600; }
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   min-height: 44px;
@@ -2515,6 +2526,7 @@ button.subtle {
   font: inherit;
 }
 .field input:enabled:hover,
+.field select:enabled:hover,
 .field textarea:enabled:hover { border-color: var(--color-neutral); }
 .field textarea {
   min-height: 6.5rem;
@@ -2523,7 +2535,13 @@ button.subtle {
   font-size: var(--text-xs);
   line-height: 1.5;
 }
+.field select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.4rem;
+}
 .field input:disabled,
+.field select:disabled,
 .field textarea:disabled { opacity: 0.65; cursor: not-allowed; }
 .field-hint { color: var(--color-muted); font-weight: 400; }
 

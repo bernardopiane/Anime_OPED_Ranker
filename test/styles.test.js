@@ -69,7 +69,7 @@ test('list counts and card headings can wrap long names', () => {
 });
 
 test('form fields keep a 44px target and use shared tokens', () => {
-  const block = css.match(/\.field input,\s*\.field textarea\s*\{([^}]*)\}/)?.[1] ?? '';
+  const block = css.match(/\.field input,\s*\.field select,\s*\.field textarea\s*\{([^}]*)\}/)?.[1] ?? '';
   assert.match(block, /min-height:\s*44px/);
   assert.match(block, /background:\s*var\(--color-paper\)/);
   assert.match(block, /border:\s*1px solid var\(--color-rule-strong\)/);
