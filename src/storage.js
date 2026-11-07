@@ -1,4 +1,4 @@
-const KEY = 'anime-op-ed-ranker/v1';
+export const KEY = 'anime-op-ed-ranker/v1';
 const LEGACY_KEY = 'krisgo-opening-list/v1';
 export const BACKUP_KEY = 'anime-op-ed-ranker/backup/v2';
 

@@ -179,6 +179,13 @@ test('imported CSV lists accept only http(s) links', () => {
   );
 });
 
+test('a write from another tab warns instead of silently overwriting', () => {
+  assert.match(js, /addEventListener\('storage', \(event\) => \{/);
+  assert.match(js, /event\.key !== KEY/, 'the listener filters to the app record key');
+  assert.match(js, /el\('other-tab-warning'\)/, 'the listener reveals the warning banner');
+  assert.match(html, /id="other-tab-warning"/);
+});
+
 test('match screen rests on clean paper ground without muddy radial blobs', () => {
   const block = rule('#match-screen');
   assert.ok(!/radial-gradient/.test(block), 'match screen should not leak colored radial blobs into margins');

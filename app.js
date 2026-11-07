@@ -1,7 +1,7 @@
 import { parseCsv } from './src/csv.js';
 import { createTournament, nextMatchup, recordWinner, getProgress, isComplete, getRanking, getCurrentRanking, shuffleIds, duelCeiling } from './src/tournament.js';
 import { fetchVideoForItem, parseYouTubeUrl } from './src/resolve.js';
-import { save, load, loadRaw, saveBackup } from './src/storage.js';
+import { save, load, loadRaw, saveBackup, KEY } from './src/storage.js';
 import {
   RECORD_VERSION,
   sourceFingerprint,
@@ -975,6 +975,12 @@ async function init() {
     masterVolume = Number(volumeInput.value);
     applyAudio();
     persist();
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key !== KEY) return;
+    const note = el('other-tab-warning');
+    if (note) note.classList.remove('hidden');
   });
 
   showScreen('start');
