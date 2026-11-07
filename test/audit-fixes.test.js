@@ -207,6 +207,14 @@ test('both hosts send the same security headers and a CSP', () => {
   }
 });
 
+test('user data stays escaped at the two innerHTML sinks', () => {
+  const sinks = js.slice(js.indexOf('library-stats'), js.indexOf('function libraryCard'));
+  assert.ok(sinks.includes('innerHTML'), 'the sink slice captured the assignments');
+  assert.match(sinks, /escapeHtml\(active\.name\)/, 'the active list name is escaped');
+  assert.match(js, /escapeHtml\(ago\)/, 'the edited-ago text is escaped');
+  assert.match(js, /function escapeHtml/, 'the escape helper exists');
+});
+
 test('degrade paths surface to the console instead of vanishing', () => {
   const catches = js.match(/^.*\} catch \{\}$/gm)?.length ?? 0;
   const warns = (js.match(/console\.warn\(/g) || []).length;
