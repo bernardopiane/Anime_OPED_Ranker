@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -184,6 +185,26 @@ test('a write from another tab warns instead of silently overwriting', () => {
   assert.match(js, /event\.key !== KEY/, 'the listener filters to the app record key');
   assert.match(js, /el\('other-tab-warning'\)/, 'the listener reveals the warning banner');
   assert.match(html, /id="other-tab-warning"/);
+});
+
+test('both hosts send the same security headers and a CSP', () => {
+  const netlify = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
+  const serve = readFileSync(new URL('../serve.js', import.meta.url), 'utf8');
+  const themeHash = createHash('sha256')
+    .update(html.match(/<script>([\s\S]*?)<\/script>/)[1])
+    .digest('base64');
+  const CSP = `default-src 'self'; frame-src https://www.youtube.com; script-src 'self' https://www.youtube.com https://s.ytimg.com 'sha256-${themeHash}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://img.youtube.com https://*.ytimg.com; media-src 'self' https:; connect-src 'self' https://www.youtube.com https://*.animethemes.moe wss://irc-ws.chat.twitch.tv`;
+  assert.ok(
+    netlify.includes(`Content-Security-Policy = "${CSP}"`),
+    'netlify sends the exact CSP, including the inline theme script hash',
+  );
+  for (const dir of CSP.split('; ')) {
+    assert.ok(serve.includes(`"${dir}"`), `serve.js CSP allows: ${dir}`);
+  }
+  for (const file of [netlify, serve]) {
+    assert.ok(file.includes('X-Frame-Options'), 'clickjacking protection everywhere');
+    assert.ok(file.includes('X-Content-Type-Options'), 'MIME sniffer protection everywhere');
+  }
 });
 
 test('degrade paths surface to the console instead of vanishing', () => {

@@ -18,6 +18,22 @@ const types = {
   '.ico': 'image/x-icon',
 };
 
+const CSP = [
+  "default-src 'self'",
+  "frame-src https://www.youtube.com",
+  "script-src 'self' https://www.youtube.com https://s.ytimg.com 'sha256-uHDrX0fE3QxBV4DuY0IXk/wnHEjytdp3Ya48TfDURYk='",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https://i.ytimg.com https://img.youtube.com https://*.ytimg.com",
+  "media-src 'self' https:",
+  "connect-src 'self' https://www.youtube.com https://*.animethemes.moe wss://irc-ws.chat.twitch.tv",
+].join('; ');
+
+const securityHeaders = {
+  'X-Frame-Options': 'SAMEORIGIN',
+  'X-Content-Type-Options': 'nosniff',
+  'Content-Security-Policy': CSP,
+};
+
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://localhost:${port}`);
@@ -25,18 +41,19 @@ const server = createServer(async (req, res) => {
     if (pathname.endsWith('/')) pathname += 'index.html';
     const filePath = normalize(join(root, pathname));
     if (!filePath.startsWith(root)) {
-      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.writeHead(403, { ...securityHeaders, 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Forbidden');
       return;
     }
     const data = await readFile(filePath);
     res.writeHead(200, {
+      ...securityHeaders,
       'Content-Type': types[extname(filePath).toLowerCase()] || 'application/octet-stream',
       'Cache-Control': 'no-cache',
     });
     res.end(data);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(404, { ...securityHeaders, 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not found');
   }
 });

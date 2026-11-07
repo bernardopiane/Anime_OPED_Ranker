@@ -7,3 +7,4 @@
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
+    Content-Security-Policy = "default-src 'self'; frame-src https://www.youtube.com; script-src 'self' https://www.youtube.com https://s.ytimg.com 'sha256-uHDrX0fE3QxBV4DuY0IXk/wnHEjytdp3Ya48TfDURYk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://img.youtube.com https://*.ytimg.com; media-src 'self' https:; connect-src 'self' https://www.youtube.com https://*.animethemes.moe wss://irc-ws.chat.twitch.tv"
