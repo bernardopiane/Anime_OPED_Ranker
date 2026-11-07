@@ -716,7 +716,7 @@ async function openShare(listId, options = {}) {
   if (list) {
     el('share-code').value = 'Encoding…';
     const count = list.items.length;
-    el('share-note').textContent = `Share “${list.name}” (${count} video${count === 1 ? '' : 's'}).`;
+    el('share-note').textContent = `Share “${list.name}” (${count} video${count === 1 ? '' : 's'}). Codes hold up to ${MAX_ITEMS} videos.`;
     try {
       const code = await encodeList(list);
       if (token === shareRequestToken) el('share-code').value = code;
