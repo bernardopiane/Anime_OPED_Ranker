@@ -1,7 +1,7 @@
 # Homepage Screenshot Fidelity — Short Design
 
 Date: 2026-11-03
-Status: Proposed (awaiting approval)
+Status: Shipped (1c44e7b, 7118e87, 6ecd42d — 2026-11-06/07)
 
 ## Intent
 
