@@ -24,6 +24,15 @@ test('opening the playlist repeats the scroll demand at the moment of departure'
     'the departure status explains why the scroll is mandatory');
 });
 
+test('an empty playlist result explains itself', () => {
+  assert.match(js, /normalizePlaylistItems\(items\)/);
+  assert.match(
+    js.match(/function importPlaylistItems\(\w+\) \{[\s\S]*?\n\}/)?.[0] ?? '',
+    /normalized\.length === 0\b[\s\S]*playlistStatus\(/,
+    'the zero-item branch posts a status message',
+  );
+  assert.match(js, /No videos were found in the returned playlist/i);
+});
 test('init lands on start before the playlist tool restores, so the return route wins', () => {
   assert.ok(init.length > 0, 'init exists');
   const startIdx = init.indexOf("showScreen('start');");

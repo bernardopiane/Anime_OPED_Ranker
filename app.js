@@ -2170,6 +2170,7 @@ function importPlaylistItems(items) {
   const normalized = normalizePlaylistItems(items);
   if (normalized.length === 0) {
     setPlaylistResults([]);
+    playlistStatus('No videos were found in the returned playlist. Run the bookmarklet on the page again.', true);
     return;
   }
   setPlaylistResults(normalized);
