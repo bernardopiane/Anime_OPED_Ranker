@@ -1,6 +1,5 @@
 export const STARTER_ID = 'starter';
 export const STARTER_NAME = 'Starter list';
-export const MAX_ITEMS = 500;
 export const LIST_NAME_MAX = 80;
 export const ITEM_TITLE_MAX = 200;
 
@@ -45,7 +44,6 @@ function normalizeItems(items) {
   if (!Array.isArray(items)) return [];
   const out = [];
   for (const raw of items) {
-    if (out.length >= MAX_ITEMS) break;
     if (!raw || typeof raw.url !== 'string') continue;
     const url = raw.url.trim();
     if (!url) continue;
@@ -112,7 +110,6 @@ export function starterList(items) {
 
 export function addItem(list, item) {
   if (!list || !Array.isArray(list.items)) return null;
-  if (list.items.length >= MAX_ITEMS) return null;
   if (!item || typeof item.url !== 'string') return null;
   const url = item.url.trim();
   if (!url) return null;

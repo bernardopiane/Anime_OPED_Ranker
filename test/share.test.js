@@ -9,7 +9,6 @@ import {
   decodeList,
   sharePayload,
 } from '../src/share.js';
-import { MAX_ITEMS } from '../src/lists.js';
 
 const list = {
   id: 'list-a',
@@ -104,16 +103,16 @@ test('a code carrying a non-web link rejects the whole import', async () => {
   assert.equal(await decodeList(crafted), null);
 });
 
-test('sharePayload drops unusable items and caps the count', () => {
-  const many = Array.from({ length: MAX_ITEMS + 5 }, (_, i) => ({
+test('sharePayload drops unusable items, however many usable ones there are', () => {
+  const many = Array.from({ length: 505 }, (_, i) => ({
     title: `T${i}`,
-    url: `u${i}`,
+    url: `https://youtu.be/${String(i).padStart(11, '0')}`,
   }));
   const payload = sharePayload({ name: '  Many  ', items: [null, { url: '  ' }, ...many] });
   assert.equal(payload.v, 1);
   assert.equal(payload.n, 'Many');
-  assert.equal(payload.i.length, MAX_ITEMS);
-  assert.deepEqual(payload.i[0], ['u0', 'T0']);
+  assert.equal(payload.i.length, 505);
+  assert.deepEqual(payload.i[0], ['https://youtu.be/00000000000', 'T0']);
 });
 
 test('decodeList rejects foreign prefixes, malformed base64, and wrong versions', async () => {
@@ -143,13 +142,14 @@ test('decodeList rejects malformed payload shapes', async () => {
   }
 });
 
-test('decodeList rejects more than 500 items', async () => {
+test('decodeList accepts lists past the old 500-item cap', async () => {
   const payload = {
     v: 1,
     n: 'x',
-    i: Array.from({ length: MAX_ITEMS + 1 }, () => ['u', 't']),
+    i: Array.from({ length: 501 }, (_, i) => [`https://youtu.be/${String(i).padStart(11, '0')}`, 't']),
   };
-  assert.equal(await decodeList(rawCode(payload)), null);
+  const decoded = await decodeList(rawCode(payload));
+  assert.equal(decoded.items.length, 501);
 });
 
 test('decodeList rejects oversized input before decoding', async () => {

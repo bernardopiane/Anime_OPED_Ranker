@@ -207,10 +207,10 @@ test('both hosts send the same security headers and a CSP', () => {
   }
 });
 
-test('the share note states the list size ceiling up front', () => {
+test('the share note names the list and its size', () => {
   const note = js.match(/el\('share-note'\)\.textContent = [\s\S]*?`;/)?.[0] ?? '';
   assert.match(note, /Share /);
-  assert.match(note, /MAX_ITEMS/, 'the cap is stated, not hidden until an encode failure');
+  assert.ok(!note.includes('MAX_ITEMS'), 'there is no count ceiling to state');
 });
 test('user data stays escaped at the two innerHTML sinks', () => {
   const sinks = js.slice(js.indexOf('library-stats'), js.indexOf('function libraryCard'));

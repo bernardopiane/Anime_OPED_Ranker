@@ -125,8 +125,8 @@ recipient opens **Import code** in their library, pastes it, and gets that list
 added to their library with a de-duplicated name.
 
 - Codes carry the list name and its videos only, never ranking progress.
-- A list holds at most 500 videos. Codes that decode to more than that, or exceed
-  the size limits, are rejected rather than partially imported.
+- Lists have no count limit; practical limits come from storage space and the
+  code's own size, and oversize codes are rejected rather than partially imported.
 - Malformed, truncated, or empty codes are rejected with a message instead of
   changing the library.
 - Encoding and decoding happen locally, with compression where the browser supports

@@ -10,7 +10,6 @@ import {
 } from './src/cache.js';
 import {
   STARTER_ID,
-  MAX_ITEMS,
   sanitizeTitle,
   uniqueName,
   createList,
@@ -651,10 +650,6 @@ async function addListItem(event) {
     setEditorStatus('That video is already in this list.', true, el('add-item-url'));
     return;
   }
-  if (list.items.length >= MAX_ITEMS) {
-    setEditorStatus(`A list holds at most ${MAX_ITEMS} videos.`, true);
-    return;
-  }
 
   const typed = sanitizeTitle(el('add-item-title').value);
   const button = el('add-item-btn');
@@ -716,7 +711,7 @@ async function openShare(listId, options = {}) {
   if (list) {
     el('share-code').value = 'Encoding…';
     const count = list.items.length;
-    el('share-note').textContent = `Share “${list.name}” (${count} video${count === 1 ? '' : 's'}). Codes hold up to ${MAX_ITEMS} videos.`;
+    el('share-note').textContent = `Share “${list.name}” (${count} video${count === 1 ? '' : 's'}).`;
     try {
       const code = await encodeList(list);
       if (token === shareRequestToken) el('share-code').value = code;

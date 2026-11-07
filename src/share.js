@@ -1,4 +1,4 @@
-import { MAX_ITEMS, sanitizeName, sanitizeTitle } from './lists.js';
+import { sanitizeName, sanitizeTitle } from './lists.js';
 
 export const PREFIX = 'oped1:';
 export const RAW_PREFIX = 'oped1u:';
@@ -78,7 +78,6 @@ function shareItems(list) {
   if (!list || !Array.isArray(list.items)) return [];
   return list.items
     .filter((item) => item && typeof item.url === 'string' && item.url.trim() !== '')
-    .slice(0, MAX_ITEMS)
     .map((item) => [item.url.trim(), sanitizeTitle(item.title)]);
 }
 
@@ -118,7 +117,7 @@ function parsePayload(text) {
   }
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
   if (payload.v !== 1) return null;
-  if (!Array.isArray(payload.i) || payload.i.length > MAX_ITEMS) return null;
+  if (!Array.isArray(payload.i)) return null;
 
   const name = sanitizeName(payload.n) || 'Shared list';
   const items = [];

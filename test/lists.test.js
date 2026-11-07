@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {
   STARTER_ID,
   STARTER_NAME,
-  MAX_ITEMS,
   LIST_NAME_MAX,
   ITEM_TITLE_MAX,
   sanitizeName,
@@ -85,12 +84,12 @@ test('createList assigns dense ids and falls back for empty titles', () => {
   ]);
 });
 
-test('createList caps a list at 500 items', () => {
-  const many = Array.from({ length: MAX_ITEMS + 10 }, (_, i) => ({
+test('createList keeps every usable item, however many', () => {
+  const many = Array.from({ length: 505 }, (_, i) => ({
     title: `Item ${i}`,
     url: `https://youtu.be/${String(i).padStart(11, '0')}`,
   }));
-  assert.equal(createList({ name: 'Many', items: many }).items.length, MAX_ITEMS);
+  assert.equal(createList({ name: 'Many', items: many }).items.length, 505);
 });
 
 test('starterList uses the reserved id and name', () => {
@@ -109,8 +108,9 @@ test('addItem appends with the next id and refuses overflow or a blank url', () 
     url: 'https://youtu.be/ddddddddddd',
   });
   assert.equal(addItem(next, { title: 'x', url: '   ' }), null);
-  const full = { ...list(), items: Array.from({ length: MAX_ITEMS }, (_, id) => ({ id, title: 'x', url: 'u' })) };
-  assert.equal(addItem(full, { title: 'x', url: 'u' }), null);
+  const big = { ...list(), items: Array.from({ length: 505 }, (_, id) => ({ id, title: 'x', url: 'https://youtu.be/ddddddddddd' })) };
+  const grown = addItem(big, { title: 'One more', url: 'https://youtu.be/ddddddddddd' });
+  assert.equal(grown.items.length, 506);
 });
 
 test('removeItem reindexes the remaining items', () => {
