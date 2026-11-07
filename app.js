@@ -78,7 +78,9 @@ function initTheme() {
     root.dataset.theme = next;
     try {
       localStorage.setItem('oped-theme', next);
-    } catch {}
+    } catch (err) {
+      console.warn('Theme preference was not saved.', err);
+    }
     sync();
   });
 }
@@ -1203,7 +1205,9 @@ function savedChatChannel() {
 function saveChatChannel(channel) {
   try {
     if (channel) localStorage.setItem(CHAT_CHANNEL_KEY, channel);
-  } catch {}
+  } catch (err) {
+    console.warn('Twitch channel was not remembered.', err);
+  }
 }
 
 function panelPlayback(side) {
@@ -1276,7 +1280,9 @@ function cleanupMedia(side) {
   if (entry && entry.adapter && entry.adapter.destroy) {
     try {
       entry.adapter.destroy();
-    } catch {}
+    } catch (err) {
+      console.warn('A preview failed to clean up.', err);
+    }
   }
   media[side] = { adapter: null, button: null };
 }
@@ -1428,7 +1434,9 @@ function nativeAdapter(video) {
     restart() {
       try {
         video.currentTime = 0;
-      } catch {}
+      } catch (err) {
+        console.warn('Restarting the preview failed.', err);
+      }
       video.play().catch(() => {});
     },
     destroy() {},
@@ -1492,7 +1500,9 @@ function youtubeAdapter(scrub) {
       if (adapter.player && typeof adapter.player.destroy === 'function') {
         try {
           adapter.player.destroy();
-        } catch {}
+        } catch (err) {
+          console.warn('A preview failed to clean up.', err);
+        }
       }
       adapter.player = null;
     },

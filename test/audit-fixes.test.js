@@ -186,6 +186,13 @@ test('a write from another tab warns instead of silently overwriting', () => {
   assert.match(html, /id="other-tab-warning"/);
 });
 
+test('degrade paths surface to the console instead of vanishing', () => {
+  const catches = js.match(/^.*\} catch \{\}$/gm)?.length ?? 0;
+  const warns = (js.match(/console\.warn\(/g) || []).length;
+  assert.equal(catches, 0, 'no catch site is fully silent');
+  assert.equal(warns, 5, 'each watched degrade path logs once');
+});
+
 test('match screen rests on clean paper ground without muddy radial blobs', () => {
   const block = rule('#match-screen');
   assert.ok(!/radial-gradient/.test(block), 'match screen should not leak colored radial blobs into margins');
