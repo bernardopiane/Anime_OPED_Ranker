@@ -170,6 +170,15 @@ test('all podium thumbnails load with high priority above the fold', () => {
   assert.ok(!/if\s*\(rank\s*===\s*1\)\s*img\.fetchPriority/.test(js), 'all podium places get high priority');
 });
 
+test('imported CSV lists accept only http(s) links', () => {
+  const gate = js.slice(js.indexOf('function isValidItems'), js.indexOf('function idsOf'));
+  assert.ok(js.indexOf('function idsOf') > js.indexOf('function isValidItems'), 'isValidItems exists');
+  assert.ok(
+    gate.includes("/^https?:\\/\\//i.test(item.url)"),
+    'the upload validator enforces the documented http(s) link rule',
+  );
+});
+
 test('match screen rests on clean paper ground without muddy radial blobs', () => {
   const block = rule('#match-screen');
   assert.ok(!/radial-gradient/.test(block), 'match screen should not leak colored radial blobs into margins');

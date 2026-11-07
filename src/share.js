@@ -128,6 +128,7 @@ function parsePayload(text) {
     if (typeof rawUrl !== 'string' || typeof rawTitle !== 'string') return null;
     const url = rawUrl.trim();
     if (!url) return null;
+    if (!/^https?:\/\//i.test(url)) return null;
     items.push({ title: sanitizeTitle(rawTitle) || url, url });
   }
   return { name, items };

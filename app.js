@@ -114,7 +114,8 @@ function isValidItems(items) {
         item &&
         typeof item.id === 'number' &&
         typeof item.title === 'string' &&
-        typeof item.url === 'string',
+        typeof item.url === 'string' &&
+        /^https?:\/\//i.test(item.url),
     )
   );
 }

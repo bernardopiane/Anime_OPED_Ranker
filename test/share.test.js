@@ -88,11 +88,20 @@ test('decodeList applies name and title caps', async () => {
   const code = rawCode({
     v: 1,
     n: 'n'.repeat(200),
-    i: [['u', 't'.repeat(500)]],
+    i: [['https://youtu.be/aaaaaaaaaaa', 't'.repeat(500)]],
   });
   const decoded = await decodeList(code);
   assert.equal(decoded.name.length, 80);
   assert.equal(decoded.items[0].title.length, 200);
+});
+
+test('a code carrying a non-web link rejects the whole import', async () => {
+  const crafted = rawCode({
+    v: 1,
+    n: 'Evil',
+    i: [['javascript:alert(1)', 'Bad'], ['https://youtu.be/aaaaaaaaaaa', 'Good']],
+  });
+  assert.equal(await decodeList(crafted), null);
 });
 
 test('sharePayload drops unusable items and caps the count', () => {
