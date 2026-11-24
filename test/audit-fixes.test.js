@@ -248,6 +248,14 @@ test('user data stays escaped at the two innerHTML sinks', () => {
   assert.match(js, /function escapeHtml/, 'the escape helper exists');
 });
 
+test('imports report skipped rows and drop duplicate links', () => {
+  const handler = js.slice(js.indexOf("el('file-input').addEventListener"), js.indexOf("el('undo-btn')"));
+  assert.match(handler, /parseCsvReport\(/, 'the upload reads the report, not just items');
+  assert.match(handler, /uniqueItemsByUrl\(/, 'duplicate links are removed');
+  assert.match(handler, /skipped/, 'the outcome states how many rows were skipped');
+  assert.match(js, /uniqueItemsByUrl\(decoded\.items\)/, 'share imports deduplicate too');
+});
+
 test('screen changes move focus to the new heading', () => {
   const fn = js.match(/function showScreen\(name\)\s*\{[\s\S]*?\r?\n\}/)?.[0] ?? '';
   assert.ok(fn.length > 0, 'showScreen exists');

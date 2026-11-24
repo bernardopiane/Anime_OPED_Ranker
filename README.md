@@ -116,6 +116,9 @@ Title,Link
   changing a link in the editor requires a YouTube link.
 - Blank lines and lines without a valid `http(s)` link are skipped, and each CSV
   upload becomes its own list named after the file.
+- A ranking downloaded from the results screen imports back: the `rank` column is
+  ignored. Duplicate links are dropped, and the import reports how many rows were
+  skipped.
 
 ## Share codes
 

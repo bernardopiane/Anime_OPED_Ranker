@@ -1,4 +1,4 @@
-import { parseCsv } from './src/csv.js';
+import { parseCsv, parseCsvReport } from './src/csv.js';
 import { createTournament, nextMatchup, recordWinner, getProgress, isComplete, getRanking, getCurrentRanking, shuffleIds, duelCeiling } from './src/tournament.js';
 import { fetchVideoForItem, parseYouTubeUrl } from './src/resolve.js';
 import { save, load, loadRaw, saveBackup, KEY } from './src/storage.js';
@@ -25,6 +25,7 @@ import {
   normalizeRecord,
   orderLibrary,
   formatEditedAgo,
+  uniqueItemsByUrl,
 } from './src/lists.js';
 import { encodeList, decodeList } from './src/share.js';
 import { normalizeYouTubeUrl, fetchVideoTitle } from './src/youtube.js';
@@ -776,13 +777,17 @@ async function importShareCode() {
     setShareStatus('That code is not a valid list.', true);
     return;
   }
-  const list = createList({ name: uniqueName(decoded.name, listNames()), items: decoded.items, updatedAt: Date.now() });
+  const items = uniqueItemsByUrl(decoded.items);
+  const duplicates = decoded.items.length - items.length;
+  const list = createList({ name: uniqueName(decoded.name, listNames()), items, updatedAt: Date.now() });
   state.lists.push(list);
   persist();
   renderLibrary();
   el('share-import-code').value = '';
   const count = list.items.length;
-  setShareStatus(`Imported “${list.name}” with ${count} video${count === 1 ? '' : 's'}.`);
+  setShareStatus(
+    `Imported “${list.name}” with ${count} video${count === 1 ? '' : 's'}${duplicates > 0 ? `; ${duplicates} duplicate${duplicates === 1 ? '' : 's'} skipped` : ''}.`,
+  );
 }
 
 async function init() {
@@ -944,12 +949,20 @@ async function init() {
       setStartStatus('Could not read that file.', true);
       return;
     }
-    const items = parseCsv(text);
-    if (!isValidItems(items)) {
+    const report = parseCsvReport(text);
+    const unique = uniqueItemsByUrl(report.items);
+    const duplicates = report.items.length - unique.length;
+    const skipped = report.skipped + duplicates;
+    if (!isValidItems(unique)) {
       setStartStatus('No valid "title,link" rows found in that file.', true);
       return;
     }
-    createAndActivate(items, file.name);
+    createAndActivate(unique, file.name);
+    if (skipped > 0) {
+      setStartStatus(
+        `Imported ${unique.length} ${unique.length === 1 ? 'video' : 'videos'}; skipped ${skipped} ${skipped === 1 ? 'row' : 'rows'} (no usable link or duplicate).`,
+      );
+    }
   });
 
   el('undo-btn').addEventListener('click', () => {
@@ -2176,7 +2189,7 @@ const YOUTUBE_ORIGINS = new Set([
 ]);
 
 function importPlaylistItems(items) {
-  const normalized = normalizePlaylistItems(items);
+  const normalized = uniqueItemsByUrl(normalizePlaylistItems(items));
   if (normalized.length === 0) {
     setPlaylistResults([]);
     playlistStatus('No videos were found in the returned playlist. Run the bookmarklet on the page again.', true);

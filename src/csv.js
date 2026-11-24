@@ -1,20 +1,40 @@
 export function parseCsv(text) {
+  return parseCsvReport(text).items;
+}
+
+export function parseCsvReport(text) {
   const items = [];
-  let id = 0;
-  for (const line of text.split(/\r?\n/)) {
+  let skipped = 0;
+  let rankColumn = false;
+  for (const line of String(text).split(/\r?\n/)) {
     if (line.trim() === '') continue;
-    const comma = line.lastIndexOf(',');
-    if (comma === -1) continue;
-    const title = parseField(line.slice(0, comma));
-    const url = parseField(line.slice(comma + 1));
-    if (title === '' || url === '') continue;
-    if ((title.toLowerCase() === 'title' || title.toLowerCase() === 'video title') && url.toLowerCase() === 'url') {
+    if (/^rank\s*,\s*(video\s+)?title\s*,\s*url$/i.test(line.trim())) {
+      rankColumn = true;
       continue;
     }
-    items.push({ id, title, url });
-    id += 1;
+    const comma = line.lastIndexOf(',');
+    if (comma === -1) {
+      skipped += 1;
+      continue;
+    }
+    let title = line.slice(0, comma);
+    const url = parseField(line.slice(comma + 1));
+    if (rankColumn) title = title.replace(/^\d+\s*,\s*/, '');
+    const cleanTitle = parseField(title);
+    if (cleanTitle === '' || url === '') {
+      skipped += 1;
+      continue;
+    }
+    if ((cleanTitle.toLowerCase() === 'title' || cleanTitle.toLowerCase() === 'video title') && url.toLowerCase() === 'url') {
+      continue;
+    }
+    if (!/^https?:\/\//i.test(url)) {
+      skipped += 1;
+      continue;
+    }
+    items.push({ id: items.length, title: cleanTitle, url });
   }
-  return items;
+  return { items, skipped };
 }
 
 function parseField(value) {

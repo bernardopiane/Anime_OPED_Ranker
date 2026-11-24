@@ -13,3 +13,10 @@
 - Why: primary use is desktop.
 - Rejected: ordering the phone start composition ahead of the accessibility and import fixes.
 - Rests on: the designer's answer in conversation.
+
+## 2026-11-24 · CSV import accepts the exported rank column; export keeps it
+
+- Decided by: DeepSeek V4.1 Flash (default), while the designer has not answered
+- Why: the downloaded file stays useful as a ranked list, and import becomes tolerant of both shapes without a format switch.
+- Rejected: dropping the rank column on export, which would make backups less useful and change a shipped file format.
+- Rests on: evaluation-anime-oped-ranker.md (the export round-trip finding); README (CSV import format).

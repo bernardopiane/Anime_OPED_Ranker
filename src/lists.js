@@ -56,6 +56,20 @@ function normalizeItems(items) {
   return out;
 }
 
+export function uniqueItemsByUrl(items) {
+  if (!Array.isArray(items)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of items) {
+    if (!item || typeof item.url !== 'string') continue;
+    const key = item.url.trim();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out;
+}
+
 export function createList({ id, name, items, updatedAt } = {}) {
   const cleanId = typeof id === 'string' && id.trim() ? id.trim() : makeListId();
   const out = {

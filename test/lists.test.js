@@ -23,6 +23,7 @@ import {
   isResumableRecord,
   orderLibrary,
   formatEditedAgo,
+  uniqueItemsByUrl,
 } from '../src/lists.js';
 
 const items = [
@@ -82,6 +83,17 @@ test('createList assigns dense ids and falls back for empty titles', () => {
       url: 'https://youtu.be/bbbbbbbbbbb',
     },
   ]);
+});
+
+test('uniqueItemsByUrl keeps the first of each link in order', () => {
+  const items = [
+    { id: 0, title: 'A', url: 'https://youtu.be/aaaaaaaaaaa' },
+    { id: 1, title: 'B', url: 'https://youtu.be/bbbbbbbbbbb' },
+    { id: 2, title: 'A again', url: 'https://youtu.be/aaaaaaaaaaa' },
+  ];
+  const unique = uniqueItemsByUrl(items);
+  assert.deepEqual(unique.map((item) => item.title), ['A', 'B']);
+  assert.deepEqual(uniqueItemsByUrl(null), []);
 });
 
 test('createList keeps every usable item, however many', () => {
