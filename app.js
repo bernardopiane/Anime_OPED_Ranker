@@ -56,10 +56,20 @@ const el = (id) => document.getElementById(id);
 let libraryQuery = '';
 let librarySort = 'recent';
 
+let currentScreen = null;
+
 function showScreen(name) {
   for (const screen of ['start', 'match', 'results', 'lists']) {
     el(`${screen}-screen`).classList.toggle('hidden', screen !== name);
   }
+  if (name === currentScreen) return;
+  const wasBoot = currentScreen === null;
+  currentScreen = name;
+  if (wasBoot) return;
+  const heading = el(`${name}-screen`)?.querySelector('h1');
+  if (!heading) return;
+  heading.setAttribute('tabindex', '-1');
+  heading.focus();
 }
 
 function initTheme() {
@@ -2030,6 +2040,10 @@ function renderResults() {
     list.appendChild(li);
   }
   showScreen('results');
+  const status = el('results-status');
+  if (status) {
+    status.textContent = `Ranking complete: ${items.length} ${items.length === 1 ? 'video' : 'videos'} ordered. Champion: ${items[0] ? items[0].title : 'none'}.`;
+  }
 }
 
 el('copy-btn').addEventListener('click', async () => {

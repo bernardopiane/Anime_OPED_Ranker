@@ -338,6 +338,12 @@ button stays the loudest thing on screen.
 - A `role="status"` `aria-live="polite"` region announces each new round and matchup.
 - The arena sentiment track carries an `aria-label` with both sides' percentages; the
   chat status line and HUD chip are polite live regions.
+- A skip link to the main content is the first focusable element and appears when
+  focused.
+- Every screen change moves focus to the new screen's `h1`, made programmatically
+  focusable, and the boot render never takes focus. Finishing a ranking also sets a
+  polite status region to "Ranking complete: N videos ordered. Champion: {title}."
+  The save-failure banner and the second-tab banner are both status regions.
 
 ## CTA voice
 

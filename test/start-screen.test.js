@@ -190,7 +190,7 @@ test('the shuffle row wears the mockup shape with an honest ENABLED pill', () =>
 });
 
 test('no new start-screen class name trips cosmetic ad filters', () => {
-  const region = html.slice(html.indexOf('<main id="app">'), html.indexOf('<section id="match-screen"'));
+  const region = html.slice(html.indexOf('<main id="app"'), html.indexOf('<section id="match-screen"'));
   for (const banned of ['share-social', 'share-block', 'social-share', 'sponsor-banner']) {
     assert.ok(!region.includes(banned), `avoid filter-bait class "${banned}"`);
   }

@@ -254,6 +254,23 @@ a { color: var(--color-accent-strong); text-underline-offset: 3px; }
 
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline-start: var(--space-xs);
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.skip-link:focus { transform: none; }
+
 h1, h2 { text-wrap: balance; }
 
 ::selection { background: var(--color-accent-soft); color: var(--color-ink); }
@@ -2825,6 +2842,7 @@ button.danger {
   .panel,
   #results-list li,
   .sentiment-fill,
+  .skip-link,
   .rung { transition: none; }
   .podium-slot:hover,
   .panel:hover { transform: none; }

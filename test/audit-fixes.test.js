@@ -248,6 +248,33 @@ test('user data stays escaped at the two innerHTML sinks', () => {
   assert.match(js, /function escapeHtml/, 'the escape helper exists');
 });
 
+test('screen changes move focus to the new heading', () => {
+  const fn = js.match(/function showScreen\(name\)\s*\{[\s\S]*?\r?\n\}/)?.[0] ?? '';
+  assert.ok(fn.length > 0, 'showScreen exists');
+  assert.match(fn, /querySelector\('h1'\)/, 'the new screen heading is the target');
+  assert.match(fn, /focus\(\)/, 'focus moves on a real screen change');
+  assert.match(fn, /tabindex/, 'the heading is made focusable');
+  assert.match(fn, /currentScreen|firstScreen|boot/i, 'the first render does not steal focus');
+});
+
+test('finishing a ranking is announced in a live region', () => {
+  assert.match(html, /id="results-status"[^>]*role="status"/);
+  const results = js.slice(js.indexOf('function renderResults'), js.indexOf("el('copy-btn')"));
+  assert.match(results, /results-status/);
+  assert.match(results, /Ranking complete/i);
+});
+
+test('the save-failure banner is a status region', () => {
+  assert.match(html, /id="warning"[^>]*role="status"/);
+});
+
+test('a skip link leads to the main content', () => {
+  assert.match(html, /<a class="skip-link" href="#app">Skip to main content<\/a>/);
+  assert.match(html, /<main id="app"[^>]*tabindex="-1"/);
+  assert.match(css, /\.skip-link\s*\{[^}]*position:\s*absolute/);
+  assert.match(css, /\.skip-link:focus[^{]*\{[^}]*transform:/);
+});
+
 test('degrade paths surface to the console instead of vanishing', () => {
   const catches = js.match(/^.*\} catch \{\}$/gm)?.length ?? 0;
   const warns = (js.match(/console\.warn\(/g) || []).length;
