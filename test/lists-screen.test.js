@@ -135,7 +135,8 @@ test('the collection manager styles carry the obsidian system', () => {
   assert.match(css, /\.badge--active\s*\{[^}]*var\(--color-accent\)/, 'the active chip is coral');
   assert.match(css, /\.library-list\s*\{[^}]*display:\s*grid/m, 'the cards render as a grid');
   assert.match(css, /\.list-card\.is-active\s*\{[^}]*var\(--color-accent\)/, 'the active card carries the coral rail');
-  assert.match(css, /\.icon-btn\s*\{[^}]*min-height:\s*2\.25rem/, 'icon buttons are square tap targets');
+  assert.match(css, /\.icon-btn\s*\{[^}]*min-height:\s*2\.75rem/, 'icon buttons are 44px tap targets');
+  assert.match(css, /\.icon-btn\s*\{[^}]*min-width:\s*2\.75rem/, 'icon buttons are 44px tap targets');
   assert.match(css, /\.icon-btn--danger[^}]*var\(--color-danger\)/, 'the delete button owns the danger colour');
 });
 

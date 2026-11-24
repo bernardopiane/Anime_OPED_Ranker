@@ -155,8 +155,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: var(--space-2xs);
-  min-height: 2.5rem;
-  min-width: 2.5rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
   padding: var(--space-2xs);
   color: var(--color-ink-soft);
   background: var(--color-paper-3);
@@ -975,10 +975,10 @@ button.subtle {
 .roster-csv {
   display: inline-flex;
   flex: 1 1 auto;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-3xs);
   min-width: 0;
-  min-height: 0;
+  min-height: 44px;
   padding: 0;
   color: var(--color-muted);
   background: none;
@@ -1000,9 +1000,12 @@ button.subtle {
   overflow: hidden;
 }
 #randomize-btn {
-  min-height: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   flex: 0 0 auto;
   padding: 0;
+  padding-inline: var(--space-2xs);
   color: var(--color-accent);
   background: none;
   border: 0;
@@ -1311,7 +1314,7 @@ button.subtle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
-  min-height: 36px;
+  min-height: 44px;
   padding: var(--space-2xs) var(--space-sm);
   color: var(--color-ink-soft);
   background: var(--color-paper-3);
@@ -2462,8 +2465,8 @@ button.subtle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.25rem;
-  min-height: 2.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: 0;
   color: var(--color-ink-soft);
   background: var(--color-paper-2);
@@ -2761,7 +2764,7 @@ button.danger {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
   }
-  .panel .controls button { min-height: 36px; }
+  .panel .controls button { min-height: 44px; }
   .pick-btn { min-height: 56px; }
   .match-footer {
     gap: var(--space-xs);
@@ -2844,7 +2847,7 @@ button.danger {
   .panel { padding: var(--space-xs); gap: var(--space-xs); }
   .panel-head { gap: var(--space-3xs); }
   .panel .title { font-size: var(--text-md); }
-  .panel .controls button { min-height: 36px; }
+  .panel .controls button { min-height: 44px; }
   .match-footer { gap: var(--space-xs); }
   .hint { display: none; }
 }

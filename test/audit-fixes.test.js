@@ -39,9 +39,18 @@ test('compact controls meet the 44px touch target', () => {
     '.panel .controls button',
     '.panel .fallback .retry',
     '.editor-item-actions button',
+    '.topbar-actions > button',
+    '.arena-action',
+    '.roster-csv',
+    '#randomize-btn',
   ]) {
-    assert.match(rule(selector), /min-height:\s*44px/, `${selector} should be tappable`);
+    assert.match(rule(selector), /min-height:\s*(44px|2\.75rem)/, `${selector} should be tappable`);
   }
+  assert.match(
+    css,
+    /@media\s*\(max-height:\s*32em\)[\s\S]*?\.panel \.controls button \{ min-height: 44px; \}/,
+    'short landscape keeps the 44px floor',
+  );
 });
 
 test('CSV picker is a styled pill with a hidden native input', () => {
