@@ -49,7 +49,6 @@ A static, client-side web app that orders a list of anime OP/ED videos into a co
 
 ## Open questions
 
-- Is the phone a primary ranking device or a secondary one?
 - Should the app remain account-free and backend-free long term?
 - Which browsers must be supported beyond Chromium?
 - Should chat votes persist across duels, or keep clearing each duel?

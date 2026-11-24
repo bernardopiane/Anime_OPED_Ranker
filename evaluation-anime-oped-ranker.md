@@ -12,13 +12,6 @@ None.
 
 ### Major (significant friction, potential user harm)
 
-**Starting a ranking sits more than a screen down on a phone**
-
-- **What happens:** At 375 × 667, the Start tournament button's top edge is at 846 px, below the wordmark, the one-line pitch, and the privacy card. The page is 2,604 px tall before any interaction.
-- **Why it matters:** A first-time phone user has to scroll past the pitch and the privacy note to discover the app's only action, and may conclude the page is informational.
-- **Breaks:** aesthetic and minimalist design; the primary action is not visible when the task begins.
-- **Change:** On narrow screens, place the setup card and its Start button before the privacy note, or compress the hero so the action lands inside the first screen.
-
 **Screen changes leave focus on hidden controls and announce no outcome**
 
 - **What happens:** Duel, Results, and Lists replace each other by toggling visibility alone. Only the list editor moves focus, to its name field. After the final pick, focus stays on the vote button inside the hidden duel screen, and the results heading is neither focused nor announced.
@@ -39,6 +32,13 @@ None.
 - **Why it matters:** Someone using Download as a backup cannot restore it, and the error blames the rows rather than the format.
 - **Breaks:** consistency and standards; error prevention.
 - **Change:** Make the two formats agree — drop the rank column on export or accept it on import — and name the expected format in the error.
+
+**Starting a ranking sits more than a screen down on a phone**
+
+- **What happens:** At 375 × 667, the Start tournament button's top edge is at 846 px, below the wordmark, the one-line pitch, and the privacy card. The page is 2,604 px tall before any interaction.
+- **Why it matters:** A first-time phone user has to scroll past the pitch and the privacy note to discover the app's only action, and may conclude the page is informational.
+- **Breaks:** aesthetic and minimalist design; the primary action is not visible when the task begins.
+- **Change:** On narrow screens, place the setup card and its Start button before the privacy note, or compress the hero so the action lands inside the first screen.
 
 ### Minor (degraded experience, recoverable)
 
