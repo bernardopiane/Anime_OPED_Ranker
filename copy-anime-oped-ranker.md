@@ -37,7 +37,7 @@ Tone shifts by context; the voice does not:
 | Term | What it means to the person | Not this |
 |---|---|---|
 | video | One item in a list: a link to one opening, ending, or other clip | track, entry, pool (as the item); contender only as the role a video takes in the arena |
-| list | A named set of videos, starter or custom | pool, playlist |
+| list | A named set of videos, starter or custom | pool, playlist, library (as the screen or action) |
 | playlist | A YouTube playlist brought in through the import tool | list |
 | duel | One comparison between two videos | match, matchup, showdown |
 | tournament | The complete run of duels over one list | ranking (the run), bracket, game |
@@ -145,7 +145,7 @@ Source: **state** = depends on system state, **data** = carries user or video da
 
 | Element | Copy |
 |---|---|
-| Crumb | ← Back to Arena · / Collection Manager |
+| Crumb | ← Back to Arena · / Lists |
 | Head actions | Import code · New list |
 | Hero heading | Lists & videos |
 | Hero sub | Manage, seed, and share your video lists for ranked tournament duels. |
@@ -159,12 +159,12 @@ Source: **state** = depends on system state, **data** = carries user or video da
 | Card meta (state/data) | {N} videos · Edited {time} ago |
 | Card actions (state) | Resume / Duel · Use · Edit · Share · Duplicate · Duplicate to edit · Delete |
 | Delete confirm (data) | Delete “{name}”? This cannot be undone. |
-| Editor chrome | Back to library · Duplicate / Duplicate to edit · {N} videos |
+| Editor chrome | Back to Lists · Duplicate / Duplicate to edit · {N} videos |
 | Editor fields | List name · YouTube link · Title optional · placeholder "Fetched from YouTube" · Add video |
 | Editor status (state/data) | Added “{title}”. · Title saved. · Name saved. · Order saved. · Video removed. · Could not add that video. · A title cannot be empty. · Enter a valid YouTube link. · That video is already in this list. · A list needs a name. |
 | Share dialog | Share or import a list · Close |
 | Share note (state/data) | Copy this code and send it to anyone. · Share “{name}” ({N} videos). |
-| Share fields | Share code · Copy code · Paste a code to add that list to your library. · Import list |
+| Share fields | Share code · Copy code · Paste a code to add a list. · Import list |
 | Share status (state) | Code copied. · Could not copy. Press Ctrl+C. · Paste a code first. · Reading the code… · That code is not a valid list. · Imported “{name}” with {N} videos[; {M} duplicates skipped]. |
 
 ### Keyboard sheet
@@ -194,13 +194,7 @@ Source: **state** = depends on system state, **data** = carries user or video da
 | List name | 80 characters, whitespace collapsed, trimmed; duplicate names get " (2)" | cards, editor, share note, import status, delete confirm |
 | Video title | 200 characters, trimmed; falls back to the URL when blank; fetched from YouTube when omitted | roster, panels (clamped to three lines on short screens), pick aria-label, results board, podium, share code, CSV export |
 | Video link | `http(s)` only; YouTube or animethemes.moe; duplicates dropped on every import | panels, results links, CSV |
-| Counts | "1 video" / "N videos"; starter excluded from library counts and timestamps | status, stats, share note |
+| Counts | "1 video" / "N videos"; starter excluded from the lists counts and timestamps | status, stats, share note |
 | Share code | 200,000 characters encoded, 256 KB decoded; no item cap; failures name the limit | share dialog, import status |
 
 Copy lives beside the code it describes; a string that tests pin changes with its test. Terms and tone above govern new strings.
-
-## Open Questions
-
-- Should the person's action become "pick" everywhere while chat keeps "vote", including the duel button, the keyboard sheet and the design record?
-- Should "Collection Manager" stay as the library's label?
-- Should the engine chip carry a real fact ("Merge duels · full ranking") or disappear?

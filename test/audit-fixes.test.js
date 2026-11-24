@@ -151,7 +151,7 @@ test('disabled pick buttons carry three channels, not opacity alone', () => {
 test('design.md records the applied system changes', () => {
   assert.ok(!design.includes('lift 3px'), 'panel hover no longer lifts');
   assert.ok(!/kicker'd heading/.test(design), 'results no longer claims a kicker');
-  assert.ok(!/panel \(`--radius-lg`, `--shadow-card`\)/.test(design), 'the library panel is now borderless');
+  assert.ok(!/panel \(`--radius-lg`, `--shadow-card`\)/.test(design), 'the lists panel is now borderless');
   assert.match(design, /44\s*[×x*]\s*44|44\s?px/, 'the touch-target floor is documented');
 });
 

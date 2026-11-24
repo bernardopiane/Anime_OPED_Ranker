@@ -13,7 +13,7 @@ reuse these tokens, shapes, motion, and voice rather than inventing new ones.
 - **Tone:** a dark esports broadcast — confident, loud at the right moments, never
   corporate or generic.
 - **Audience action per screen:** Start → begin or resume a ranking. Duel → pick a
-  winner. Results → read, copy, or download the finished ranking. Library → manage,
+  winner. Results → read, copy, or download the finished ranking. Lists → manage,
   edit, share, or activate a list.
 
 ## Theme — "Obsidian Arena" (custom, dual light/dark)
@@ -130,7 +130,7 @@ uppercase).
   an **OP/ED Ranker** wordmark over a coral **Tournament mode** kicker,
   an accent **Duel**
   pill, the real **Round N of M** in mono tabular figures, a round ladder, the chat
-  chip, and a **Lists** shortcut into the real library. The sentiment bar below it
+  chip, and a **Lists** shortcut into your lists. The sentiment bar below it
   carries the chat legend and the split tally, and only appears while chat is active.
   Each contender card carries an `Entry A` / `Entry B` team chip, an optional
   **Chat vote !1 / !2** hint, a large `h2` title, a media stage with a real playback
@@ -165,14 +165,13 @@ on the obsidian ground:
 - **Actions:** centred; **Play again** is the gold `--color-champion` primary, Copy and
   Download CSV stay outlined chips.
 
-## Lists — the library world
+## Lists — your video lists
 
-The library is the app's **Collection Manager** — a workroom next to the duel, not a
-third arena. It uses the same obsidian ground, card surfaces, rules, and coral action
+The lists screen is a workroom next to the duel, not a third arena. It uses the same obsidian ground, card surfaces, rules, and coral action
 as the Start screen; no new colours, fonts, or motion are introduced.
 
 - **Macro — Head row + hero:** a crumb row — a quiet **← Back to Arena** chip and a
-  muted `/ Collection Manager` label on the left, **Import code** / **New list**
+  muted `/ Lists` label on the left, **Import code** / **New list**
   (filled accent) on the right. Below it, a **Lists & videos** hero panel on
   `--color-paper-2` (`--radius-lg`) with a coral→cyan gradient rail, one line of voice
   ("Build a YouTube ranking list, reuse it, or share it as one code."), and a live mono
@@ -185,7 +184,7 @@ as the Start screen; no new colours, fonts, or motion are introduced.
   and a chevron.
 - **Filter bar:** a real search field (**Search lists…**, name-only) beside a real
   sort select — **Recently edited** (default), **Name (A to Z)**, **Video count**. Search
-  and sort compose, apply live over the whole library (including the starter card),
+  and sort compose, apply live over all your lists (including the starter card),
   and reset whenever the page is opened. An empty result shows `--color-paper-3`
   dashed empty state, no fake "no lists yet" cheerleading.
 - **List card:** a `--color-paper-3` surface with a `--color-rule` border,
@@ -207,7 +206,7 @@ as the Start screen; no new colours, fonts, or motion are introduced.
   URL change), import, duplicate, and new-list creation stamps `updatedAt` at load
   time in `Date.now()`; switching lists alone does not. Lists saved before the field
   existed keep working and simply show no "Edited …" text until their first edit.
-- **Editor:** the same panel, swapped in place: toolbar with **Back to library**,
+- **Editor:** the same panel, swapped in place: toolbar with **Back to Lists**,
   **Duplicate**, and a mono video count, then the name field (capped at 32rem), the
   add-video form (URL + optional title, separated by rules above and below), and the
   numbered rows. Each row is a grid of a pill counter, two stacked fields, and a
@@ -222,10 +221,10 @@ as the Start screen; no new colours, fonts, or motion are introduced.
 - **Share modal:** reuses the dialog shell at `min(42rem, 100%)`. Two `list-code-block`
   sections divided by a rule: export on top (mono, read-only textarea showing the
   `oped1:` code, note naming the list and count, **Copy code**), import below (mono
-  textarea plus **Import**, note "Paste a code to add that list to your library.").
+  textarea plus **Import**, note "Paste a code to add a list.").
   The modal traps focus, closes on Escape/backdrop, and returns focus to the Share
   trigger. Imported lists are added without activating them.
-- **Motion:** no bespoke animation. The library and editor arrive with the shared
+- **Motion:** no bespoke animation. The lists screen and editor arrive with the shared
   `.screen` reveal, the modal scales in with the existing `.modal-card` transition,
   and everything obeys `prefers-reduced-motion: reduce`.
 - **Copy:** dry and practical — "The starter list is read-only. Duplicate it to make
@@ -335,7 +334,7 @@ button stays the loudest thing on screen.
   restored to the trigger on close.
 - The share modal follows the same dialog contract: Tab cycles its controls, Escape
   and the backdrop close it, and focus returns to the Share button.
-- Library actions are real buttons in source order; the editor status, share status,
+- List actions are real buttons in source order; the editor status, share status,
   and start-screen status are polite live regions, so saves and validation failures
   are announced without moving focus.
 - A `role="status"` `aria-live="polite"` region announces each new round and matchup.
@@ -362,7 +361,7 @@ button stays the loudest thing on screen.
   the cockpit.
 - **De-emphasised** (Reset): `button.subtle` — muted text, `--color-rule` border, the
   quiet second chip in the Start secondary row after **Lists**.
-- **Library:** **Use** is the filled accent primary for an inactive list; **Edit**,
+- **Lists:** **Use** is the filled accent primary for an inactive list; **Edit**,
   **Share**, and **Duplicate** stay outlined, and **Delete** is outlined danger.
 
 ## Copy

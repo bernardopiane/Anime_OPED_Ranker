@@ -19,7 +19,7 @@ entirely in your browser as a static site: vanilla JavaScript, zero dependencies
 - **Preview ranking** at any time to see the provisional order so far.
 - **Shuffle** the starting order to reduce bias.
 - **Pause and resume** — progress is saved automatically and survives reloads and restarts.
-- **List library** — keep several named YouTube lists, switch between them, and edit
+- **Lists** — keep several named YouTube lists, switch between them, and edit
   them in place.
 - **Share as one code** — copy any list as a single string that imports with one paste.
 - **Bring your own list** — load any `title,link` CSV file, or import a YouTube playlist.
@@ -76,12 +76,12 @@ Noragami,https://animethemes.moe/anime/noragami/OP1-NCBD1080
 Some Show OP,https://www.youtube.com/watch?v=j9xlqXCSBIc
 ```
 
-The list is read at load time, and the starter appears in the library as a
+The list is read at load time, and the starter appears in your lists as a
 read-only list.
 
-## List library
+## Lists
 
-**Lists** on the start screen opens your library. Each list holds a set of video
+**Lists** on the start screen opens your lists. Each list holds a set of video
 links — YouTube links when you build or edit one — plus a title per item. That
 title defaults to the video's own YouTube title and can be edited. The bundled
 `opening list.csv` appears as the read-only **Starter list**, so there is always
@@ -98,7 +98,7 @@ something to rank.
 - Adding, removing, reordering, or changing the link of an item is a structural
   change: it ends the active ranking with a warning and starts fresh. Editing an
   inactive list never touches the active bracket.
-- **Reset** returns to the starter list and keeps the rest of your library.
+- **Reset** returns to the starter list and keeps the rest of your lists.
 
 The library, the active list, and the active bracket are saved together in
 `localStorage` after every change.
@@ -131,7 +131,7 @@ added to their library with a de-duplicated name.
 - Lists have no count limit; practical limits come from storage space and the
   code's own size, and oversize codes are rejected rather than partially imported.
 - Malformed, truncated, or empty codes are rejected with a message instead of
-  changing the library.
+  changing your lists.
 - Encoding and decoding happen locally, with compression where the browser supports
   `CompressionStream`; there is no server round trip and no account involved.
 

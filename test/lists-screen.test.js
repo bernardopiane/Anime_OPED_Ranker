@@ -19,7 +19,7 @@ test('list edits stamp updatedAt at the choke point', () => {
 test('the lists screen is the collection manager', () => {
   assert.match(html, /<div class="lists-head-row">/);
   assert.match(html, /id="lists-back-btn"[\s\S]{0,120}Back to Arena/);
-  assert.match(html, /<span class="lists-crumb-label">\/ Collection Manager<\/span>/);
+  assert.match(html, /<span class="lists-crumb-label">\/ Lists<\/span>/);
   assert.match(html, /<section class="lists-hero"/);
   assert.match(html, /id="library-stats"/);
   assert.match(html, /id="library-search" type="search"/);
@@ -187,7 +187,7 @@ test('the app shares one wide-display shell ladder across screens', () => {
   assert.match(tier2, /\.lists-hero h1\s*\{[^}]*font-size:\s*calc\(/, 'the hero headline scales up from its token');
 });
 
-test('the library sort select wears the authored field chrome with a site-glyph chevron', () => {
+test('the lists sort select wears the authored field chrome with a site-glyph chevron', () => {
   assert.match(css, /^\.field input,\s*\n\.field select,\s*\n\.field textarea\s*\{/m, 'selects share the field chrome');
   assert.match(css, /\.field input:enabled:hover,\s*\n\.field select:enabled:hover/, 'the hover state reaches the select');
 

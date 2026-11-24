@@ -37,7 +37,7 @@ None.
 - Copy on the results screen reports both success and failure on the button itself.
 - Chat votes are labelled advisory and visually subordinate; only the user's pick records a winner.
 - Data stays on the device. Share codes state exactly what they carry, and there are no accounts or analytics.
-- The library's empty search state says plainly that nothing matches instead of inventing encouragement.
+- The lists screen's empty search state says plainly that nothing matches instead of inventing encouragement.
 - Failures are specific and recoverable: previews retry, invalid links and empty codes are named, and a second open tab raises a visible warning.
 - Keyboard accelerators exist, with a shortcut sheet in the header, and round changes are announced through a live region.
 - The two contender colours carry meaning (coral for A, cyan for B) instead of decorating the screen.
