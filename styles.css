@@ -2785,6 +2785,14 @@ button.danger {
   .playlist-steps { grid-template-columns: 1fr; }
   .editor-item { grid-template-columns: 2rem minmax(0, 1fr); }
   .editor-item-actions { grid-column: 1 / -1; }
+  #start-screen { padding-block-start: var(--space-lg); gap: var(--space-lg); }
+  .start-badges { display: none; }
+  .lede { font-size: var(--text-base); }
+  .start-card { gap: var(--space-md); }
+  .start-card-head { order: 0; }
+  .start-actions { order: 1; }
+  .start-options { order: 2; }
+  .start-metrics { order: 3; }
 }
 
 @media (max-width: 30rem) {
@@ -2808,6 +2816,19 @@ button.danger {
   }
   .pick-press { display: none; }
   .panel .title { font-size: var(--text-lg); }
+  #start-screen { gap: var(--space-lg); }
+  .start-hero,
+  .start-grid { display: contents; }
+  .start-hero-copy { order: 1; gap: var(--space-xs); }
+  .start-main { order: 2; }
+  .privacy-card { order: 3; }
+  .start-side { order: 4; }
+  .start-steps { order: 5; }
+  .site-footer { order: 6; }
+  .wordmark { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .start-card { gap: var(--space-sm); }
+  .start-actions { order: 0; }
+  .start-card-head { order: 1; }
 }
 
 @media (max-height: 32em) {

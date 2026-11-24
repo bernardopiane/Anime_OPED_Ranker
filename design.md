@@ -118,7 +118,10 @@ uppercase).
   setup card carries the gradient rail, a **status pill** (dot + text: ready / error),
   a config strip (shuffle + CSV picker), one **Start** / **Resume** primary with an
   `[Enter]` keycap, a secondary **Lists** / **Reset** row, and a 3-up metrics strip
-  (real entries, "Head-to-head", real rounds). A three-step **how it works** strip and
+  (real entries, "Head-to-head", real rounds). On phones the order flips to the
+  action first: pitch, then the setup column with **Start** leading the card, then
+  the privacy note, the streamer tools and the roster; the decorative badges drop
+  and the pitch sets at body size so the primary action lands in the first screen. A three-step **how it works** strip and
   the statement footer close the screen. Nothing on the screen invents data: the
   roster is the first five real items, and the counts come from the active list.
 - **Duel — Split Arena:** an **arena head** across the top, a **sentiment bar**, a

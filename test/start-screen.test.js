@@ -278,3 +278,20 @@ test('the start card animation only staggers real children', () => {
     `delays target children ${delays.join(', ')} but the card only has ${children.length}`,
   );
 });
+
+test('the smallest phones order the setup before the side column', () => {
+  const block = css.match(/@media\s*\(max-width:\s*30rem\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+  assert.match(block, /\.start-hero,\s*\.start-grid\s*\{\s*display:\s*contents/, 'the hero and grid hand their children to the screen flow');
+  assert.match(block, /\.start-actions\s*\{\s*order:\s*0/, 'the action leads the card');
+  assert.match(block, /\.start-main\s*\{\s*order:\s*2/, 'the setup column follows the pitch');
+  assert.match(block, /\.privacy-card\s*\{\s*order:\s*3/, 'the privacy note follows the setup');
+});
+
+test('the phone start screen brings the action into the first view', () => {
+  const block = css.match(/@media\s*\(max-width:\s*35em\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+  assert.match(block, /#start-screen\s*\{[^}]*padding-block-start:\s*var\(--space-lg\)/, 'the phone hero starts closer to the top');
+  assert.match(block, /\.start-badges\s*\{\s*display:\s*none/, 'decorative badges drop on phones');
+  assert.match(block, /\.lede\s*\{\s*font-size:\s*var\(--text-base\)/, 'the pitch sets smaller on phones');
+  assert.match(block, /\.start-actions\s*\{\s*order:\s*1/, 'the action comes before the config strip');
+  assert.match(block, /\.start-options\s*\{\s*order:\s*2/, 'shuffle and CSV follow the action');
+});
