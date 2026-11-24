@@ -229,6 +229,10 @@ test('functional micro-text holds a 12px legibility floor', () => {
   assert.ok(!/font-size:\s*0\.62rem/.test(css), 'no literal sub-12px size remains');
 });
 
+test('the page ships an honest search description', () => {
+  assert.match(html, /<meta name="description" content="[^"]{40,180}"/);
+});
+
 test('user data stays escaped at the two innerHTML sinks', () => {
   const sinks = js.slice(js.indexOf('library-stats'), js.indexOf('function libraryCard'));
   assert.ok(sinks.includes('innerHTML'), 'the sink slice captured the assignments');

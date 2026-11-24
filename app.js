@@ -747,7 +747,7 @@ async function copyShareCode() {
     setShareStatus('Code copied.');
   } catch {
     el('share-code').select();
-    setShareStatus('Could not copy — press Ctrl+C.', true);
+    setShareStatus('Could not copy. Press Ctrl+C.', true);
   }
 }
 
