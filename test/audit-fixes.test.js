@@ -221,6 +221,14 @@ test('the share note names the list and its size', () => {
   assert.match(note, /Share /);
   assert.ok(!note.includes('MAX_ITEMS'), 'there is no count ceiling to state');
 });
+test('functional micro-text holds a 12px legibility floor', () => {
+  const tokens = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  assert.match(tokens, /--text-xs:\s*0\.75rem/, 'the metadata role is 12px');
+  const pill = css.match(/\.shuffle-pill\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(pill, /font-size:\s*var\(--text-xs\)/, 'the state pill wears the metadata role');
+  assert.ok(!/font-size:\s*0\.62rem/.test(css), 'no literal sub-12px size remains');
+});
+
 test('user data stays escaped at the two innerHTML sinks', () => {
   const sinks = js.slice(js.indexOf('library-stats'), js.indexOf('function libraryCard'));
   assert.ok(sinks.includes('innerHTML'), 'the sink slice captured the assignments');
