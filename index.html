@@ -69,9 +69,9 @@
         <h2>Keyboard shortcuts</h2>
         <ul>
           <li><span class="keycap">Enter</span> Start or resume the duel</li>
-          <li><span class="keycap">←</span><span class="keycap">→</span> Vote for a side</li>
+          <li><span class="keycap">←</span><span class="keycap">→</span> Pick a side</li>
           <li><span class="keycap">U</span> Mute or unmute the left player</li>
-          <li><span class="keycap">Z</span> Undo the last vote</li>
+          <li><span class="keycap">Z</span> Undo the last pick</li>
           <li><span class="keycap">Esc</span> Close modals</li>
         </ul>
       </div>
@@ -89,12 +89,12 @@
           <div class="start-hero-copy">
             <div class="start-badges">
               <p class="kicker">OP / ED Tournament</p>
-              <p class="start-engine-chip">Bracket Engine v2.4</p>
+              <p class="start-engine-chip">Merge duels · full ranking</p>
             </div>
             <h1 class="wordmark">Anime OP/ED <span class="wordmark-accent">Ranker</span></h1>
             <p class="lede">
-              Rank your favorite tracks and videos, one duel at a time. Settle debates through head-to-head
-              bracket showdowns powered by stream voting or pure personal taste.
+              Rank your favorite openings and endings, one duel at a time. Settle debates through head-to-head
+              picks or live Twitch chat votes.
             </p>
           </div>
           <aside class="privacy-card">
@@ -131,7 +131,7 @@
                   </span>
                   <span class="shuffle-copy">
                     <strong>Shuffle Seed Order <span id="shuffle-state" class="shuffle-pill">Disabled</span></strong>
-                    <span>Randomize bracket pairings on launch</span>
+                    <span>Randomize the starting order each time a tournament begins.</span>
                   </span>
                   <input id="shuffle" type="checkbox" />
                 </label>
@@ -175,8 +175,8 @@
 
               <div class="start-metrics">
                 <div class="start-stat">
-                  <span class="start-stat-label">Entries</span>
-                  <strong id="stat-entries" class="start-stat-value">0 Contenders</strong>
+                  <span class="start-stat-label">Contenders</span>
+                  <strong id="stat-entries" class="start-stat-value">0</strong>
                 </div>
                 <div class="start-stat">
                   <span class="start-stat-label">Format</span>
@@ -204,15 +204,15 @@
                 <button id="twitch-connect-btn" type="button">Connect</button>
               </div>
               <div class="twitch-help">
-                <p>Chat votes in real time by typing <code class="twitch-cmd twitch-cmd--a">!1</code> for Side A (Coral) or <code class="twitch-cmd twitch-cmd--b">!2</code> for Side B (Cyan).</p>
-                <p>The tally shows on your streamer HUD. You always retain final say to lock in each pick.</p>
+                <p>Chat votes in real time: <code class="twitch-cmd twitch-cmd--a">!1</code> for the left video (coral), <code class="twitch-cmd twitch-cmd--b">!2</code> for the right (cyan).</p>
+                <p>The tally shows on the duel screen; you always make the final pick.</p>
               </div>
             </section>
 
             <section class="roster-card" aria-labelledby="roster-title">
               <div class="roster-head">
                 <h2 id="roster-title" class="roster-title">Current Seed Roster</h2>
-                <span id="roster-meta" class="roster-meta">0 entries</span>
+                <span id="roster-meta" class="roster-meta">0 videos</span>
               </div>
               <ol id="roster-list" class="roster-list"></ol>
               <p id="roster-empty" class="roster-empty">
@@ -221,7 +221,7 @@
               <p id="roster-more" class="roster-more hidden"></p>
               <footer class="roster-foot">
                 <label class="load-csv roster-csv">
-                  <span id="active-list-name">Starter list</span> · drag CSV or load preset to replace pool
+                  <span id="active-list-name">Starter list</span> · load a CSV to replace this list
                   <input id="file-input" type="file" accept=".csv,text/csv" />
                 </label>
                 <button id="randomize-btn" type="button">Randomize Now</button>
@@ -236,10 +236,10 @@
             <li class="start-step">
               <p class="start-step-kicker">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="13" height="13" rx="2"/><path d="M16 8H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-2"/></svg>
-                01. Load Playlist
+                01. Load a list
               </p>
               <p class="start-step-body">
-                Upload your favorite tournament CSV or paste any YouTube music playlist with openings, endings, and soundtrack picks.
+                Upload a tournament CSV or paste a YouTube playlist with openings, endings, and soundtrack picks.
               </p>
             </li>
             <li class="start-step">
@@ -248,13 +248,13 @@
                 02. Duel Arena
               </p>
               <p class="start-step-body">
-                Synchronized videos play side-by-side. Vote with the left/right keys or tally Twitch chat commands.
+                Synchronized videos play side-by-side. Pick with the left and right keys or tally Twitch chat votes.
               </p>
             </li>
             <li class="start-step">
               <p class="start-step-kicker start-step-kicker--alt">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a8 8 0 0 0 12 0V4a15 15 0 0 1-12 0z"/><path d="M12 15v3"/><path d="M8 21h8"/><path d="M2 7v2a4 4 0 0 0 4 4"/><path d="M22 7v2a4 4 0 0 1-4 4"/></svg>
-                03. Standings &amp; Crown
+                03. Ranking &amp; Crown
               </p>
               <p class="start-step-body">
                 Copy the final ranking, download a CSV, or share the whole list as one code.
@@ -410,8 +410,8 @@
             </div>
           </div>
           <section class="lists-hero">
-            <h1>Lists &amp; video pools</h1>
-            <p class="lists-hero-sub">Manage, seed, and share your custom and imported video playlists for ranked tournament duels.</p>
+            <h1>Lists &amp; videos</h1>
+            <p class="lists-hero-sub">Manage, seed, and share your video lists for ranked tournament duels.</p>
             <p id="library-stats" class="lists-hero-stats" role="status" aria-live="polite"></p>
           </section>
         </header>
@@ -426,8 +426,8 @@
                 </svg>
               </span>
               <span class="playlist-summary-copy">
-                <span class="playlist-summary-title">Turn a YouTube playlist into a CSV / List <span class="playlist-tool-chip">Bookmarklet tool</span></span>
-                <span class="playlist-summary-sub">One-click bookmarklet extraction: pull the playlist’s tracks and load them straight into the app.</span>
+                <span class="playlist-summary-title">Import a YouTube playlist <span class="playlist-tool-chip">Bookmarklet tool</span></span>
+                <span class="playlist-summary-sub">One-click bookmarklet extraction: pull the playlist’s videos and load them straight into the app.</span>
               </span>
             </summary>
             <div class="playlist-body">
@@ -453,7 +453,7 @@
                 </div>
                 <div class="playlist-step playlist-step-3">
                   <p class="playlist-step-label"><span class="playlist-step-num">3</span> Click &amp; auto-return</p>
-                  <p class="playlist-step-copy">Click the bookmark on the YouTube tab. It pulls all tracks and sends you right back here with the list loaded.</p>
+                  <p class="playlist-step-copy">Click the bookmark on the YouTube tab. It pulls all videos and sends you right back here with the list loaded.</p>
                   <p class="playlist-step-info">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg>
                     Automatic redirect &amp; instant load
@@ -466,7 +466,7 @@
                   <p id="playlist-status" class="playlist-status" role="status" aria-live="polite"></p>
                   <p class="playlist-help">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
-                    Directly export a clean CSV, or mount the tracks instantly as an active tournament list.
+                    Directly export a clean CSV, or load the videos as an active tournament list.
                   </p>
                 </div>
                 <div class="playlist-foot-actions actions">
@@ -487,7 +487,7 @@
               <select id="library-sort">
                 <option value="recent">Recently edited</option>
                 <option value="name">Name (A to Z)</option>
-                <option value="tracks">Track count</option>
+                <option value="tracks">Video count</option>
               </select>
               <svg class="field-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </label>

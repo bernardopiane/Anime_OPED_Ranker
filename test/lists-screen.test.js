@@ -25,7 +25,7 @@ test('the lists screen is the collection manager', () => {
   assert.match(html, /id="library-search" type="search"/);
   assert.match(html, /<option value="recent">Recently edited<\/option>/);
   assert.match(html, /<option value="name">Name \(A to Z\)<\/option>/);
-  assert.match(html, /<option value="tracks">Track count<\/option>/);
+  assert.match(html, /<option value="tracks">Video count<\/option>/);
   assert.match(html, /id="library-empty"/);
 });
 
@@ -72,8 +72,8 @@ test('the step cards bottom-align their actions on one rhythm', () => {
 });
 
 test('the lists hero carries the mockup voice', () => {
-  assert.match(html, /<h1>Lists &amp; video pools<\/h1>/);
-  assert.match(html, /Manage, seed, and share your custom and imported video playlists for ranked tournament duels\./);
+  assert.match(html, /<h1>Lists &amp; videos<\/h1>/);
+  assert.match(html, /Manage, seed, and share your video lists for ranked tournament duels\./);
 });
 
 test('the header actions carry glyphs from the mockup', () => {

@@ -165,7 +165,7 @@ function updateResumeButton() {
   const label = el('resume-label');
   if (runInProgress() && !isComplete(state.tournament)) {
     const { round, totalRounds } = getProgress(state.tournament);
-    if (label) label.textContent = `Resume — Round ${round} of ${totalRounds}`;
+    if (label) label.textContent = `Resume: Round ${round} of ${totalRounds}`;
     resumeBtn.classList.remove('hidden');
   } else {
     if (label) label.textContent = 'Resume';
@@ -202,13 +202,13 @@ function updateSourceLabel() {
   const name = activeList().name;
   setStartStatus(
     n === 0
-      ? 'No videos yet — load a CSV or add some in Lists.'
-      : `Ready — ${n} ${n === 1 ? 'video' : 'videos'} in ${name}.`,
+      ? 'No videos yet: load a CSV or add some in Lists.'
+      : `Ready: ${n} ${n === 1 ? 'video' : 'videos'} in ${name}.`,
   );
   const badge = el('active-list-name');
   if (badge) badge.textContent = name;
   const entries = el('stat-entries');
-  if (entries) entries.textContent = `${n} ${n === 1 ? 'Contender' : 'Contenders'}`;
+  if (entries) entries.textContent = String(n);
   const duels = el('stat-duels');
   if (duels) duels.textContent = n > 1 ? `≤ ${duelCeiling(n)}` : '0';
   renderRoster();
@@ -244,7 +244,7 @@ function renderRoster() {
   const more = el('roster-more');
   more.classList.toggle('hidden', n <= ROSTER_LIMIT);
   more.textContent = n > ROSTER_LIMIT ? `+${n - ROSTER_LIMIT} more in Lists.` : '';
-  el('roster-meta').textContent = n === 0 ? 'No seeds' : `Round of ${n}`;
+  el('roster-meta').textContent = n === 0 ? 'No videos' : `${n} ${n === 1 ? 'video' : 'videos'}`;
 }
 
 function resetTournament() {
@@ -354,7 +354,7 @@ function renderLibrary() {
   }
 
   const active = activeList();
-  el('library-stats').innerHTML = `<strong>${state.lists.length}</strong> Custom Lists&nbsp;&nbsp;·&nbsp;&nbsp;<strong>${state.lists.reduce((n, list) => n + list.items.length, 0)}</strong> Tracks&nbsp;&nbsp;·&nbsp;&nbsp;Active: <strong class="lists-hero-active">${active ? escapeHtml(active.name) : '—'}</strong>`;
+  el('library-stats').innerHTML = `<strong>${state.lists.length}</strong> Lists&nbsp;&nbsp;·&nbsp;&nbsp;<strong>${state.lists.reduce((n, list) => n + list.items.length, 0)}</strong> Videos&nbsp;&nbsp;·&nbsp;&nbsp;Active: <strong class="lists-hero-active">${active ? escapeHtml(active.name) : '—'}</strong>`;
 
   const empty = el('library-empty');
   empty.classList.toggle('hidden', entries.length !== 0);
@@ -397,7 +397,7 @@ function libraryCard(entry) {
   meta.classList.add('list-card-meta');
   const count = entry.items.length;
   const ago = formatEditedAgo(entry.updatedAt, Date.now());
-  meta.innerHTML = `<strong>${count}</strong> track${count === 1 ? '' : 's'}${ago ? ` · Edited ${escapeHtml(ago)}` : ''}`;
+  meta.innerHTML = `<strong>${count}</strong> video${count === 1 ? '' : 's'}${ago ? ` · Edited ${escapeHtml(ago)}` : ''}`;
   rail.appendChild(meta);
 
   const primary = document.createElement('div');
@@ -407,7 +407,7 @@ function libraryCard(entry) {
     const duelBtn = uiButton(runInProgress() ? 'Resume' : 'Duel', () => {
       showScreen('match');
       renderMatch();
-    }, 'primary', canDuel ? `Go to the duel for ${entry.name}` : `${entry.name} has no videos yet — Edit it first`, CARD_ICON_RESUME);
+    }, 'primary', canDuel ? `Go to the duel for ${entry.name}` : `${entry.name} has no videos yet; edit it first`, CARD_ICON_RESUME);
     if (!canDuel) duelBtn.disabled = true;
     primary.appendChild(duelBtn);
   } else {
@@ -848,7 +848,7 @@ async function init() {
     if (
       runInProgress() &&
       !isComplete(state.tournament) &&
-      !confirm('Start a new ranking? Your saved progress will be replaced.')
+      !confirm('Start a new tournament? Your saved progress will be replaced.')
     ) {
       return;
     }
@@ -869,7 +869,7 @@ async function init() {
   });
 
   el('reset-btn').addEventListener('click', () => {
-    if (!confirm('Clear this ranking and return to the starter list? Your lists are kept.')) return;
+    if (!confirm('Clear this tournament and return to the starter list? Your lists are kept.')) return;
     state.activeListId = STARTER_ID;
     state.items = state.starter.items;
     hydrateResolved();
@@ -887,7 +887,7 @@ async function init() {
     if (!box) return;
     box.checked = true;
     updateShufflePill();
-    setStartStatus('Randomized — the seed draw reshuffles at every tournament start.');
+    setStartStatus('Randomized: the starting order reshuffles at every tournament start.');
   });
   updateShufflePill();
   el('arena-lists-btn').addEventListener('click', openLibrary);
@@ -1142,7 +1142,7 @@ function handleChatStatus(status) {
     setChatStatus(`Connected to #${status.channel}`);
   } else if (status.state === 'reconnecting') {
     const seconds = Math.max(1, Math.round((status.delay ?? 0) / 1000));
-    const retry = (status.attempt ?? 0) >= 3 ? ' Still trying — check the channel name.' : '';
+    const retry = (status.attempt ?? 0) >= 3 ? ' Still trying: check the channel name.' : '';
     setChatStatus(`Reconnecting in ${seconds}s…${retry}`);
   } else if (status.state === 'error') {
     setChatStatus(status.message || 'Connection failed.', true);
@@ -1260,7 +1260,7 @@ function syncPanelState(side) {
   if (badge && badgeText) {
     badge.classList.toggle('hidden', !media[side]?.adapter);
     badge.dataset.state = label.toLowerCase();
-    badgeText.textContent = `${label} [CH-${side.toUpperCase()}]`;
+    badgeText.textContent = label;
   }
   if (playBtn && playText) {
     playBtn.disabled = !state.ready;
@@ -1601,7 +1601,7 @@ function renderPanel(side, item, animate = false) {
   pickMain.className = 'pick-btn-main';
   const pickLabel = document.createElement('span');
   pickLabel.className = 'pick-btn-label';
-  pickLabel.textContent = `Vote entry ${side.toUpperCase()}`;
+  pickLabel.textContent = `Pick entry ${side.toUpperCase()}`;
   const pickCmd = document.createElement('span');
   pickCmd.className = 'pick-cmd';
   pickCmd.textContent = side === 'a' ? '!1' : '!2';
@@ -1783,7 +1783,7 @@ function fallback(item, side) {
   link.target = '_blank';
   link.rel = 'noopener';
   link.textContent = /youtube\.com|youtu\.be/i.test(item.url) ? 'Open on YouTube' : 'Open on animethemes.moe';
-  box.textContent = 'Preview unavailable — ';
+  box.textContent = 'Preview unavailable: ';
   box.appendChild(link);
 
   const retryBtn = document.createElement('button');
@@ -2081,7 +2081,7 @@ el('download-btn').addEventListener('click', () => {
 });
 
 el('again-btn').addEventListener('click', () => {
-  if (!confirm('Clear progress and start over?')) return;
+  if (!confirm('Play again with this list? The current ranking will be cleared.')) return;
   discardPoll();
   state.tournament = createTournament(idsOf(state.items));
   persist();
@@ -2231,7 +2231,7 @@ function initPlaylistTool() {
       return;
     }
     playlistWindow.focus();
-    playlistStatus('Playlist opened. Scroll down until the playlist is fully loaded, then click the saved bookmarklet — YouTube only loads videos while you scroll.');
+    playlistStatus('Playlist opened. Scroll down until the playlist is fully loaded, then click the saved bookmarklet; YouTube only loads videos while you scroll.');
   });
 
   el('playlist-copy-bookmarklet').addEventListener('click', async () => {

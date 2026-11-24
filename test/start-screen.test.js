@@ -78,7 +78,7 @@ test('the primary call to action is a hero button with a working Enter hint', ()
 
 test('the resume primary keeps its shared chrome', () => {
   assert.match(html, /<span id="resume-label" class="start-main-label">Resume<\/span>/);
-  assert.match(js, /if \(label\) label\.textContent = `Resume — Round \$\{round\} of \$\{totalRounds\}`/);
+  assert.match(js, /if \(label\) label\.textContent = `Resume: Round \$\{round\} of \$\{totalRounds\}`/);
   assert.ok(
     !/resumeBtn\.textContent\s*=/.test(js),
     'writing the resume text must not wipe the play tile',
@@ -157,7 +157,7 @@ test('metrics and roster are driven by the active list', () => {
 });
 
 test('the hero trades the list badge for the engine chip, and the roster owns the CSV footer', () => {
-  assert.match(html, /<p class="start-engine-chip">Bracket Engine v2\.4<\/p>/);
+  assert.match(html, /<p class="start-engine-chip">Merge duels · full ranking<\/p>/);
   assert.match(html, /<h1 class="wordmark">Anime OP\/ED <span class="wordmark-accent">Ranker<\/span><\/h1>/);
 
   const roster = html.slice(html.indexOf('class="roster-card"'), html.indexOf('</section>', html.indexOf('class="roster-card"')));
@@ -172,7 +172,7 @@ test('the hero trades the list badge for the engine chip, and the roster owns th
 
 test('the shuffle row wears the mockup shape with an honest ENABLED pill', () => {
   assert.match(html, /<strong>Shuffle Seed Order <span id="shuffle-state" class="shuffle-pill">Disabled<\/span><\/strong>/);
-  assert.match(html, /Randomize bracket pairings on launch/);
+  assert.match(html, /Randomize the starting order each time a tournament begins/);
   assert.match(html, /<span id="shuffle-state" class="shuffle-pill">Disabled<\/span>/);
   const options = html.slice(html.indexOf('class="start-options"'), html.indexOf('class="start-actions"'));
   assert.ok(!options.includes('load-csv'), 'the config strip holds only the shuffle row');
@@ -205,8 +205,8 @@ test('the metric row speaks Contenders / Merge Duels / Est. Duels', () => {
   assert.match(html, /<strong class="start-stat-value start-stat-value--b">Merge Duels<\/strong>/);
 
   const label = js.match(/function updateSourceLabel\(\)[\s\S]*?\n\}/)?.[0] ?? '';
-  assert.match(label, /Contenders/, 'entries speak contender-speak');
-  assert.match(label, /n === 1 \? 'Contender' : 'Contenders'/, 'singular is honest');
+  assert.match(html, /<span class="start-stat-label">Contenders<\/span>/, 'the label carries the noun');
+  assert.match(label, /entries\.textContent = String\(n\)/, 'the value carries the number alone');
   assert.match(label, /duelCeiling\(n\)/, 'the count is the merge sweep ceiling, not n minus one');
   assert.match(label, /n > 1 \? `≤ \$\{duelCeiling\(n\)\}` : '0'/, 'the estimate owns its plus side honestly');
   assert.ok(!label.includes("n - 1"), 'the duel count is not single-elim math');
@@ -227,8 +227,8 @@ test('the Twitch card matches the mockup: no lede, side-colored commands, channe
   assert.ok(!card.includes('twitch-lede'), 'the standalone lede is gone');
   assert.match(card, /<code class="twitch-cmd twitch-cmd--a">!1<\/code>/);
   assert.match(card, /<code class="twitch-cmd twitch-cmd--b">!2<\/code>/);
-  assert.match(card, /Side A \(Coral\) or <code[\s\S]*Side B \(Cyan\)\./);
-  assert.match(card, /The tally shows on your streamer HUD/);
+  assert.match(card, /!1<\/code> for the left video \(coral\), <code[\s\S]*!2<\/code> for the right \(cyan\)\./);
+  assert.match(card, /The tally shows on the duel screen; you always make the final pick\./);
   assert.match(card, /placeholder="your_twitch_channel"/);
 
   const cmdA = css.match(/^\.twitch-help code\.twitch-cmd--a\s*\{([^}]*)\}/m)?.[1] ?? '';
@@ -242,8 +242,7 @@ test('roster rows wear the seed-pill chrome and the meta counts the pool, honest
   assert.match(render, /roster-seed/, 'each row carries its seed pill');
   assert.match(render, /`Seed #\$\{index \+ 1\}`/);
   assert.match(render, /setAttribute\('aria-hidden', 'true'\)/, 'the pill decorates the rank that screen readers already read');
-  assert.match(render, /Round of \$\{n\}/, 'the meta mirrors the mockup copy');
-  assert.match(render, /No seeds/, 'an empty pool does not read "Round of 0"');
+  assert.match(render, /n === 0 \? 'No videos' : `\$\{n\} \$\{n === 1 \? 'video' : 'videos'\}`/, 'the meta counts videos, singular or plural');
 
   const block = css.match(/\.roster-seed\s*\{([^}]*)\}/)?.[1] ?? '';
   assert.match(block, /margin-inline-start:\s*auto/, 'the pill hugs the row edge');
@@ -252,9 +251,9 @@ test('roster rows wear the seed-pill chrome and the meta counts the pool, honest
 
 test('the steps strip is renamed and tinted per the mockup, and the CTA glows', () => {
   const steps = html.slice(html.indexOf('class="start-steps"'), html.indexOf('class="site-footer"'));
-  assert.match(steps, /01\. Load Playlist/);
+  assert.match(steps, /01\. Load a list/);
   assert.match(steps, /02\. Duel Arena/);
-  assert.match(steps, /03\. Standings &amp; Crown/);
+  assert.match(steps, /03\. Ranking &amp; Crown/);
   assert.match(steps, /<svg/, 'each kicker carries its glyph');
 
   const btn = css.match(/^\.start-main-btn\s*\{([^}]*)\}/m)?.[1] ?? '';

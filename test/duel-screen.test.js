@@ -93,7 +93,7 @@ test('lane cards carry entry chips, chat hints, and large real titles', () => {
 test('each lane renders a live playback state badge and real controls', () => {
   assert.match(js, /stage\.className = 'panel-stage'/);
   assert.match(js, /stateBadge\.className = 'stage-state hidden'/);
-  assert.match(js, /badgeText\.textContent = `\$\{label\} \[CH-\$\{side\.toUpperCase\(\)\}\]`/);
+  assert.match(js, /badgeText\.textContent = label;/);
   assert.match(js, /!state\.ready\s*\? 'Loading'/);
   assert.match(js, /state\.paused\s*\? 'Paused'/);
   assert.match(js, /state\.muted\s*\? 'Muted'/);
@@ -108,7 +108,7 @@ test('each lane renders a live playback state badge and real controls', () => {
 });
 
 test('the vote CTA carries its command and keyboard hint', () => {
-  assert.match(js, /pickLabel\.textContent = `Vote entry \$\{side\.toUpperCase\(\)\}`/);
+  assert.match(js, /pickLabel\.textContent = `Pick entry \$\{side\.toUpperCase\(\)\}`/);
   assert.match(js, /pickCmd\.textContent = side === 'a' \? '!1' : '!2'/);
   assert.match(js, /pressLabel\.textContent = 'or press'/);
   assert.match(js, /arrow\.textContent = side === 'a' \? '←' : '→'/);
@@ -216,7 +216,7 @@ test('new motion is disabled under reduced motion', () => {
 
 test('design.md documents the duel system', () => {
   assert.match(design, /\*\*arena head\*\*/i);
-  assert.match(design, /Vote entry A \/ Vote entry B/);
+  assert.match(design, /Pick entry A \/ Pick entry B/);
   assert.match(design, /Undo pick `Z`/);
   assert.match(design, /Sentiment bar/);
   assert.match(design, /Chat voting `!1` for A \/ `!2` for B/);

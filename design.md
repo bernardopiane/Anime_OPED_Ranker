@@ -118,7 +118,7 @@ uppercase).
   setup card carries the gradient rail, a **status pill** (dot + text: ready / error),
   a config strip (shuffle + CSV picker), one **Start** / **Resume** primary with an
   `[Enter]` keycap, a secondary **Lists** / **Reset** row, and a 3-up metrics strip
-  (real entries, "Head-to-head", real rounds). On phones the order flips to the
+  (real contenders, "Merge Duels", the duel ceiling). On phones the order flips to the
   action first: pitch, then the setup column with **Start** leading the card, then
   the privacy note, the streamer tools and the roster; the decorative badges drop
   and the pitch sets at body size so the primary action lands in the first screen. A three-step **how it works** strip and
@@ -135,7 +135,7 @@ uppercase).
   Each contender card carries an `Entry A` / `Entry B` team chip, an optional
   **Chat vote !1 / !2** hint, a large `h2` title, a media stage with a real playback
   state badge, compact play / mute / restart controls, and a full-width solid
-  **Vote entry A / B** button with its command and `←` / `→` hint. A split-ring `VS`
+  **Pick entry A / B** button with its command and `←` / `→` hint. A split-ring `VS`
   medallion separates the cards — `V` in coral, `S` in cyan. The dock is the cockpit:
   **Undo pick `Z`**, **Clear votes** (chat only), **Preview ranking**,
   **Pause & exit**, **Master volume**, and the interaction hint. It never invents a
@@ -173,10 +173,10 @@ as the Start screen; no new colours, fonts, or motion are introduced.
 
 - **Macro — Head row + hero:** a crumb row — a quiet **← Back to Arena** chip and a
   muted `/ Collection Manager` label on the left, **Import code** / **New list**
-  (filled accent) on the right. Below it, a **Lists & video pools** hero panel on
+  (filled accent) on the right. Below it, a **Lists & videos** hero panel on
   `--color-paper-2` (`--radius-lg`) with a coral→cyan gradient rail, one line of voice
   ("Build a YouTube ranking list, reuse it, or share it as one code."), and a live mono
-  stats line — `N Custom Lists · M Tracks · Active: <name>` — with cyan numbers and the
+  stats line — `N Lists · M Videos · Active: <name>` — with cyan numbers and the
   active name in coral. The starter list is excluded from both counts and never shows
   a timestamp.
 - **Playlist tool:** the bookmarklet card lives here (it left the Start screen), at the
@@ -184,7 +184,7 @@ as the Start screen; no new colours, fonts, or motion are introduced.
   untouched — restyled as a collapsible tool card with an icon, a title/summary line,
   and a chevron.
 - **Filter bar:** a real search field (**Search lists…**, name-only) beside a real
-  sort select — **Recently edited** (default), **Name (A to Z)**, **Track count**. Search
+  sort select — **Recently edited** (default), **Name (A to Z)**, **Video count**. Search
   and sort compose, apply live over the whole library (including the starter card),
   and reset whenever the page is opened. An empty result shows `--color-paper-3`
   dashed empty state, no fake "no lists yet" cheerleading.
@@ -192,7 +192,7 @@ as the Start screen; no new colours, fonts, or motion are introduced.
   `--radius-lg`, and a 2px inside rail — coral for the active list, neutral for the
   starter. Anatomy, top to bottom: a pill chip (**Active in tournament**
   coral on `--color-accent-soft` / **Starter** neutral / **Not active** outlined), the
-  list name (`--text-md`, wraps anywhere), and the meta line — mono `N tracks`, plus
+  list name (`--text-md`, wraps anywhere), and the meta line — `N videos`, plus
   `· Edited 3h ago` with a real store-backed `updatedAt` ("just now" / minutes /
   hours / days; no timestamp is shown before the list's first edit). The active card
   adds a soft coral glow and a 2px hover lift.
@@ -263,7 +263,7 @@ as the Start screen; no new colours, fonts, or motion are introduced.
 ## Microinteractions
 
 - Buttons dip 1px on `:active`; the primary CTA is filled coral and deepens on hover.
-- The per-side **Vote entry** button is a full-width, solid team action pinned to
+- The per-side **Pick entry** button is a full-width, solid team action pinned to
   the lane's foot — the explicit "this one" affordance, carrying the matching
   `!1` / `!2` command, an `or press ← / →` hint, and near-black ink.
 - Contender cards glow in their team colour on hover; the VS medallion is a coral →
@@ -276,7 +276,7 @@ as the Start screen; no new colours, fonts, or motion are introduced.
 
 ## Twitch chat voting
 
-An optional audience layer that never changes the duel's hierarchy: the Vote entry
+An optional audience layer that never changes the duel's hierarchy: the Pick entry
 button stays the loudest thing on screen.
 
 - **Start — side column:** a compact **Twitch chat voting** card in the right-hand
@@ -309,7 +309,7 @@ button stays the loudest thing on screen.
   inside the `aria-hidden` medallion.
 - **Clear votes:** an outlined cockpit chip in the match actions, shown only while chat
   is active, resetting the current poll without touching tournament progress.
-- **Advisory rule:** votes are colour and information only. Vote entry A / Vote entry B
+- **Advisory rule:** votes are colour and information only. Pick entry A / Pick entry B
   remain the sole winner control, so the team-filled vote pill always outranks the
   sentiment bar. The sentiment bar and VS never use the champion gold.
 - **Copy:** a two-line hint — "Chat votes with `!1` for the left and `!2` for the
@@ -329,7 +329,7 @@ button stays the loudest thing on screen.
 - `Enter` starts a fresh ranking from the Start screen when focus is not inside a
   form field, link, summary, or button; the keycap on the primary advertises it.
 - Panels are `role="group"` with the entry title as their accessible name; the
-  **Vote entry** button carries `aria-label="Pick {title}"`, so picking is reachable
+  **Pick entry** button carries `aria-label="Pick {title}"`, so picking is reachable
   by Tab + Enter.
 - The preview is a `role="dialog"` `aria-modal` with a Tab focus trap and focus
   restored to the trigger on close.
@@ -354,7 +354,7 @@ button stays the loudest thing on screen.
   primary is a full-width control carrying a play tile and an `[Enter]` keycap; below
   30rem both the tile and the keycap drop so the label keeps its full text. On the
   Results screen, **Play again** is the filled gold `--color-champion` primary.
-- **Pick A / Pick B → Vote entry A / Vote entry B:** solid coral (A) / cyan (B), full
+- **Pick A / Pick B → Pick entry A / Pick entry B:** solid coral (A) / cyan (B), full
   width, uppercase and tracked 0.04em (the display is uppercase), at the lane foot, with
   the matching `!1` / `!2` command and an `or press ← / →` hint. Ink is near-black on both.
 - **Secondary** (Copy, Download, Undo pick, Preview ranking, Pause & exit, Clear
@@ -369,7 +369,7 @@ button stays the loudest thing on screen.
 
 Honest, warm, dry-humoured. No invented metrics, no hype. Examples: "Rank your favorite
 openings and endings, one duel at a time." · "Everything you ranked, best first." ·
-"Ready — 12 videos in Starter list." · "No videos yet — load a CSV or add some in
+"Ready: 12 videos in Starter list." · "No videos yet: load a CSV or add some in
 Lists." · "Built for the eternal rewatch: rank the bangers, settle the debates." ·
 "Chat votes with `!1` for the left and `!2` for the right." · "Tap a lane or press
 ← / → to pick. Z undoes." · "Master volume" (not "Volume").

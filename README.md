@@ -4,7 +4,7 @@ Rank a list of anime openings and endings into a definitive order — from best 
 worst — by repeatedly choosing the one you prefer from a pair. Each pick is made
 against embedded video previews, so you can watch and compare before deciding.
 
-The result is a **full ranking** of every entry, not just a top-N. It runs
+The result is a **full ranking** of every video, not just a top-N. It runs
 entirely in your browser as a static site: vanilla JavaScript, zero dependencies.
 
 ![Vanilla JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-f7df1e?logo=javascript&logoColor=black)
@@ -59,7 +59,7 @@ node serve.js 8000
 
 ## CSV format
 
-The bundled list is `opening list.csv`. Each line is a single entry:
+The bundled list is `opening list.csv`. Each line is a single video:
 
 ```
 Title,Link
@@ -144,7 +144,7 @@ time.
 
 While a duel is on screen, chatters vote in chat:
 
-- `!1` votes for the left entry, `!2` for the right.
+- `!1` votes for the left video, `!2` for the right.
 - The message must **start** with `!1` or `!2`; trailing text is fine (`!1please`
   works). A leading space means the vote is ignored.
 - One ballot per Twitch username — voting again replaces that user's earlier
@@ -165,9 +165,9 @@ feature that is not fully offline.
 ## How the ranking works
 
 Entries are ranked with a merge sort whose comparison function is *you* — when
-two entries are compared, the app shows them side by side and you pick the
+two videos are compared, the app shows them side by side and you pick the
 better one. Because the comparison is a strict choice, the sort produces a true,
-fully-ordered list of every entry.
+fully-ordered list of every video.
 
 Your decisions are the only state that is stored. The full bracket is rebuilt
 from that decision history on every step, which makes **Undo**, **Pause/Resume**,
@@ -181,9 +181,9 @@ and reloads exact and deterministic. The number of comparisons is bounded by
 - **YouTube** links play through the YouTube IFrame Player API, with the same
   hover-to-unmute, volume, play/pause, and scrub behaviour.
 
-Resolved previews are cached in `localStorage`, keyed by the entry's URL, so
-unchanged rows are never re-fetched — even if you add, remove, or reorder
-entries. Requests that hit a rate limit (`429`) or server error (`5xx`) are
+Resolved previews are cached in `localStorage`, keyed by the video's URL, so
+unchanged rows are never re-fetched, even if you add, remove, or reorder
+videos. Requests that hit a rate limit (`429`) or server error (`5xx`) are
 retried with exponential backoff.
 
 When you add a video without a title, the editor asks YouTube's public oEmbed

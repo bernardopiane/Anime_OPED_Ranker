@@ -97,7 +97,6 @@ Source: **state** = depends on system state, **data** = carries user or video da
 | Roster empty | No videos in this list yet. Load a CSV or add some in Lists. |
 | Roster row (data) | Seed #{N} · {title} |
 | Roster more (state) | +{N} more in Lists. |
-| Roster meta (state) | {R} rounds |
 | Roster footer | {list name} · load a CSV to replace this list |
 | Randomize | Randomize Now |
 | How it works | 01. Load a list · 02. Duel Arena · 03. Ranking & Crown |
@@ -150,7 +149,7 @@ Source: **state** = depends on system state, **data** = carries user or video da
 | Head actions | Import code · New list |
 | Hero heading | Lists & videos |
 | Hero sub | Manage, seed, and share your video lists for ranked tournament duels. |
-| Stats (state/data) | {N} Custom Lists · {M} Tracks · Active: {name} |
+| Stats (state/data) | {N} Lists · {M} Videos · Active: {name} |
 | Playlist summary | Import a YouTube playlist · One-click bookmarklet extraction: pull the playlist’s videos and load them straight into the app. |
 | Steps | 1 Add bookmarklet · Drag the red link to your browser’s bookmarks bar once, or copy its code. · ★ Drag to Bookmarks Bar · Copy Code · 2 Open playlist · Paste the link, or open the playlist page in your browser directly. · Scroll down until the playlist is fully loaded before clicking the bookmark; YouTube only loads videos while you scroll. · Playlist link · Go to YouTube · 3 Click & auto-return · Click the bookmark on the YouTube tab. It pulls all videos and sends you back here with the list loaded. · Automatic redirect & instant load · Directly export a clean CSV, or load the videos as an active tournament list. |
 | Playlist status (state/data) | Enter a valid YouTube playlist link. · Your browser blocked the playlist tab. Allow pop-ups, then try again. · Playlist opened. Scroll down until the playlist is fully loaded, then click the saved bookmarklet; YouTube only loads videos while you scroll. · Bookmarklet copied. Add it as a browser bookmark, then click it on YouTube. · Could not copy the bookmarklet. Drag its link to your bookmarks bar instead. · No videos found in that playlist. · Found {N} videos. · No videos were found in the returned playlist. Run the bookmarklet on the page again. · The returned playlist data was invalid. Run the bookmarklet again. |
