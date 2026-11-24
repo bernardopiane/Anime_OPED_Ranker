@@ -141,6 +141,13 @@ test('the Hallmark stamp names every shipped screen', () => {
   assert.match(css.split('\n')[0], /Shelf \(Lists\)/);
 });
 
+test('disabled pick buttons carry three channels, not opacity alone', () => {
+  const disabled = rule('#match-screen .pick-btn:disabled') || rule('.pick-btn:disabled');
+  assert.match(disabled, /cursor:\s*not-allowed/);
+  assert.match(disabled, /background:/, 'the fill changes');
+  assert.match(disabled, /color:/, 'the ink changes');
+});
+
 test('design.md records the applied system changes', () => {
   assert.ok(!design.includes('lift 3px'), 'panel hover no longer lifts');
   assert.ok(!/kicker'd heading/.test(design), 'results no longer claims a kicker');

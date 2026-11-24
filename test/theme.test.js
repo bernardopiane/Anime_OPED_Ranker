@@ -21,7 +21,7 @@ test('dark theme is the obsidian esports palette', () => {
     '--color-paper': '#0a0e16',
     '--color-paper-2': '#0f131c',
     '--color-paper-3': '#181c24',
-    '--color-ink': '#f8fafc',
+    '--color-ink': '#f7f9fc',
     '--color-muted': '#94a3b8',
     '--color-team-a': '#ff4655',
     '--color-team-b': '#00f2fe',
@@ -35,8 +35,8 @@ test('dark theme is the obsidian esports palette', () => {
 });
 
 test('light theme is a daylight arena that keeps the team hues', () => {
-  assert.match(light, /--color-paper:\s*#f8fafc/);
-  assert.match(light, /--color-paper-2:\s*#ffffff/);
+  assert.match(light, /--color-paper:\s*#f7f9fc/);
+  assert.match(light, /--color-paper-2:\s*#fbfcfe/);
   assert.match(light, /--color-team-a:\s*#c81e2e/);
   assert.match(light, /--color-team-b:\s*#00707c/);
   assert.match(light, /--color-team-a-fill:\s*#ff4655/);

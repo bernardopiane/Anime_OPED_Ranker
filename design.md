@@ -40,21 +40,21 @@ Axes: **dark-first, light as a daylight variant** · **system-native type** ·
 
 | token | dark (default) | light |
 | --- | --- | --- |
-| `--color-paper` | `#0a0e16` | `#f8fafc` |
-| `--color-paper-2` | `#0f131c` | `#ffffff` |
+| `--color-paper` | `#0a0e16` | `#f7f9fc` |
+| `--color-paper-2` | `#0f131c` | `#fbfcfe` |
 | `--color-paper-3` | `#181c24` | `#eef2f7` |
 | `--color-rule` | `#232936` | `#dbe3ee` |
 | `--color-rule-strong` | `#3a4252` | `#94a3b8` |
-| `--color-neutral` | `#64748b` | `#64748b` |
+| `--color-neutral` | `#6a7486` | `#6a7486` |
 | `--color-muted` | `#94a3b8` | `#475569` |
 | `--color-ink-soft` | `#cbd5e1` | `#334155` |
-| `--color-ink` | `#f8fafc` | `#0a0e16` |
+| `--color-ink` | `#f7f9fc` | `#0a0e16` |
 | `--color-accent` / team A | `#ff4655` | `#c81e2e` |
 | `--color-team-a-fill` | `#ff4655` | `#ff4655` |
 | `--color-team-b` | `#00f2fe` | `#00707c` |
 | `--color-team-b-fill` | `#00f2fe` | `#00f2fe` |
 | `--color-team-a-ink` / `-b-ink` | `#0a0e16` | `#0a0e16` |
-| `--color-accent-ink` | `#0a0e16` | `#ffffff` |
+| `--color-accent-ink` | `#0a0e16` | `#fffdfd` |
 | `--color-media` | `#05070b` | `#05070b` |
 | `--color-champion` | `#f6c96b` | `#d4a02a` |
 | `--color-stage` | `#0b0f18` | `#fff8e7` |
@@ -83,11 +83,14 @@ System stacks only — no web fonts (offline constraint, documented exception).
 - **Display:** `system-ui` (heavy weight, tight tracking).
 - **Body:** `system-ui`.
 - **Outlier:** `ui-monospace` — the round counter, ladder figures, keycaps, the `VS`
-  mark, and rank numerals (tabular figures).
+  mark, rank numerals, the `!1` / `!2` commands, and code (tabular figures). It is never
+  the label, caption, or chip face.
 
-Broadcast feel comes from **uppercase letterspaced kickers**, mono numerals, and the
-duotone colour, not from a special display face. A vendored rounded face could be
-added later; it is not required.
+Broadcast feel comes from **strong weight, mono numerals, and the duotone colour**, not
+from capitals or tracking: every label, caption, chip, table head and nav link sets in
+the body face, one step smaller, sentence case, untracked. Uppercase survives only in
+the wordmark and in controls (which may track up to 0.04em because the display itself is
+uppercase).
 
 ## Shape
 
@@ -106,8 +109,8 @@ added later; it is not required.
 
 ## Macrostructures
 
-- **Start — Fight Card:** a hero (uppercase kicker plus a live active-list badge over
-  the uppercase wordmark, one line of voice, and a client-side privacy card) above a
+- **Start — Fight Card:** a hero (a kicker plus a live active-list badge over the
+  uppercase wordmark, one line of voice, and a client-side privacy card) above a
   **7 / 5 bento grid**. The wordmark sets on **one line** once the hero splits into a
   row at 75em, scaling with its own column so it never wraps or crowds the privacy
   card. The main column holds the setup card;
@@ -120,8 +123,9 @@ added later; it is not required.
   roster is the first five real items, and the counts come from the active list.
 - **Duel — Split Arena:** an **arena head** across the top, a **sentiment bar**, a
   diptych of two contender cards, and a cockpit dock. The head is a `--color-paper-2`
-  surface with `--color-rule`, `--radius-xl`, and the card shadow: an uppercase
-  **OP/ED Ranker** wordmark over a coral **Tournament mode** kicker, an accent **Duel**
+  surface with `--color-rule`, `--radius-xl`, and the card shadow:
+  an **OP/ED Ranker** wordmark over a coral **Tournament mode** kicker,
+  an accent **Duel**
   pill, the real **Round N of M** in mono tabular figures, a round ladder, the chat
   chip, and a **Lists** shortcut into the real library. The sentiment bar below it
   carries the chat legend and the split tally, and only appears while chat is active.
@@ -165,7 +169,7 @@ third arena. It uses the same obsidian ground, card surfaces, rules, and coral a
 as the Start screen; no new colours, fonts, or motion are introduced.
 
 - **Macro — Head row + hero:** a crumb row — a quiet **← Back to Arena** chip and a
-  mono `/ Collection Manager` label on the left, **Import code** / **New list**
+  muted `/ Collection Manager` label on the left, **Import code** / **New list**
   (filled accent) on the right. Below it, a **Lists & video pools** hero panel on
   `--color-paper-2` (`--radius-lg`) with a coral→cyan gradient rail, one line of voice
   ("Build a YouTube ranking list, reuse it, or share it as one code."), and a live mono
@@ -177,13 +181,13 @@ as the Start screen; no new colours, fonts, or motion are introduced.
   untouched — restyled as a collapsible tool card with an icon, a title/summary line,
   and a chevron.
 - **Filter bar:** a real search field (**Search lists…**, name-only) beside a real
-  sort select — **Recently edited** (default), **Name (A–Z)**, **Track count**. Search
+  sort select — **Recently edited** (default), **Name (A to Z)**, **Track count**. Search
   and sort compose, apply live over the whole library (including the starter card),
   and reset whenever the page is opened. An empty result shows `--color-paper-3`
   dashed empty state, no fake "no lists yet" cheerleading.
 - **List card:** a `--color-paper-3` surface with a `--color-rule` border,
   `--radius-lg`, and a 2px inside rail — coral for the active list, neutral for the
-  starter. Anatomy, top to bottom: a mono uppercase pill chip (**Active in tournament**
+  starter. Anatomy, top to bottom: a pill chip (**Active in tournament**
   coral on `--color-accent-soft` / **Starter** neutral / **Not active** outlined), the
   list name (`--text-md`, wraps anywhere), and the meta line — mono `N tracks`, plus
   `· Edited 3h ago` with a real store-backed `updatedAt` ("just now" / minutes /
@@ -282,7 +286,7 @@ button stays the loudest thing on screen.
   five states: **Not connected**, **Connecting…**, **Connected to #name**,
   **Reconnecting in Ns…** (with "still trying" after repeated failures), and a
   terminal error in `--color-danger`. While active the input is disabled.
-- **HUD chat chip:** a mono, pill-shaped `--color-paper-3` chip in the arena head that
+- **HUD chat chip:** a pill-shaped `--color-paper-3` chip in the arena head that
   reads **Chat off** at rest, **#channel** with a coral live dot when connected,
   **Connecting… / Reconnecting…** in the muted tone otherwise, and **Chat error** in
   `--color-danger`. Its dot is a pseudo-element, so the text is the only content.
@@ -342,8 +346,8 @@ button stays the loudest thing on screen.
   30rem both the tile and the keycap drop so the label keeps its full text. On the
   Results screen, **Play again** is the filled gold `--color-champion` primary.
 - **Pick A / Pick B → Vote entry A / Vote entry B:** solid coral (A) / cyan (B), full
-  width, uppercase and letterspaced, at the lane foot, with the matching `!1` / `!2`
-  command and an `or press ← / →` hint. Ink is near-black on both.
+  width, uppercase and tracked 0.04em (the display is uppercase), at the lane foot, with
+  the matching `!1` / `!2` command and an `or press ← / →` hint. Ink is near-black on both.
 - **Secondary** (Copy, Download, Undo pick, Preview ranking, Pause & exit, Clear
   votes, mute / restart): outlined chip. **Undo pick** carries a mono `Z` keycap in
   the cockpit.
@@ -357,7 +361,7 @@ button stays the loudest thing on screen.
 Honest, warm, dry-humoured. No invented metrics, no hype. Examples: "Rank your favorite
 openings and endings, one duel at a time." · "Everything you ranked, best first." ·
 "Ready — 12 videos in Starter list." · "No videos yet — load a CSV or add some in
-Lists." · "Built for the eternal rewatch — rank the bangers, settle the debates." ·
+Lists." · "Built for the eternal rewatch: rank the bangers, settle the debates." ·
 "Chat votes with `!1` for the left and `!2` for the right." · "Tap a lane or press
 ← / → to pick. Z undoes." · "Master volume" (not "Volume").
 

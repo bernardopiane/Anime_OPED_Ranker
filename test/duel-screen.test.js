@@ -133,13 +133,15 @@ test('chat chrome stays hidden until the chat is active', () => {
 test('the sentiment bar renders the real tally and percentages', () => {
   assert.match(js, /percentA\.textContent = `\$\{counts\.percentA\}%`/);
   assert.match(js, /percentB\.textContent = `\$\{counts\.percentB\}%`/);
-  assert.match(js, /fillA\.style\.width = `\$\{counts\.percentA\}%`/);
-  assert.match(js, /fillB\.style\.width = `\$\{counts\.percentB\}%`/);
+  assert.match(js, /fillA\.style\.setProperty\('--fill', String\(counts\.percentA \/ 100\)\)/);
+  assert.match(js, /fillB\.style\.setProperty\('--fill', String\(counts\.percentB \/ 100\)\)/);
   assert.match(js, /track\.setAttribute\(\s*'aria-label',\s*`Chat sentiment: A \$\{counts\.percentA\}%, B \$\{counts\.percentB\}%`/);
   assert.match(js, /vs\.textContent = counts\.total === 1 \? '1 vote' : `\$\{counts\.total\} votes`/);
   assert.match(rule('.sentiment-track'), /display:\s*flex/);
   assert.match(rule('.sentiment-fill--a'), /var\(--color-team-a-fill\)/);
   assert.match(rule('.sentiment-fill--b'), /var\(--color-team-b-fill\)/);
+  assert.match(rule('.sentiment-fill'), /transform:\s*scaleX\(var\(--fill/, 'the fill animates transform, not width');
+  assert.ok(!/transition:\s*width/.test(rule('.sentiment-fill')), 'no layout-property transition');
 });
 
 test('the cockpit footer exposes undo, preview, pause, and master volume', () => {
@@ -149,7 +151,7 @@ test('the cockpit footer exposes undo, preview, pause, and master volume', () =>
   assert.match(html, /id="pause-btn"[\s\S]{0,400}?Pause &amp; exit/);
   assert.match(html, /class="volume"[\s\S]{0,400}?Master volume[\s\S]{0,160}?id="volume" type="range"/);
   assert.match(html, /class="hint-touch">Tap a lane or press ← \/ → to pick\. Z undoes\./);
-  assert.match(html, /class="hint-hover">Click a lane or press ← \/ → to pick · hover a side to hear it · U to mute · Z to undo\./);
+  assert.match(html, /class="hint-hover">Click a lane or press ← \/ → to pick\. Hover a side to hear it\. U mutes\. Z undoes\./);
 });
 
 test('undo, clear votes, pause, and volume stay wired to real state', () => {

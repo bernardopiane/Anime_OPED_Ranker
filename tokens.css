@@ -63,16 +63,16 @@
   --color-paper-3: #181c24;
   --color-rule: #232936;
   --color-rule-strong: #3a4252;
-  --color-neutral: #64748b;
+  --color-neutral: #6a7486;
   --color-muted: #94a3b8;
   --color-ink-soft: #cbd5e1;
-  --color-ink: #f8fafc;
+  --color-ink: #f7f9fc;
 
   --color-accent: #ff4655;
   --color-accent-strong: #ff6b77;
   --color-accent-soft: rgba(255, 70, 85, 0.15);
   --color-accent-ink: #0a0e16;
-  --color-focus: #f8fafc;
+  --color-focus: #f7f9fc;
 
   --color-team-a: #ff4655;
   --color-team-a-strong: #ff6b77;
@@ -93,7 +93,7 @@
   --color-danger: #ff6b6b;
   --color-danger-soft: rgba(255, 107, 107, 0.15);
   --color-media: #05070b;
-  --color-media-ink: #f8fafc;
+  --color-media-ink: #f7f9fc;
   --color-scrim: rgba(5, 7, 11, 0.72);
 
   --crown-gold: #f6d27a;
@@ -116,12 +116,12 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --color-paper: #f8fafc;
-  --color-paper-2: #ffffff;
+  --color-paper: #f7f9fc;
+  --color-paper-2: #fbfcfe;
   --color-paper-3: #eef2f7;
   --color-rule: #dbe3ee;
   --color-rule-strong: #94a3b8;
-  --color-neutral: #64748b;
+  --color-neutral: #6a7486;
   --color-muted: #475569;
   --color-ink-soft: #334155;
   --color-ink: #0a0e16;
@@ -129,7 +129,7 @@
   --color-accent: #c81e2e;
   --color-accent-strong: #a81624;
   --color-accent-soft: #fde8ea;
-  --color-accent-ink: #ffffff;
+  --color-accent-ink: #fffdfd;
   --color-focus: #c81e2e;
 
   --color-team-a: #c81e2e;
@@ -151,11 +151,11 @@
   --color-danger: #b91c1c;
   --color-danger-soft: #fee2e2;
   --color-media: #05070b;
-  --color-media-ink: #f8fafc;
+  --color-media-ink: #f7f9fc;
   --color-scrim: rgba(10, 14, 22, 0.55);
 
   --crown-gold: #b07d14;
-  --crown-silver: #64748b;
+  --crown-silver: #6a7486;
   --crown-bronze: #a05a2c;
 
   --color-champion: #d4a02a;

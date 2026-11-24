@@ -24,7 +24,7 @@ test('the lists screen is the collection manager', () => {
   assert.match(html, /id="library-stats"/);
   assert.match(html, /id="library-search" type="search"/);
   assert.match(html, /<option value="recent">Recently edited<\/option>/);
-  assert.match(html, /<option value="name">Name \(A–Z\)<\/option>/);
+  assert.match(html, /<option value="name">Name \(A to Z\)<\/option>/);
   assert.match(html, /<option value="tracks">Track count<\/option>/);
   assert.match(html, /id="library-empty"/);
 });

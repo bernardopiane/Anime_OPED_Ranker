@@ -1026,8 +1026,8 @@ function renderVotesNow() {
   const track = document.querySelector('.sentiment-track');
   if (percentA) percentA.textContent = `${counts.percentA}%`;
   if (percentB) percentB.textContent = `${counts.percentB}%`;
-  if (fillA) fillA.style.width = `${counts.percentA}%`;
-  if (fillB) fillB.style.width = `${counts.percentB}%`;
+  if (fillA) fillA.style.setProperty('--fill', String(counts.percentA / 100));
+  if (fillB) fillB.style.setProperty('--fill', String(counts.percentB / 100));
   if (track) {
     track.setAttribute('aria-valuenow', String(counts.percentA));
     track.setAttribute(

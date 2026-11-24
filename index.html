@@ -43,7 +43,6 @@
             <rect x="2.5" y="6.5" width="19" height="11" rx="2" />
             <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 13.5h10" />
           </svg>
-          <span class="keycap">←→</span>
         </button>
         <span id="topbar-chat" class="topbar-chip topbar-chat" role="status">Twitch</span>
         <button id="topbar-mute" type="button" aria-label="Mute all videos">
@@ -193,7 +192,7 @@
           <aside class="start-side">
             <section class="twitch-card" aria-labelledby="twitch-title">
               <div class="twitch-card-head">
-                <p id="twitch-title" class="twitch-title">Twitch chat voting</p>
+                <h2 id="twitch-title" class="twitch-title">Twitch chat voting</h2>
                 <p id="twitch-status" class="twitch-status" role="status" aria-live="polite">Not connected</p>
               </div>
               <div class="twitch-row">
@@ -272,7 +271,7 @@
                 <rect x="17" y="14" width="4" height="6" rx="2" />
               </svg>
             </span>
-            Built for the eternal rewatch — rank the bangers, settle the debates.
+            Built for the eternal rewatch: rank the bangers, settle the debates.
           </p>
         </footer>
       </section>
@@ -363,7 +362,7 @@
           </label>
           <p class="hint">
             <span class="hint-touch">Tap a lane or press ← / → to pick. Z undoes.</span>
-            <span class="hint-hover">Click a lane or press ← / → to pick · hover a side to hear it · U to mute · Z to undo.</span>
+            <span class="hint-hover">Click a lane or press ← / → to pick. Hover a side to hear it. U mutes. Z undoes.</span>
           </p>
         </footer>
       </section>
@@ -426,14 +425,14 @@
               </span>
               <span class="playlist-summary-copy">
                 <span class="playlist-summary-title">Turn a YouTube playlist into a CSV / List <span class="playlist-tool-chip">Bookmarklet tool</span></span>
-                <span class="playlist-summary-sub">One-click bookmarklet extraction — pull the playlist's tracks and load them straight into the app.</span>
+                <span class="playlist-summary-sub">One-click bookmarklet extraction: pull the playlist’s tracks and load them straight into the app.</span>
               </span>
             </summary>
             <div class="playlist-body">
               <div class="playlist-steps">
                 <div class="playlist-step playlist-step-1">
                   <p class="playlist-step-label"><span class="playlist-step-num">1</span> Add bookmarklet</p>
-                  <p class="playlist-step-copy">Drag the red link to your browser's bookmarks bar once — or copy its code.</p>
+                  <p class="playlist-step-copy">Drag the red link to your browser’s bookmarks bar once, or copy its code.</p>
                   <a id="playlist-bookmarklet" class="playlist-drag-btn" href="#">★ Drag to Bookmarks Bar</a>
                   <button id="playlist-copy-bookmarklet" type="button">Copy Code</button>
                 </div>
@@ -442,7 +441,7 @@
                   <p class="playlist-step-copy">Paste the link, or open the playlist page in your browser directly.</p>
                   <p class="playlist-step-copy playlist-step-warn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z" /><path d="M12 10v4" /><path d="M12 18h.01" /></svg>
-                    <span>Scroll down until the playlist is fully loaded <strong>before</strong> clicking the bookmark — YouTube only loads videos while you scroll.</span>
+                    <span>Scroll down until the playlist is fully loaded <strong>before</strong> clicking the bookmark; YouTube only loads videos while you scroll.</span>
                   </p>
                   <label class="playlist-field">
                     <span class="sr-only">Playlist link</span>
@@ -485,7 +484,7 @@
               <span class="sr-only">Sort lists</span>
               <select id="library-sort">
                 <option value="recent">Recently edited</option>
-                <option value="name">Name (A–Z)</option>
+                <option value="name">Name (A to Z)</option>
                 <option value="tracks">Track count</option>
               </select>
               <svg class="field-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -579,7 +578,7 @@
           <h2 id="preview-title" tabindex="-1">Current ranking</h2>
           <button id="preview-close" type="button">Close</button>
         </div>
-        <p id="preview-note" class="modal-note">Provisional — updates as you keep picking.</p>
+        <p id="preview-note" class="modal-note">Provisional. Updates as you keep picking.</p>
         <ol id="preview-list"></ol>
       </div>
     </div>
