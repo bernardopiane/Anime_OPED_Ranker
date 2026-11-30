@@ -28,6 +28,12 @@ test('the head pins one canonical origin', () => {
   assert.match(head, /<meta name="robots" content="index, follow"/);
 });
 
+test('the Google ownership meta tag stays in the head', () => {
+  const token = meta(/<meta name="google-site-verification" content="([^"]+)"/);
+  assert.ok(token, 'the Google site-verification meta tag is present in the head');
+  assert.ok(token.length >= 20, 'the verification token is not truncated');
+});
+
 test('title and description fit search snippets', () => {
   const title = meta(/<title>([^<]+)<\/title>/);
   assert.ok(title, 'the page has a title');
