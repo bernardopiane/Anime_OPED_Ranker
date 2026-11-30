@@ -283,6 +283,8 @@ The site is a single page, so the search metadata lives in `index.html`:
 - **JSON-LD** — a `WebSite` and a free `WebApplication` entity with a feature list.
 - **`robots.txt` / `sitemap.xml`** — crawl policy and the one indexable URL.
 - **`favicon.svg`** — tab icon in the app's dark/coral/cyan palette.
+- **`google28b648a1f8516ac5.html`** — Google Search Console ownership file;
+  leave it in place, since removing it can drop the property's verification.
 
 The social card is generated, not hand-painted: `tools/og-card.html` is a fixed
 1200×630 page kept out of the index, and `og-image.png` is a screenshot of it.
