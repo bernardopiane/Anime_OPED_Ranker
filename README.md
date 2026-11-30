@@ -213,6 +213,10 @@ written, so nothing is discarded.
 
 ```
 index.html            Start, match, results, and lists screens plus modals
+favicon.svg           SVG icon for browser tabs and bookmarks
+og-image.png          1200×630 social preview card
+robots.txt            Crawl policy and sitemap pointer
+sitemap.xml           Indexable URLs advertised to search engines
 app.js                UI wiring, video adapters, list library, persistence
 styles.css            Styling
 opening list.csv      Bundled read-only starter list
@@ -220,6 +224,8 @@ serve.js              Zero-dependency Node static server
 Start.cmd             Windows click-to-run launcher (visible console)
 Start Hidden.vbs      Windows launcher with no console window
 Stop.cmd              Stops the hidden server
+tools/
+  og-card.html        Source for the social preview card (noindex)
 src/
   csv.js              Parse "title,link" lines
   lists.js            List model, limits, v2 migration, structure checks
@@ -267,6 +273,24 @@ This is a static site that can be deployed to any hosting platform. Configuratio
 4. Build settings: leave empty (no build command needed)
 
 All platforms will serve the site over HTTPS, which is required for ES modules and localStorage to work correctly.
+
+## SEO
+
+The site is a single page, so the search metadata lives in `index.html`:
+
+- **Title, description, canonical** — one canonical origin, `https://animeopranker.netlify.app/`.
+- **Open Graph and Twitter cards** — absolute URLs plus the 1200×630 `og-image.png`.
+- **JSON-LD** — a `WebSite` and a free `WebApplication` entity with a feature list.
+- **`robots.txt` / `sitemap.xml`** — crawl policy and the one indexable URL.
+- **`favicon.svg`** — tab icon in the app's dark/coral/cyan palette.
+
+The social card is generated, not hand-painted: `tools/og-card.html` is a fixed
+1200×630 page kept out of the index, and `og-image.png` is a screenshot of it.
+Re-shoot and crop to 1200×630 whenever that card changes.
+
+If the site moves to another domain, update the origin in `index.html`
+(canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD), `robots.txt`, and
+`sitemap.xml`. `test/seo.test.js` fails when those drift apart.
 
 ## Notes
 
