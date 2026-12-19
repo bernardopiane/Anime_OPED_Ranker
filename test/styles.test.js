@@ -35,6 +35,13 @@ test('the YouTube iframe lets hover and clicks reach the panel', () => {
   assert.match(rule('.panel iframe'), /pointer-events:\s*none/);
 });
 
+test('the YouTube veil covers the iframe until it is ready', () => {
+  assert.match(rule('.panel .yt'), /position:\s*relative/);
+  assert.match(rule('.yt-veil'), /position:\s*absolute/);
+  assert.match(rule('.yt-veil'), /background:\s*var\(--color-media\)/);
+  assert.match(css, /\.panel \.yt\.is-ready \.yt-veil\s*\{[^}]*opacity:\s*0/);
+});
+
 test('fixed 16:9 aspect ratios are removed from media regions', () => {
   for (const selector of ['.panel video', '.panel .yt', '.panel .loading', '.panel iframe']) {
     assert.ok(!/aspect-ratio/.test(rule(selector)), `${selector} should not force an aspect ratio`);
