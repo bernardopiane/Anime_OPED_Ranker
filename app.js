@@ -1709,7 +1709,7 @@ function renderPanel(side, item, animate = false) {
             mute: 1,
             loop: 1,
             playlist: info.youtubeId,
-            controls: 1,
+            controls: 0,
             modestbranding: 1,
             rel: 0,
             playsinline: 1,

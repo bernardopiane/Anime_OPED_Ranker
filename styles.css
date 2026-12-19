@@ -1619,6 +1619,7 @@ button.subtle {
   min-height: 0;
   border: 0;
   border-radius: var(--radius-sm);
+  pointer-events: none;
 }
 .panel .scrub {
   width: 100%;

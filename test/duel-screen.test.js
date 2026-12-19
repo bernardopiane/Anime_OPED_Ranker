@@ -168,6 +168,10 @@ test('keyboard shortcuts cover arrows, mute, and undo', () => {
   assert.match(js, /e\.key\.toLowerCase\(\) === 'z'[\s\S]{0,80}?el\('undo-btn'\)\.click\(\)/);
 });
 
+test('the YouTube embed hides its own onscreen controls', () => {
+  assert.match(js, /playerVars:\s*\{[\s\S]*?controls:\s*0/);
+});
+
 test('arena and lane styling use the shared token system', () => {
   const bar = rule('.arena-bar');
   assert.match(bar, /background:\s*var\(--color-paper-2\)/);

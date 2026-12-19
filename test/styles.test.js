@@ -31,6 +31,10 @@ test('every media region fills the panel and can shrink', () => {
   }
 });
 
+test('the YouTube iframe lets hover and clicks reach the panel', () => {
+  assert.match(rule('.panel iframe'), /pointer-events:\s*none/);
+});
+
 test('fixed 16:9 aspect ratios are removed from media regions', () => {
   for (const selector of ['.panel video', '.panel .yt', '.panel .loading', '.panel iframe']) {
     assert.ok(!/aspect-ratio/.test(rule(selector)), `${selector} should not force an aspect ratio`);
