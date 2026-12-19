@@ -19,12 +19,12 @@ export function parseYouTubeUrl(url) {
 }
 
 export function pickVideo(anime, theme, tags) {
-  const themes = (anime && anime.animethemes) || [];
+  const themes = (anime && anime.themes) || [];
   const match = themes.find((t) => t.slug === theme);
   if (!match) return null;
   const videos = [];
-  for (const entry of match.animethemeentries || []) {
-    for (const video of entry.videos || []) videos.push(video);
+  for (const entry of match.entries || []) {
+    for (const video of entry.videos?.nodes || []) videos.push(video);
   }
   if (videos.length === 0) return null;
   if (tags) {
@@ -34,6 +34,23 @@ export function pickVideo(anime, theme, tags) {
   return videos[0].link || null;
 }
 
+const ANIMETHEMES_API_URL = 'https://rs.animethemes.moe/graphql';
+const ANIME_VIDEOS_QUERY = `query ($slug: String!) {
+  anime(slug: $slug) {
+    themes {
+      slug
+      entries {
+        videos {
+          nodes {
+            tags
+            link
+          }
+        }
+      }
+    }
+  }
+}`;
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -42,12 +59,12 @@ function isRetryableStatus(status) {
   return status === 429 || status >= 500;
 }
 
-async function fetchWithRetry(url, attempts, backoff) {
+async function fetchWithRetry(url, init, attempts, backoff) {
   let lastError = null;
   for (let attempt = 0; attempt < attempts; attempt += 1) {
     if (attempt > 0) await sleep(backoff(attempt - 1));
     try {
-      const res = await fetch(url);
+      const res = await fetch(url, init);
       if (res && isRetryableStatus(res.status)) {
         lastError = new Error(`HTTP ${res.status}`);
         continue;
@@ -70,13 +87,21 @@ export async function fetchVideoForItem(item, options = {}) {
     const parsed = parseCsvUrl(item.url);
     if (!parsed) return { videoUrl: null, pageUrl: item.url };
     const res = await fetchWithRetry(
-      `https://api.animethemes.moe/anime/${parsed.slug}?include=animethemes.animethemeentries.videos`,
+      ANIMETHEMES_API_URL,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: ANIME_VIDEOS_QUERY,
+          variables: { slug: parsed.slug },
+        }),
+      },
       attempts,
       backoff,
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
-    const link = pickVideo(json.anime, parsed.theme, parsed.tags);
+    const link = pickVideo(json?.data?.anime, parsed.theme, parsed.tags);
     return { videoUrl: link || null, pageUrl: item.url };
   } catch {
     return { videoUrl: null, pageUrl: item.url };

@@ -69,19 +69,30 @@ test('returns null for non-YouTube or malformed input', () => {
 });
 
 const anime = {
-  animethemes: [
+  themes: [
     {
       slug: 'OP1',
-      animethemeentries: [
+      entries: [
         {
-          videos: [
-            { tags: 'NCBD1080', link: 'https://v.animethemes.moe/Noragami-OP1.webm' },
-            { tags: 'NCBD720', link: 'https://v.animethemes.moe/Noragami-OP1-720.webm' },
-          ],
+          videos: {
+            nodes: [
+              { tags: 'NCBD1080', link: 'https://v.animethemes.moe/Noragami-OP1.webm' },
+              { tags: 'NCBD720', link: 'https://v.animethemes.moe/Noragami-OP1-720.webm' },
+            ],
+          },
         },
       ],
     },
-    { slug: 'ED1', animethemeentries: [{ videos: [{ tags: 'NCBD1080', link: 'https://v.animethemes.moe/Noragami-ED1.webm' }] }] },
+    {
+      slug: 'ED1',
+      entries: [
+        {
+          videos: {
+            nodes: [{ tags: 'NCBD1080', link: 'https://v.animethemes.moe/Noragami-ED1.webm' }],
+          },
+        },
+      ],
+    },
   ],
 };
 
@@ -99,9 +110,9 @@ test('returns null for an unknown theme', () => {
 
 test('returns null when the matching video has no link', () => {
   const linkless = {
-    animethemes: [
-      { slug: 'OP1', animethemeentries: [{ videos: [{ tags: 'NCBD1080' }] }] },
-      { slug: 'ED1', animethemeentries: [{ videos: [{ tags: 'NCBD1080', link: undefined }] }] },
+    themes: [
+      { slug: 'OP1', entries: [{ videos: { nodes: [{ tags: 'NCBD1080' }] } }] },
+      { slug: 'ED1', entries: [{ videos: { nodes: [{ tags: 'NCBD1080', link: undefined }] } }] },
     ],
   };
   assert.equal(pickVideo(linkless, 'OP1', 'NCBD1080'), null);
@@ -132,7 +143,7 @@ test('fetchVideoForItem retries a rate-limited response and can succeed', async 
   stubFetch(t, async () => {
     calls += 1;
     if (calls < 3) return { ok: false, status: 429 };
-    return { ok: true, status: 200, json: async () => ({ anime }) };
+    return { ok: true, status: 200, json: async () => ({ data: { anime } }) };
   });
   const item = { url: 'https://animethemes.moe/anime/noragami/OP1-NCBD1080' };
   assert.deepEqual(await fetchVideoForItem(item, { backoff: () => 0 }), {
@@ -171,7 +182,17 @@ test('fetchVideoForItem resolves to a null video when no theme matches', async (
   stubFetch(t, async () => ({
     ok: true,
     status: 200,
-    json: async () => ({ anime: { animethemes: [{ slug: 'OP9', animethemeentries: [] }] } }),
+    json: async () => ({ data: { anime: { themes: [{ slug: 'OP9', entries: [] }] } } }),
+  }));
+  const item = { url: 'https://animethemes.moe/anime/noragami/OP1-NCBD1080' };
+  assert.deepEqual(await fetchVideoForItem(item), { videoUrl: null, pageUrl: item.url });
+});
+
+test('fetchVideoForItem resolves to a null video when GraphQL returns errors', async (t) => {
+  stubFetch(t, async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({ data: null, errors: [{ message: 'Anime not found' }] }),
   }));
   const item = { url: 'https://animethemes.moe/anime/noragami/OP1-NCBD1080' };
   assert.deepEqual(await fetchVideoForItem(item), { videoUrl: null, pageUrl: item.url });
@@ -179,19 +200,23 @@ test('fetchVideoForItem resolves to a null video when no theme matches', async (
 
 test('fetchVideoForItem returns the direct link for a matching video', async (t) => {
   let requested;
-  stubFetch(t, async (url) => {
+  let init;
+  stubFetch(t, async (url, options) => {
     requested = url;
-    return { ok: true, status: 200, json: async () => ({ anime }) };
+    init = options;
+    return { ok: true, status: 200, json: async () => ({ data: { anime } }) };
   });
   const item = { url: 'https://animethemes.moe/anime/noragami/OP1-NCBD1080' };
   assert.deepEqual(await fetchVideoForItem(item), {
     videoUrl: 'https://v.animethemes.moe/Noragami-OP1.webm',
     pageUrl: item.url,
   });
-  assert.equal(
-    requested,
-    'https://api.animethemes.moe/anime/noragami?include=animethemes.animethemeentries.videos',
-  );
+  assert.equal(requested, 'https://rs.animethemes.moe/graphql');
+  assert.equal(init.method, 'POST');
+  assert.equal(init.headers['Content-Type'], 'application/json');
+  const body = JSON.parse(init.body);
+  assert.match(body.query, /anime\(slug: \$slug\)/);
+  assert.deepEqual(body.variables, { slug: 'noragami' });
 });
 
 test('fetchVideoForItem does not throw when item.url is missing', async (t) => {
