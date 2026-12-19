@@ -1783,6 +1783,7 @@ function fallback(item, side) {
   link.target = '_blank';
   link.rel = 'noopener';
   link.textContent = /youtube\.com|youtu\.be/i.test(item.url) ? 'Open on YouTube' : 'Open on animethemes.moe';
+  link.addEventListener('click', (e) => e.stopPropagation());
   box.textContent = 'Preview unavailable: ';
   box.appendChild(link);
 

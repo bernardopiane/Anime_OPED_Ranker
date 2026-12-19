@@ -168,6 +168,12 @@ test('keyboard shortcuts cover arrows, mute, and undo', () => {
   assert.match(js, /e\.key\.toLowerCase\(\) === 'z'[\s\S]{0,80}?el\('undo-btn'\)\.click\(\)/);
 });
 
+test('the fallback source link opens without picking the entry', () => {
+  const fallback = js.match(/function fallback\(item, side\) \{[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.ok(fallback, 'fallback panel exists');
+  assert.match(fallback, /link\.addEventListener\('click',[\s\S]*?e\.stopPropagation\(\)/);
+});
+
 test('the YouTube embed hides its own onscreen controls', () => {
   assert.match(js, /playerVars:\s*\{[\s\S]*?controls:\s*0/);
 });
