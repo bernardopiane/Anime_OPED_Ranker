@@ -174,6 +174,13 @@ test('the fallback source link opens without picking the entry', () => {
   assert.match(fallback, /link\.addEventListener\('click',[\s\S]*?e\.stopPropagation\(\)/);
 });
 
+test('a panel still under the pointer stays unmuted after the next duel renders', () => {
+  const block = js.match(/function renderMatch\(\) \{[\s\S]*?\n\}/)?.[0] ?? '';
+  assert.ok(block, 'renderMatch exists');
+  assert.match(block, /\.matches\(':hover'\)/);
+  assert.match(block, /if \(hovered\) setActive\(hovered\)/);
+});
+
 test('the YouTube embed hides its own onscreen controls', () => {
   assert.match(js, /playerVars:\s*\{[\s\S]*?controls:\s*0/);
 });

@@ -1868,6 +1868,9 @@ function renderMatch() {
   renderPanel('a', a, prevA !== undefined && prevA !== String(a.id));
   renderPanel('b', b, prevB !== undefined && prevB !== String(b.id));
 
+  const hovered = ['a', 'b'].find((side) => el(`panel-${side}`)?.matches(':hover'));
+  if (hovered) setActive(hovered);
+
   chatPoll = createPoll(`${state.tournament.winners.length}:${matchup.a}:${matchup.b}`);
   renderVotesNow();
   updateVoteVisibility();
