@@ -1242,26 +1242,11 @@ function syncPanelState(side) {
   const panel = el(`panel-${side}`);
   if (!panel) return;
   const state = panelPlayback(side);
-  const badge = panel.querySelector('.stage-state');
-  const badgeText = panel.querySelector('.stage-state-text');
   const playBtn = panel.querySelector('.control-play');
   const playText = playBtn?.querySelector('.control-text');
   const muteBtn = panel.querySelector('.control-mute');
   const muteText = muteBtn?.querySelector('.control-text');
 
-  const label = !state.ready
-    ? 'Loading'
-    : state.paused
-      ? 'Paused'
-      : state.muted
-        ? 'Muted'
-        : 'Playing';
-
-  if (badge && badgeText) {
-    badge.classList.toggle('hidden', !media[side]?.adapter);
-    badge.dataset.state = label.toLowerCase();
-    badgeText.textContent = label;
-  }
   if (playBtn && playText) {
     playBtn.disabled = !state.ready;
     playText.textContent = state.paused ? 'Play' : 'Pause';
@@ -1735,16 +1720,6 @@ function renderPanel(side, item, animate = false) {
     stage.appendChild(loadingBox());
     media[side] = { adapter: null, button: null };
   }
-
-  const stateBadge = document.createElement('span');
-  stateBadge.className = 'stage-state hidden';
-  const stateDot = document.createElement('span');
-  stateDot.className = 'stage-dot';
-  stateDot.setAttribute('aria-hidden', 'true');
-  const stateText = document.createElement('span');
-  stateText.className = 'stage-state-text';
-  stateBadge.append(stateDot, stateText);
-  stage.appendChild(stateBadge);
 
   panel.appendChild(stage);
   if (scrubNode) panel.appendChild(scrubNode);

@@ -133,8 +133,8 @@ uppercase).
   chip, and a **Lists** shortcut into your lists. The sentiment bar below it
   carries the chat legend and the split tally, and only appears while chat is active.
   Each contender card carries an `Entry A` / `Entry B` team chip, an optional
-  **Chat vote !1 / !2** hint, a large `h2` title, a media stage with a real playback
-  state badge, compact play / mute / restart controls, and a full-width solid
+  **Chat vote !1 / !2** hint, a large `h2` title, a media stage, compact play / mute /
+  restart controls, and a full-width solid
   **Pick entry A / B** button with its command and `←` / `→` hint. A split-ring `VS`
   medallion separates the cards — `V` in coral, `S` in cyan. The dock is the cockpit:
   **Undo pick `Z`**, **Clear votes** (chat only), **Preview ranking**,
@@ -268,7 +268,7 @@ as the Start screen; no new colours, fonts, or motion are introduced.
 - Contender cards glow in their team colour on hover; the VS medallion is a coral →
   cyan split ring.
 - The arena sentiment fill and the round ladder transition width / colour with
-  `--dur-short` / `--ease-out`; the stage badge re-dots on paused / loading.
+  `--dur-short` / `--ease-out`.
 - Results rows tint on hover; the champion's figure, stand rail, rank chip, and row
   all carry the gold `--color-champion` treatment.
 - Theme chip swaps sun/moon icon per active theme.

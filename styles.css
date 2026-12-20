@@ -1663,34 +1663,6 @@ button.subtle {
   height: 100%;
   fill: currentColor;
 }
-.stage-state {
-  position: absolute;
-  inset-block-start: var(--space-xs);
-  inset-inline-start: var(--space-xs);
-  z-index: var(--z-raised);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  padding: var(--space-3xs) var(--space-xs);
-  color: var(--color-media-ink);
-  background: color-mix(in oklab, var(--color-media) 80%, transparent);
-  border: 1px solid color-mix(in oklab, var(--team) 55%, transparent);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  pointer-events: none;
-}
-.stage-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--team);
-}
-.stage-state[data-state="paused"] .stage-dot,
-.stage-state[data-state="loading"] .stage-dot {
-  background: var(--color-rule-strong);
-}
-
 .panel .loading {
   display: flex;
   align-items: center;

@@ -90,14 +90,9 @@ test('lane cards carry entry chips, chat hints, and large real titles', () => {
   assert.match(rule('.panel .title'), /font-size:\s*clamp\(/);
 });
 
-test('each lane renders a live playback state badge and real controls', () => {
+test('each lane renders real controls without a stage state badge', () => {
   assert.match(js, /stage\.className = 'panel-stage'/);
-  assert.match(js, /stateBadge\.className = 'stage-state hidden'/);
-  assert.match(js, /badgeText\.textContent = label;/);
-  assert.match(js, /!state\.ready\s*\? 'Loading'/);
-  assert.match(js, /state\.paused\s*\? 'Paused'/);
-  assert.match(js, /state\.muted\s*\? 'Muted'/);
-  assert.match(js, /'Playing'/);
+  assert.ok(!/stage-state/.test(js), 'the stage state badge is gone');
   assert.match(js, /actionButton\('Pause',[\s\S]{0,80}?'pause'\)/);
   assert.match(js, /actionButton\('Unmute',[\s\S]{0,80}?'mute'\)/);
   assert.match(js, /actionButton\(\s*'Restart'[\s\S]{0,200}?'restart',\s*\)/);
@@ -193,8 +188,7 @@ test('arena and lane styling use the shared token system', () => {
   assert.match(bar, /box-shadow:\s*var\(--shadow-card\)/);
   assert.match(rule('.entry-chip'), /background:\s*var\(--team-fill\)/);
   assert.match(rule('.entry-chip'), /color:\s*var\(--team-ink\)/);
-  assert.match(rule('.stage-state'), /position:\s*absolute/);
-  assert.match(rule('.stage-state'), /pointer-events:\s*none/);
+  assert.ok(!/\.stage-state/.test(css), 'the stage state badge styles are gone');
   assert.match(rule('.cockpit-key'), /font-family:\s*var\(--font-mono\)/);
 });
 
