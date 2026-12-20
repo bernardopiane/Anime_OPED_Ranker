@@ -1604,7 +1604,6 @@ button.subtle {
   border-radius: var(--radius-sm);
 }
 .panel .yt {
-  position: relative;
   display: flex;
   width: 100%;
   flex: 1 1 auto;
@@ -1621,18 +1620,6 @@ button.subtle {
   border: 0;
   border-radius: var(--radius-sm);
   pointer-events: none;
-}
-.yt-veil {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--color-media);
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity 160ms ease;
-}
-.panel .yt.is-ready .yt-veil {
-  opacity: 0;
 }
 .panel .scrub {
   width: 100%;

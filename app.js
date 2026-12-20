@@ -1515,7 +1515,6 @@ function youtubeAdapter(scrub) {
     },
     destroy() {
       if (adapter.timer) clearInterval(adapter.timer);
-      if (adapter.revealTimer) clearTimeout(adapter.revealTimer);
       if (adapter.player && typeof adapter.player.destroy === 'function') {
         try {
           adapter.player.destroy();
@@ -1672,12 +1671,6 @@ function renderPanel(side, item, animate = false) {
   } else if (info && info.youtubeId) {
     const holder = document.createElement('div');
     holder.className = 'yt';
-    const host = document.createElement('div');
-    host.className = 'yt-host';
-    const veil = document.createElement('div');
-    veil.className = 'yt-veil';
-    veil.setAttribute('aria-hidden', 'true');
-    holder.append(host, veil);
     stage.appendChild(holder);
 
     const scrub = makeScrub();
@@ -1704,24 +1697,10 @@ function renderPanel(side, item, animate = false) {
 
     const failed = () => failToFallback(side, item, adapter);
 
-    let revealed = false;
-    let playingScheduled = false;
-    const reveal = () => {
-      if (revealed || media[side].adapter !== adapter) return;
-      revealed = true;
-      if (adapter.revealTimer) clearTimeout(adapter.revealTimer);
-      adapter.revealTimer = null;
-      adapter.ready = true;
-      holder.classList.add('is-ready');
-      adapter.setAudio(side !== activeSide, masterVolume);
-      adapter.startScrub();
-      syncPanelState(side);
-    };
-
     loadYouTubeApi()
       .then((YT) => {
         if (media[side].adapter !== adapter) return;
-        adapter.player = new YT.Player(host, {
+        adapter.player = new YT.Player(holder, {
           videoId: info.youtubeId,
           width: '100%',
           height: '100%',
@@ -1738,17 +1717,12 @@ function renderPanel(side, item, animate = false) {
           events: {
             onReady: () => {
               if (media[side].adapter !== adapter) return;
-              if (!adapter.revealTimer) adapter.revealTimer = setTimeout(reveal, 9000);
+              adapter.ready = true;
+              adapter.setAudio(side !== activeSide, masterVolume);
+              adapter.startScrub();
               syncPanelState(side);
             },
-            onStateChange: (event) => {
-              if (event && event.data === 1 && !playingScheduled && !adapter.ready) {
-                playingScheduled = true;
-                if (adapter.revealTimer) clearTimeout(adapter.revealTimer);
-                adapter.revealTimer = setTimeout(reveal, 4200);
-              }
-              syncPanelState(side);
-            },
+            onStateChange: () => syncPanelState(side),
             onError: failed,
           },
         });

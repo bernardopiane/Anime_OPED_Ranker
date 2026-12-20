@@ -185,12 +185,6 @@ test('the YouTube embed hides its own onscreen controls', () => {
   assert.match(js, /playerVars:\s*\{[\s\S]*?controls:\s*0/);
 });
 
-test('the YouTube iframe stays veiled until its intro overlay fades', () => {
-  assert.match(js, /className = 'yt-veil'/);
-  assert.match(js, /setTimeout\(reveal,\s*4200\)/);
-  assert.match(js, /holder\.classList\.add\('is-ready'\)/);
-});
-
 test('arena and lane styling use the shared token system', () => {
   const bar = rule('.arena-bar');
   assert.match(bar, /background:\s*var\(--color-paper-2\)/);
